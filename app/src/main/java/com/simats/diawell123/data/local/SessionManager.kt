@@ -93,6 +93,7 @@ class SessionManager private constructor(context: Context) {
             putString(KEY_EMAIL, user.email.orEmpty())
             putString(KEY_DIABETES_TYPE, user.diabetesType.orEmpty())
             putInt(KEY_AGE, user.age ?: -1)
+            user.gender?.let { putString(KEY_GENDER, it) }
             putFloat(KEY_HEIGHT_CM, user.heightCm ?: -1f)
             putFloat(KEY_WEIGHT_KG, user.weightKg ?: -1f)
             putFloat(KEY_CURRENT_GLUCOSE, user.currentGlucoseMgDl ?: -1f)
@@ -378,6 +379,12 @@ class SessionManager private constructor(context: Context) {
 
     fun getGender(): String = prefs.getString(KEY_GENDER, "Male") ?: "Male"
     fun setGender(gender: String) = prefs.edit().putString(KEY_GENDER, gender).apply()
+
+    fun getAge(): Int? {
+        val a = prefs.getInt(KEY_AGE, -1)
+        return if (a > 0) a else null
+    }
+    fun saveAge(age: Int) = prefs.edit().putInt(KEY_AGE, age).apply()
 
     fun saveBloodGroup(bloodGroup: String) {
         prefs.edit().putString("pref_patient_blood_group", bloodGroup).apply()
