@@ -7,25 +7,21 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.simats.diawell123.ui.theme.AppTheme
 
 /**
  * Reusable Circular Avatar Component.
- * Automatically displays the cached profile photo if available,
- * or gracefully falls back to the patient's bold two-letter initials.
- * Guarantees a perfectly circular aspect ratio with customizable size and border.
+ * Displays the patient's custom profile photo if available,
+ * or automatically falls back to a cartoonish, animated character avatar
+ * dynamically adapted to the patient's Age & Gender.
  */
 @Composable
 fun ProfileAvatarView(
@@ -35,13 +31,13 @@ fun ProfileAvatarView(
     borderColor: Color = if (AppTheme.colors.isDark) AppTheme.colors.border else Color.White,
     textColor: Color = if (AppTheme.colors.isDark) Color(0xFFF0ABFC) else Color(0xFF7E22CE),
     fontSizeSp: Int = 16,
+    age: Int? = null,
+    gender: String? = null,
+    animated: Boolean = true,
 ) {
     val bitmap = ProfileState.profileImageBitmap
-    val initials = ProfileState.userName.split(" ")
-        .mapNotNull { it.firstOrNull()?.toString() }
-        .take(2)
-        .joinToString("")
-        .ifEmpty { "MJ" }
+    val effectiveAge = age ?: ProfileState.userAge
+    val effectiveGender = gender ?: ProfileState.userGender
 
     Box(
         modifier = modifier
@@ -61,12 +57,12 @@ fun ProfileAvatarView(
                     .clip(CircleShape),
             )
         } else {
-            Text(
-                text = initials,
-                fontSize = fontSizeSp.sp,
-                fontWeight = FontWeight.Bold,
-                color = textColor,
-                textAlign = TextAlign.Center,
+            CartoonPersonAvatar(
+                sizeDp = sizeDp,
+                age = effectiveAge,
+                gender = effectiveGender,
+                animated = animated,
+                modifier = Modifier.fillMaxSize(),
             )
         }
     }
