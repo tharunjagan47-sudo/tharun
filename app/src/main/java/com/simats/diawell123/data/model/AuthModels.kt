@@ -63,6 +63,9 @@ data class UserData(
     @SerializedName("age")
     val age: Int? = null,
 
+    @SerializedName("gender")
+    val gender: String? = null,
+
     @SerializedName("height_cm")
     val heightCm: Float? = null,
 
