@@ -61,7 +61,9 @@ class ProfileViewModel(
                         fullName = data.fullName,
                         email = data.email,
                         profilePicBase64 = data.profilePic,
-                        profilePhotoUrl = data.profilePhotoUrl
+                        profilePhotoUrl = data.profilePhotoUrl,
+                        gender = data.gender,
+                        age = data.age
                     )
 
                     _uiState.update {
@@ -120,6 +122,14 @@ class ProfileViewModel(
                     ProfileState.userEmail = updated.email
                     sessionManager.saveUserName(updated.fullName)
                     sessionManager.saveUserEmail(updated.email)
+                    updated.gender?.let { g ->
+                        ProfileState.userGender = g
+                        sessionManager.setGender(g)
+                    }
+                    updated.age?.let { a ->
+                        ProfileState.userAge = a
+                        sessionManager.saveAge(a)
+                    }
 
                     _uiState.update {
                         it.copy(
