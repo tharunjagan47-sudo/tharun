@@ -325,6 +325,8 @@ fun EditProfileScreen(
         ViewProfilePictureDialog(
             userName = fullName,
             hasProfilePhoto = hasProfilePhoto,
+            age = age.replace(Regex("[^0-9]"), "").toIntOrNull() ?: ProfileState.userAge,
+            gender = gender,
             onDismissRequest = { showViewPictureDialog = false },
             onChooseGalleryClick = safeLaunchGallery,
             onTakePhotoClick = safeLaunchCamera,
@@ -435,7 +437,12 @@ fun EditProfileScreen(
                         showPhotoOptionsDialog = true
                     },
                 ) {
-                    ProfileAvatarView(sizeDp = 80.dp, fontSizeSp = 28)
+                    ProfileAvatarView(
+                        sizeDp = 80.dp,
+                        fontSizeSp = 28,
+                        age = age.replace(Regex("[^0-9]"), "").toIntOrNull() ?: ProfileState.userAge,
+                        gender = gender,
+                    )
 
                     // Camera / Options Badge
                     Box(
@@ -1087,6 +1094,8 @@ private fun PhotoOptionItem(
 fun ViewProfilePictureDialog(
     userName: String,
     hasProfilePhoto: Boolean = false,
+    age: Int? = null,
+    gender: String? = null,
     onDismissRequest: () -> Unit,
     onChooseGalleryClick: () -> Unit,
     onTakePhotoClick: () -> Unit,
@@ -1138,7 +1147,12 @@ fun ViewProfilePictureDialog(
                 Spacer(modifier = Modifier.height(20.dp))
 
                 // Full Profile Avatar Display
-                ProfileAvatarView(sizeDp = 180.dp, fontSizeSp = 60)
+                ProfileAvatarView(
+                    sizeDp = 180.dp,
+                    fontSizeSp = 60,
+                    age = age ?: ProfileState.userAge,
+                    gender = gender ?: ProfileState.userGender,
+                )
 
                 Spacer(modifier = Modifier.height(16.dp))
 
