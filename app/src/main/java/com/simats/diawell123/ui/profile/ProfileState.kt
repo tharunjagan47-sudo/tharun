@@ -55,6 +55,20 @@ object ProfileState {
             ""
         }
     )
+    var userAge by mutableStateOf<Int?>(
+        try {
+            SessionManager.getInstance().getAge()
+        } catch (_: Exception) {
+            null
+        }
+    )
+    var userGender by mutableStateOf(
+        try {
+            SessionManager.getInstance().getGender()
+        } catch (_: Exception) {
+            "Male"
+        }
+    )
     var profileImageBitmap by mutableStateOf<ImageBitmap?>(null)
 
     private fun getLegacySharedAvatarFile(context: Context): File {
@@ -127,6 +141,8 @@ object ProfileState {
 
             val session = sessionManager.getUserSession()
             userEmail = session?.email?.takeIf { it.isNotBlank() } ?: ""
+            userAge = sessionManager.getAge() ?: session?.age
+            userGender = sessionManager.getGender()
 
             if (sessionManager.isPfpOwnerMismatch(effectiveUserId, session?.email)) {
                 sessionManager.clearUserPfp(effectiveUserId)
@@ -168,6 +184,8 @@ object ProfileState {
         email: String? = null,
         profilePicBase64: String? = null,
         profilePhotoUrl: String? = null,
+        gender: String? = null,
+        age: Int? = null,
         context: Context? = null
     ) {
         if (userId <= 0) return
@@ -198,6 +216,14 @@ object ProfileState {
         if (!email.isNullOrBlank()) {
             userEmail = email
             sessionManager?.saveUserEmail(email)
+        }
+        if (!gender.isNullOrBlank()) {
+            userGender = gender
+            sessionManager?.setGender(gender)
+        }
+        if (age != null && age > 0) {
+            userAge = age
+            sessionManager?.saveAge(age)
         }
 
         val activeEmail = email?.takeIf { it.isNotBlank() }
@@ -423,6 +449,8 @@ object ProfileState {
         isUploadingAvatar = false
         userName = "User"
         userEmail = ""
+        userAge = null
+        userGender = "Male"
         profileImageBitmap = null
     }
 }
