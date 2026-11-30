@@ -156,6 +156,7 @@ class ProfileViewModel(
 
     fun savePatientDetails(
         diabetesType: String,
+        gender: String? = null,
         age: Int?,
         heightCm: Float?,
         weightKg: Float?,
@@ -167,6 +168,7 @@ class ProfileViewModel(
             _uiState.update { it.copy(isSaving = true, errorMessage = null, isSuccess = false) }
             val result = repository.savePatientDetails(
                 diabetesType = diabetesType,
+                gender = gender,
                 age = age,
                 heightCm = heightCm,
                 weightKg = weightKg,
@@ -175,6 +177,16 @@ class ProfileViewModel(
             )
             result.fold(
                 onSuccess = { updated ->
+                    val resolvedGender = updated.gender ?: gender
+                    resolvedGender?.takeIf { it.isNotBlank() }?.let { g ->
+                        ProfileState.userGender = g
+                        sessionManager.setGender(g)
+                    }
+                    val resolvedAge = updated.age ?: age
+                    resolvedAge?.let { a ->
+                        ProfileState.userAge = a
+                        sessionManager.saveAge(a)
+                    }
                     _uiState.update {
                         it.copy(
                             isSaving = false,
