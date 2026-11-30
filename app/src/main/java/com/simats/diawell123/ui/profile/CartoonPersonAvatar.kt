@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.simats.diawell123.ui.theme.AppTheme
 
 /**
  * Visual Archetypes categorized by biological age brackets and gender.
@@ -140,6 +141,8 @@ fun CartoonPersonAvatar(
         androidx.compose.runtime.remember { androidx.compose.runtime.mutableFloatStateOf(0.25f) }
     }
 
+    val isDarkTheme = AppTheme.colors.isDark
+
     Box(
         modifier = modifier
             .size(sizeDp)
@@ -150,7 +153,8 @@ fun CartoonPersonAvatar(
                 archetype = archetype,
                 bobOffset = bobOffset,
                 blinkScale = blinkScale,
-                auraPulse = auraPulse
+                auraPulse = auraPulse,
+                isDarkTheme = isDarkTheme
             )
         }
     }
@@ -164,6 +168,7 @@ private fun DrawScope.drawCartoonAvatar(
     bobOffset: Float,
     blinkScale: Float,
     auraPulse: Float,
+    isDarkTheme: Boolean = true,
 ) {
     val w = size.width
     val h = size.height
@@ -171,15 +176,24 @@ private fun DrawScope.drawCartoonAvatar(
     val bob = bobOffset * u * 0.8f
     val blink = blinkScale.coerceIn(0.08f, 1f)
 
-    // 1. DYNAMIC THEMATIC BACKGROUND GRADIENT
-    val bgColors = when (archetype) {
-        CartoonArchetype.YOUNG_BOY -> listOf(Color(0xFF38BDF8), Color(0xFF2563EB), Color(0xFF0F172A))
-        CartoonArchetype.YOUNG_GIRL -> listOf(Color(0xFFF472B6), Color(0xFFA855F7), Color(0xFF3B0764))
-        CartoonArchetype.ADULT_MAN -> listOf(Color(0xFF60A5FA), Color(0xFF1D4ED8), Color(0xFF0F172A))
-        CartoonArchetype.ADULT_WOMAN -> listOf(Color(0xFFC084FC), Color(0xFF9333EA), Color(0xFF3B0764))
-        CartoonArchetype.SENIOR_MAN -> listOf(Color(0xFF34D399), Color(0xFF059669), Color(0xFF064E3B))
-        CartoonArchetype.SENIOR_WOMAN -> listOf(Color(0xFFFBBF24), Color(0xFFD97706), Color(0xFF78350F))
-        CartoonArchetype.NEUTRAL -> listOf(Color(0xFF2DD4BF), Color(0xFF0D9488), Color(0xFF134E4A))
+    // 1. DIAWELL OBSIDIAN PURPLE / MEDICAL VIOLET THEMATIC BACKGROUND GRADIENT
+    val bgColors = if (isDarkTheme) {
+        when (archetype) {
+            CartoonArchetype.YOUNG_BOY -> listOf(Color(0xFF7E22CE), Color(0xFF4C1D95), Color(0xFF130B24))
+            CartoonArchetype.YOUNG_GIRL -> listOf(Color(0xFFA855F7), Color(0xFF6B21A8), Color(0xFF1A0B2E))
+            CartoonArchetype.ADULT_MAN -> listOf(Color(0xFF6D28D9), Color(0xFF3B0764), Color(0xFF0F0B1A))
+            CartoonArchetype.ADULT_WOMAN -> listOf(Color(0xFFC084FC), Color(0xFF7E22CE), Color(0xFF1E1035))
+            CartoonArchetype.SENIOR_MAN -> listOf(Color(0xFF7C3AED), Color(0xFF4C1D95), Color(0xFF130B24))
+            CartoonArchetype.SENIOR_WOMAN -> listOf(Color(0xFF9333EA), Color(0xFF581C87), Color(0xFF1A0B2E))
+            CartoonArchetype.NEUTRAL -> listOf(Color(0xFFA855F7), Color(0xFF6B21A8), Color(0xFF0F0B1A))
+        }
+    } else {
+        when (archetype) {
+            CartoonArchetype.YOUNG_GIRL,
+            CartoonArchetype.ADULT_WOMAN,
+            CartoonArchetype.SENIOR_WOMAN -> listOf(Color(0xFFFAF5FF), Color(0xFFE9D5FF), Color(0xFFC084FC))
+            else -> listOf(Color(0xFFF5F3FF), Color(0xFFDDD6FE), Color(0xFFA855F7))
+        }
     }
 
     drawCircle(
@@ -192,12 +206,30 @@ private fun DrawScope.drawCartoonAvatar(
         center = Offset(w / 2f, h / 2f)
     )
 
-    // Ambient pulsing aura ring
+    // Ambient pulsing Medical Violet aura ring (dual-layer glow + crisp rim)
     drawCircle(
-        color = Color.White.copy(alpha = auraPulse * 0.35f),
-        radius = (w / 2f) - 1.5f * u,
+        color = (if (isDarkTheme) Color(0xFFA855F7) else Color(0xFF9333EA)).copy(alpha = auraPulse * 0.30f),
+        radius = (w / 2f) - 2.5f * u,
         center = Offset(w / 2f, h / 2f),
-        style = Stroke(width = 2.5f * u)
+        style = Stroke(width = 4f * u)
+    )
+    drawCircle(
+        color = (if (isDarkTheme) Color(0xFFF0ABFC) else Color(0xFF7E22CE)).copy(alpha = auraPulse * 0.55f),
+        radius = (w / 2f) - 1.2f * u,
+        center = Offset(w / 2f, h / 2f),
+        style = Stroke(width = 1.6f * u)
+    )
+
+    // Subtle Liquid Glass bokeh highlights in background
+    drawCircle(
+        color = Color(0xFFE879F9).copy(alpha = if (isDarkTheme) 0.14f else 0.18f),
+        radius = 18f * u,
+        center = Offset(78f * u, 24f * u)
+    )
+    drawCircle(
+        color = Color(0xFFC084FC).copy(alpha = if (isDarkTheme) 0.12f else 0.16f),
+        radius = 12f * u,
+        center = Offset(20f * u, 72f * u)
     )
 
     // 2. SKIN TONES SETUP
@@ -230,9 +262,9 @@ private fun DrawScope.drawCartoonAvatar(
         // High Cute Ponytail side puffs
         drawCircle(Color(0xFF3F1D11), radius = 8f * u, center = Offset(22f * u, 28f * u + bob))
         drawCircle(Color(0xFF3F1D11), radius = 8f * u, center = Offset(78f * u, 28f * u + bob))
-        // Cute hair bows / scrunchies
-        drawCircle(Color(0xFFF43F5E), radius = 3.5f * u, center = Offset(24f * u, 31f * u + bob))
-        drawCircle(Color(0xFFF43F5E), radius = 3.5f * u, center = Offset(76f * u, 31f * u + bob))
+        // Cute hair bows / scrunchies in Medical Violet accent
+        drawCircle(Color(0xFFC084FC), radius = 3.5f * u, center = Offset(24f * u, 31f * u + bob))
+        drawCircle(Color(0xFFC084FC), radius = 3.5f * u, center = Offset(76f * u, 31f * u + bob))
     }
 
     // 4. SHOULDERS & CLOTHING
@@ -244,17 +276,35 @@ private fun DrawScope.drawCartoonAvatar(
         close()
     }
 
-    val (clothesColor, collarColor) = when (archetype) {
-        CartoonArchetype.YOUNG_BOY -> Color(0xFF2563EB) to Color(0xFF93C5FD)
-        CartoonArchetype.YOUNG_GIRL -> Color(0xFFF43F5E) to Color(0xFFFFF1F2)
-        CartoonArchetype.ADULT_MAN -> Color(0xFF1E3A8A) to Color(0xFF60A5FA)
-        CartoonArchetype.ADULT_WOMAN -> Color(0xFF7C3AED) to Color(0xFFC084FC)
-        CartoonArchetype.SENIOR_MAN -> Color(0xFF047857) to Color(0xFFA7F3D0)
-        CartoonArchetype.SENIOR_WOMAN -> Color(0xFF9333EA) to Color(0xFFFDE047)
-        CartoonArchetype.NEUTRAL -> Color(0xFF0D9488) to Color(0xFF5EEAD4)
+    val (clothesTop, clothesBottom, collarColor) = when (archetype) {
+        CartoonArchetype.YOUNG_BOY -> Triple(Color(0xFF7C3AED), Color(0xFF3B0764), Color(0xFFDDD6FE))
+        CartoonArchetype.YOUNG_GIRL -> Triple(Color(0xFFC026D3), Color(0xFF581C87), Color(0xFFFAE8FF))
+        CartoonArchetype.ADULT_MAN -> Triple(Color(0xFF6D28D9), Color(0xFF1E1B4B), Color(0xFFC4B5FD))
+        CartoonArchetype.ADULT_WOMAN -> Triple(Color(0xFF9333EA), Color(0xFF3B0764), Color(0xFFF3E8FF))
+        CartoonArchetype.SENIOR_MAN -> Triple(Color(0xFF5B21B6), Color(0xFF1E1B4B), Color(0xFFE9D5FF))
+        CartoonArchetype.SENIOR_WOMAN -> Triple(Color(0xFF7E22CE), Color(0xFF3B0764), Color(0xFFF5D0FE))
+        CartoonArchetype.NEUTRAL -> Triple(Color(0xFF6B21A8), Color(0xFF1E1B4B), Color(0xFFE9D5FF))
     }
 
-    drawPath(bodyPath, clothesColor)
+    drawPath(
+        path = bodyPath,
+        brush = Brush.verticalGradient(
+            colors = listOf(clothesTop, clothesBottom),
+            startY = 72f * u + bob,
+            endY = 105f * u
+        )
+    )
+
+    // Subtle shoulder specular rim
+    val shoulderHighlight = Path().apply {
+        moveTo(18f * u, 88f * u + bob)
+        cubicTo(24f * u, 77f * u + bob, 32f * u, 74.5f * u + bob, 39f * u, 73.5f * u + bob)
+    }
+    drawPath(
+        path = shoulderHighlight,
+        color = Color.White.copy(alpha = 0.25f),
+        style = Stroke(width = 1.4f * u, cap = StrokeCap.Round)
+    )
 
     // Inner collar detail
     val collarPath = Path().apply {
@@ -311,9 +361,13 @@ private fun DrawScope.drawCartoonAvatar(
         drawCircle(Color.White, radius = 2.4f * u, center = Offset(73f * u, 51f * u + bob))
     }
 
-    // 7. FACE OVAL
+    // 7. FACE OVAL (with soft 3D-lite radial lighting)
     drawOval(
-        color = skinBase,
+        brush = Brush.radialGradient(
+            colors = listOf(skinBase, skinBase, skinShadow.copy(alpha = 0.85f)),
+            center = Offset(46f * u, 40f * u + bob),
+            radius = 28f * u
+        ),
         topLeft = Offset(29f * u, 24f * u + bob),
         size = Size(42f * u, 44f * u)
     )
@@ -520,7 +574,7 @@ private fun DrawScope.drawCartoonAvatar(
 
     // 14. SPECTACLES (for Senior Man & Senior Woman)
     if (archetype == CartoonArchetype.SENIOR_MAN || archetype == CartoonArchetype.SENIOR_WOMAN) {
-        val frameColor = if (archetype == CartoonArchetype.SENIOR_MAN) Color(0xFF334155) else Color(0xFFD97706)
+        val frameColor = if (archetype == CartoonArchetype.SENIOR_MAN) Color(0xFF1E1B4B) else Color(0xFF9333EA)
         val glassFrameStroke = Stroke(width = 1.6f * u)
 
         // Left Rim
@@ -591,9 +645,9 @@ private fun DrawScope.drawCartoonAvatar(
                 close()
             }
             drawPath(girlBangs, Color(0xFF3F1D11))
-            // Cute hair flower clip on side
-            drawCircle(Color(0xFFF43F5E), radius = 2.8f * u, center = Offset(32f * u, 26f * u + bob))
-            drawCircle(Color(0xFFFDE047), radius = 1.3f * u, center = Offset(32f * u, 26f * u + bob))
+            // Cute hair flower clip in Medical Violet & Pearl
+            drawCircle(Color(0xFFC084FC), radius = 2.8f * u, center = Offset(32f * u, 26f * u + bob))
+            drawCircle(Color(0xFFFAF5FF), radius = 1.3f * u, center = Offset(32f * u, 26f * u + bob))
         }
 
         CartoonArchetype.ADULT_MAN -> {
@@ -678,21 +732,48 @@ private fun DrawScope.drawCartoonAvatar(
                 moveTo(23f * u, 46f * u + bob)
                 cubicTo(20f * u, 18f * u + bob, 80f * u, 18f * u + bob, 77f * u, 46f * u + bob)
             }
-            drawPath(headsetBand, Color(0xFF1E293B), style = Stroke(width = 3.5f * u, cap = StrokeCap.Round))
-            // Headphone Ear Cushions
+            drawPath(headsetBand, Color(0xFF1E1B4B), style = Stroke(width = 3.5f * u, cap = StrokeCap.Round))
+            // Headphone Ear Cushions in Medical Violet
             drawOval(
-                color = Color(0xFF0F766E),
+                color = Color(0xFF7E22CE),
                 topLeft = Offset(20f * u, 40f * u + bob),
                 size = Size(6f * u, 12f * u)
             )
             drawOval(
-                color = Color(0xFF0F766E),
+                color = Color(0xFF7E22CE),
                 topLeft = Offset(74f * u, 40f * u + bob),
                 size = Size(6f * u, 12f * u)
             )
-            // Glowing cyan health indicator dots
-            drawCircle(Color(0xFF2DD4BF), radius = 1.4f * u, center = Offset(23f * u, 46f * u + bob))
-            drawCircle(Color(0xFF2DD4BF), radius = 1.4f * u, center = Offset(77f * u, 46f * u + bob))
+            // Glowing Medical Violet health indicator dots
+            drawCircle(Color(0xFFE879F9), radius = 1.4f * u, center = Offset(23f * u, 46f * u + bob))
+            drawCircle(Color(0xFFE879F9), radius = 1.4f * u, center = Offset(77f * u, 46f * u + bob))
         }
     }
+
+    // 16. GLOSSY HAIR CROWN SHEEN & LIQUID GLASS TOP SPECULAR REFLECTION
+    val hairSheen = Path().apply {
+        moveTo(35f * u, 21f * u + bob)
+        cubicTo(43f * u, 17.5f * u + bob, 55f * u, 17.5f * u + bob, 63f * u, 21.5f * u + bob)
+    }
+    drawPath(
+        path = hairSheen,
+        color = Color.White.copy(alpha = 0.22f),
+        style = Stroke(width = 2.0f * u, cap = StrokeCap.Round)
+    )
+
+    // Top-left Liquid Glass specular crescent reflection
+    val glassReflection = Path().apply {
+        moveTo(16f * u, 22f * u)
+        cubicTo(28f * u, 6f * u, 62f * u, 4f * u, 80f * u, 16f * u)
+        cubicTo(62f * u, 10f * u, 32f * u, 12f * u, 16f * u, 22f * u)
+        close()
+    }
+    drawPath(
+        path = glassReflection,
+        brush = Brush.verticalGradient(
+            colors = listOf(Color.White.copy(alpha = 0.24f), Color.Transparent),
+            startY = 4f * u,
+            endY = 24f * u
+        )
+    )
 }
