@@ -51,6 +51,17 @@ class MedReminderReceiver : BroadcastReceiver() {
                 val effectiveDaily = isDaily || (persisted?.isDaily == true) || (persisted?.repeatType.equals("Daily", ignoreCase = true))
                 if (!effectiveDaily) {
                     DiaWellNotificationHelper.cancelMedicationAlarm(context, medId)
+                } else if (persisted != null && persisted.isActive) {
+                    DiaWellNotificationHelper.scheduleNextDailyMedicationAlarm(
+                        context = context,
+                        medId = medId,
+                        medName = medName,
+                        dose = medDose,
+                        hour = persisted.hour,
+                        minute = persisted.minute,
+                        userId = userId,
+                        userName = persisted.userName
+                    )
                 }
 
                 DiaWellNotificationHelper.showGeneralNotification(
@@ -125,6 +136,17 @@ class MedReminderReceiver : BroadcastReceiver() {
                 val effectiveDaily = isDaily || (persisted?.isDaily == true) || (persisted?.repeatType.equals("Daily", ignoreCase = true))
                 if (!effectiveDaily) {
                     DiaWellNotificationHelper.cancelMedicationAlarm(context, medId)
+                } else if (persisted != null && persisted.isActive) {
+                    DiaWellNotificationHelper.scheduleNextDailyMedicationAlarm(
+                        context = context,
+                        medId = medId,
+                        medName = medName,
+                        dose = medDose,
+                        hour = persisted.hour,
+                        minute = persisted.minute,
+                        userId = userId,
+                        userName = persisted.userName
+                    )
                 }
 
                 DiaWellNotificationHelper.showGeneralNotification(
