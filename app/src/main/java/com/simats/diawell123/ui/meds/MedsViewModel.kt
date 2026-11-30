@@ -533,6 +533,44 @@ class MedsViewModel(
         }
     }
 
+    fun deleteSelectedMedications(
+        context: android.content.Context,
+        medicationIds: Set<Int>,
+        onComplete: (deletedCount: Int, failedCount: Int) -> Unit = { _, _ -> }
+    ) {
+        if (medicationIds.isEmpty()) {
+            onComplete(0, 0)
+            return
+        }
+        viewModelScope.launch(exceptionHandler) {
+            var deletedCount = 0
+            var failedCount = 0
+            _listState.update { it.copy(isRefreshing = true, errorMessage = null) }
+
+            for (medId in medicationIds) {
+                try {
+                    androidx.core.app.NotificationManagerCompat.from(context).cancel(medId)
+                } catch (_: Exception) {}
+                com.simats.diawell123.util.DiaWellNotificationHelper.cancelMedicationAlarm(context, medId)
+
+                val result = repository.deleteMedication(medicationId = medId)
+                if (result.isSuccess) {
+                    deletedCount++
+                    MedicationStatusUpdater.emitLocalChange(medId, "", "Deleted")
+                } else {
+                    failedCount++
+                }
+            }
+
+            try {
+                DiaWellWidgetDataManager.refreshFromAlarmStorage(context.applicationContext)
+            } catch (_: Exception) {}
+
+            loadMedications(isPullToRefresh = true)
+            onComplete(deletedCount, failedCount)
+        }
+    }
+
     fun clearErrors() {
         _listState.update { it.copy(errorMessage = null) }
         _searchState.update { it.copy(errorMessage = null) }
