@@ -130,6 +130,9 @@ data class PatientDetailsRequest(
     @SerializedName("diabetes_type")
     val diabetesType: String = "Type 2",
 
+    @SerializedName("gender")
+    val gender: String? = null,
+
     @SerializedName("age")
     val age: Int? = null,
 
