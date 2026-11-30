@@ -127,6 +127,17 @@ class MedAlarmActivity : ComponentActivity() {
                         val effectiveDaily = isDaily || (persisted?.isDaily == true) || (persisted?.repeatType.equals("Daily", ignoreCase = true))
                         if (!effectiveDaily) {
                             DiaWellNotificationHelper.cancelMedicationAlarm(this, medId)
+                        } else if (persisted != null && persisted.isActive) {
+                            DiaWellNotificationHelper.scheduleNextDailyMedicationAlarm(
+                                context = this,
+                                medId = medId,
+                                medName = medName,
+                                dose = medDosage,
+                                hour = persisted.hour,
+                                minute = persisted.minute,
+                                userId = userId,
+                                userName = persisted.userName
+                            )
                         }
                         DiaWellNotificationHelper.showGeneralNotification(
                             context = this,
@@ -186,6 +197,17 @@ class MedAlarmActivity : ComponentActivity() {
                         val effectiveDaily = isDaily || (persisted?.isDaily == true) || (persisted?.repeatType.equals("Daily", ignoreCase = true))
                         if (!effectiveDaily) {
                             DiaWellNotificationHelper.cancelMedicationAlarm(this, medId)
+                        } else if (persisted != null && persisted.isActive) {
+                            DiaWellNotificationHelper.scheduleNextDailyMedicationAlarm(
+                                context = this,
+                                medId = medId,
+                                medName = medName,
+                                dose = medDosage,
+                                hour = persisted.hour,
+                                minute = persisted.minute,
+                                userId = userId,
+                                userName = persisted.userName
+                            )
                         }
                         DiaWellNotificationHelper.showGeneralNotification(
                             context = this,
