@@ -54,6 +54,7 @@ fun PatientProfileScreen(
     val uiState by viewModel.uiState.collectAsState()
 
     var age by remember { mutableStateOf("30 years") }
+    var selectedGender by remember { mutableStateOf("Male") }
     var selectedDiabetesType by remember { mutableStateOf("Type 2") }
     var height by remember { mutableStateOf("165 cm") }
     var weight by remember { mutableStateOf("68 kg") }
@@ -75,6 +76,7 @@ fun PatientProfileScreen(
     LaunchedEffect(uiState.profile) {
         uiState.profile?.let { p ->
             p.diabetesType?.let { selectedDiabetesType = it }
+            p.gender?.takeIf { it.isNotBlank() }?.let { selectedGender = it }
             p.age?.let { age = "$it years" }
             p.heightCm?.let { height = "${it.toInt()} cm" }
             p.weightKg?.let { weight = "${it.toInt()} kg" }
@@ -211,7 +213,17 @@ fun PatientProfileScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // 4. Age iOS Liquid Glass Slider
+            // 4. Gender iOS Liquid Glass Slider
+            IosLiquidGlassSlider(
+                label = "Gender",
+                items = listOf("Male", "Female", "Other"),
+                selectedItem = selectedGender,
+                onItemSelected = { selectedGender = it },
+            )
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            // 5. Age iOS Liquid Glass Slider
             IosLiquidGlassSlider(
                 label = "Age",
                 items = ageRange,
@@ -253,6 +265,7 @@ fun PatientProfileScreen(
 
                     viewModel.savePatientDetails(
                         diabetesType = selectedDiabetesType,
+                        gender = selectedGender,
                         age = ageNum,
                         heightCm = heightNum,
                         weightKg = weightNum,
