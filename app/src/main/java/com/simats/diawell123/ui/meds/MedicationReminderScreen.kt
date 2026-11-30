@@ -435,6 +435,20 @@ fun MedicationReminderScreen(
                                 DiaWellNotificationHelper.cancelSnoozeAlarm(context, medId)
                                 if (!isDailySchedule) {
                                     DiaWellNotificationHelper.cancelMedicationAlarm(context, medId)
+                                } else {
+                                    val persisted = com.simats.diawell123.data.local.MedicationAlarmStorage.getReminder(context, medId)
+                                    if (persisted != null && persisted.isActive) {
+                                        DiaWellNotificationHelper.scheduleNextDailyMedicationAlarm(
+                                            context = context,
+                                            medId = medId,
+                                            medName = medNameStr,
+                                            dose = activeMed?.dose ?: persisted.dosage,
+                                            hour = persisted.hour,
+                                            minute = persisted.minute,
+                                            userId = persisted.userId,
+                                            userName = persisted.userName
+                                        )
+                                    }
                                 }
                                 viewModel.updateStatus(
                                     medicationId = medId,
