@@ -38,6 +38,7 @@ interface ProfileRepository {
 
     suspend fun savePatientDetails(
         diabetesType: String,
+        gender: String? = null,
         age: Int?,
         heightCm: Float?,
         weightKg: Float?,
@@ -155,6 +156,7 @@ class ProfileRepositoryImpl(
 
     override suspend fun savePatientDetails(
         diabetesType: String,
+        gender: String?,
         age: Int?,
         heightCm: Float?,
         weightKg: Float?,
@@ -168,6 +170,7 @@ class ProfileRepositoryImpl(
             val request = PatientDetailsRequest(
                 userId = safeUserId,
                 diabetesType = diabetesType,
+                gender = gender,
                 age = age,
                 heightCm = heightCm,
                 weightKg = weightKg,
