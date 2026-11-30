@@ -372,6 +372,8 @@ fun HomeScreen(
                                                 bgCircleColor = Color.White.copy(alpha = 0.25f),
                                                 borderColor = Color.White.copy(alpha = 0.90f),
                                                 textColor = Color.White,
+                                                age = ProfileState.userAge ?: data?.profile?.age,
+                                                gender = ProfileState.userGender.ifBlank { data?.profile?.gender ?: "Male" },
                                             )
                                         }
                                     }
