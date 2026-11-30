@@ -94,7 +94,9 @@ class HomeViewModel(
                             userId = data.userId,
                             fullName = data.profile?.name,
                             profilePicBase64 = data.profile?.profilePic,
-                            profilePhotoUrl = data.profile?.photoUrl
+                            profilePhotoUrl = data.profile?.photoUrl,
+                            gender = data.profile?.gender,
+                            age = data.profile?.age
                         )
 
                         // Sync latest dashboard health metrics to Home Screen Widget
