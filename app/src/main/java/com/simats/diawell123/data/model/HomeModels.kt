@@ -92,6 +92,12 @@ data class HomeProfile(
     @SerializedName("diabetes_type")
     val diabetesType: String = "Type 2",
 
+    @SerializedName("age")
+    val age: Int? = null,
+
+    @SerializedName("gender")
+    val gender: String? = null,
+
     @SerializedName("photo_url")
     val photoUrl: String? = null,
 
