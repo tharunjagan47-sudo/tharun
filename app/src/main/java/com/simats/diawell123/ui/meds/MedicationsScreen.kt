@@ -1,6 +1,8 @@
 package com.simats.diawell123.ui.meds
 import com.simats.diawell123.ui.theme.AppTheme
 
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,15 +26,22 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Air
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Medication
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Sanitizer
 import androidx.compose.material.icons.rounded.Vaccines
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.rounded.WaterDrop
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -81,6 +90,15 @@ fun MedicationsScreen(
     val medsData = uiState.data
     val context = LocalContext.current
 
+    var isSelectionMode by remember { mutableStateOf(false) }
+    var selectedMedIds by remember { mutableStateOf<Set<Int>>(emptySet()) }
+    var showDeleteConfirmDialog by remember { mutableStateOf(false) }
+
+    BackHandler(enabled = isSelectionMode) {
+        isSelectionMode = false
+        selectedMedIds = emptySet()
+    }
+
     LaunchedEffect(Unit) {
         if (medsData == null) {
             viewModel.loadMedications(isPullToRefresh = false)
@@ -115,23 +133,152 @@ fun MedicationsScreen(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 // Top Bar & Add Button (Pops Up)
+                val topMedications = medsData?.medications ?: emptyList()
                 ElementPopUpContainer(delayMillis = 0) {
                     Column {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            StyledBackButton(onBackClick = onBackClick)
+                            StyledBackButton(
+                                onBackClick = {
+                                    if (isSelectionMode) {
+                                        isSelectionMode = false
+                                        selectedMedIds = emptySet()
+                                    } else {
+                                        onBackClick()
+                                    }
+                                }
+                            )
 
-                            Spacer(modifier = Modifier.width(14.dp))
+                            Spacer(modifier = Modifier.width(12.dp))
 
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Medications",
-                                    fontSize = 24.sp,
+                                    text = if (isSelectionMode) "${selectedMedIds.size} selected" else "Medications",
+                                    fontSize = if (isSelectionMode) 19.sp else 24.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = AppTheme.colors.textPrimary,
+                                    maxLines = 1,
                                 )
+                            }
+
+                            if (topMedications.isNotEmpty()) {
+                                if (isSelectionMode) {
+                                    val allSelected = selectedMedIds.size == topMedications.size
+                                    Box(
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(12.dp))
+                                            .background(AppTheme.colors.elevatedSurface)
+                                            .border(1.dp, AppTheme.colors.border, RoundedCornerShape(12.dp))
+                                            .clickable {
+                                                selectedMedIds = if (allSelected) {
+                                                    emptySet()
+                                                } else {
+                                                    topMedications.map { it.id }.toSet()
+                                                }
+                                            }
+                                            .padding(horizontal = 10.dp, vertical = 7.dp),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Text(
+                                            text = if (allSelected) "Clear" else "All",
+                                            fontSize = 11.5.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = AppTheme.colors.textPrimary,
+                                        )
+                                    }
+
+                                    Spacer(modifier = Modifier.width(6.dp))
+
+                                    Box(
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(12.dp))
+                                            .background(
+                                                if (selectedMedIds.isNotEmpty()) Color(0xFFEF4444).copy(alpha = 0.16f)
+                                                else AppTheme.colors.elevatedSurface
+                                            )
+                                            .border(
+                                                1.dp,
+                                                if (selectedMedIds.isNotEmpty()) Color(0xFFEF4444) else AppTheme.colors.border,
+                                                RoundedCornerShape(12.dp)
+                                            )
+                                            .clickable(enabled = selectedMedIds.isNotEmpty()) {
+                                                showDeleteConfirmDialog = true
+                                            }
+                                            .padding(horizontal = 10.dp, vertical = 7.dp),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Icon(
+                                                imageVector = Icons.Rounded.DeleteOutline,
+                                                contentDescription = "Delete Selected",
+                                                tint = if (selectedMedIds.isNotEmpty()) Color(0xFFEF4444) else AppTheme.colors.textMuted,
+                                                modifier = Modifier.size(16.dp),
+                                            )
+                                            Spacer(modifier = Modifier.width(4.dp))
+                                            Text(
+                                                text = "Delete",
+                                                fontSize = 11.5.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = if (selectedMedIds.isNotEmpty()) Color(0xFFEF4444) else AppTheme.colors.textMuted,
+                                            )
+                                        }
+                                    }
+
+                                    Spacer(modifier = Modifier.width(6.dp))
+
+                                    Box(
+                                        modifier = Modifier
+                                            .size(34.dp)
+                                            .clip(CircleShape)
+                                            .background(AppTheme.colors.elevatedSurface)
+                                            .border(1.dp, AppTheme.colors.border, CircleShape)
+                                            .clickable {
+                                                isSelectionMode = false
+                                                selectedMedIds = emptySet()
+                                            },
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Close,
+                                            contentDescription = "Cancel Selection",
+                                            tint = AppTheme.colors.textSecondary,
+                                            modifier = Modifier.size(16.dp),
+                                        )
+                                    }
+                                } else {
+                                    Box(
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(12.dp))
+                                            .background(
+                                                if (AppTheme.colors.isDark) AppTheme.colors.elevatedSurface else Color(0xFFF5F3FF)
+                                            )
+                                            .border(1.dp, Color(0xFFA855F7).copy(alpha = 0.5f), RoundedCornerShape(12.dp))
+                                            .clickable {
+                                                isSelectionMode = true
+                                                selectedMedIds = emptySet()
+                                            }
+                                            .padding(horizontal = 10.dp, vertical = 7.dp),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Icon(
+                                                imageVector = Icons.Rounded.Checklist,
+                                                contentDescription = "Select Reminders",
+                                                tint = Color(0xFFA855F7),
+                                                modifier = Modifier.size(15.dp),
+                                            )
+                                            Spacer(modifier = Modifier.width(4.dp))
+                                            Text(
+                                                text = "Select",
+                                                fontSize = 12.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = Color(0xFFA855F7),
+                                            )
+                                        }
+                                    }
+                                }
                             }
                         }
 
@@ -305,6 +452,7 @@ fun MedicationsScreen(
                             hexColor = item.statusColor,
                             hexBg = item.statusBg
                         )
+                        val isItemSelected = selectedMedIds.contains(item.id)
                         ElementPopUpContainer(delayMillis = 80 * (index + 1)) {
                             MedicationScheduleCard(
                                 time = item.reminderTime,
@@ -318,9 +466,19 @@ fun MedicationsScreen(
                                 primaryIngredient = item.primaryIngredient,
                                 timing = item.timing,
                                 scheduleTag = formatMedicationScheduleLabel(item.reminderDate, item.frequency),
+                                isSelectionMode = isSelectionMode,
+                                isSelected = isItemSelected,
                                 onClick = {
-                                    viewModel.setSelectedMedication(item)
-                                    onReminderClick(item)
+                                    if (isSelectionMode) {
+                                        selectedMedIds = if (isItemSelected) {
+                                            selectedMedIds - item.id
+                                        } else {
+                                            selectedMedIds + item.id
+                                        }
+                                    } else {
+                                        viewModel.setSelectedMedication(item)
+                                        onReminderClick(item)
+                                    }
                                 },
                             )
                         }
@@ -342,6 +500,58 @@ fun MedicationsScreen(
                 )
             }
         }
+
+        if (showDeleteConfirmDialog) {
+            val count = selectedMedIds.size
+            AlertDialog(
+                onDismissRequest = { showDeleteConfirmDialog = false },
+                containerColor = AppTheme.colors.cardBackground,
+                title = {
+                    Text(
+                        text = if (count == 1) "Delete Reminder?" else "Delete $count Reminders?",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = AppTheme.colors.textPrimary,
+                    )
+                },
+                text = {
+                    Text(
+                        text = "Selected medication reminder(s) and their scheduled alarms will be permanently removed.",
+                        fontSize = 13.sp,
+                        color = AppTheme.colors.textSecondary,
+                    )
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            val idsToDelete = selectedMedIds
+                            showDeleteConfirmDialog = false
+                            isSelectionMode = false
+                            selectedMedIds = emptySet()
+                            viewModel.deleteSelectedMedications(
+                                context = context,
+                                medicationIds = idsToDelete,
+                                onComplete = { deleted, failed ->
+                                    val msg = if (failed == 0) {
+                                        "Deleted $deleted reminder(s)"
+                                    } else {
+                                        "Deleted $deleted reminder(s), $failed failed"
+                                    }
+                                    Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                                }
+                            )
+                        }
+                    ) {
+                        Text("Delete", color = Color(0xFFEF4444), fontWeight = FontWeight.Bold)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showDeleteConfirmDialog = false }) {
+                        Text("Cancel", color = AppTheme.colors.textSecondary)
+                    }
+                },
+            )
+        }
     }
 }
 
@@ -358,6 +568,8 @@ fun MedicationScheduleCard(
     primaryIngredient: String = "",
     timing: String = "",
     scheduleTag: String = "",
+    isSelectionMode: Boolean = false,
+    isSelected: Boolean = false,
     onClick: () -> Unit = {},
 ) {
     val iconVector = when {
@@ -372,8 +584,15 @@ fun MedicationScheduleCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(AppTheme.colors.cardBackground)
-            .border(1.dp, AppTheme.colors.border, RoundedCornerShape(20.dp))
+            .background(
+                if (isSelectionMode && isSelected) Color(0xFFA855F7).copy(alpha = 0.12f)
+                else AppTheme.colors.cardBackground
+            )
+            .border(
+                width = if (isSelectionMode && isSelected) 1.5.dp else 1.dp,
+                color = if (isSelectionMode && isSelected) Color(0xFFA855F7) else AppTheme.colors.border,
+                shape = RoundedCornerShape(20.dp)
+            )
             .clickable { onClick() }
             .padding(18.dp),
     ) {
@@ -386,6 +605,15 @@ fun MedicationScheduleCard(
                 modifier = Modifier.weight(1f).padding(end = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                if (isSelectionMode) {
+                    Icon(
+                        imageVector = if (isSelected) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
+                        contentDescription = if (isSelected) "Selected" else "Not selected",
+                        tint = if (isSelected) Color(0xFFA855F7) else AppTheme.colors.textMuted,
+                        modifier = Modifier.size(24.dp),
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                }
                 Box(
                     modifier = Modifier
                         .size(44.dp)
