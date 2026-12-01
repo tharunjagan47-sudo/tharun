@@ -251,8 +251,10 @@ fun ChatScreen(
         }
     }
 
-    fun startVoiceInput() {
-        openedVoiceFromChat = true
+    fun startVoiceInput(fromChatButton: Boolean = true) {
+        if (fromChatButton) {
+            openedVoiceFromChat = true
+        }
         val permission = android.Manifest.permission.RECORD_AUDIO
         if (ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED) {
             beginLiveVoiceSession()
@@ -771,8 +773,8 @@ fun ChatScreen(
             onOrbTap = {
                 when (voiceState) {
                     JarvisVoiceState.LISTENING -> voiceManager.stopListening()
-                    JarvisVoiceState.SPEAKING -> beginLiveVoiceSession()
-                    else -> beginLiveVoiceSession()
+                    JarvisVoiceState.SPEAKING -> startVoiceInput(fromChatButton = false)
+                    else -> startVoiceInput(fromChatButton = false)
                 }
             },
             onQuickVoiceCommand = { cmd ->
