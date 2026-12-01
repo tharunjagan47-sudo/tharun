@@ -112,15 +112,15 @@ class ChatViewModelTest {
         val fibreMetric = metrics.firstOrNull { it.badgeType == BadgeType.HIGH_FIBRE }
         assertNotNull(fibreMetric)
         assertTrue(fibreMetric!!.isHighlight)
-        assertEquals("🌾 High-Fibre: 5.1g", fibreMetric.label)
+        assertEquals("High-Fibre: 5.1g", fibreMetric.label)
 
         val calMetric = metrics.firstOrNull { it.badgeType == BadgeType.CALORIES }
         assertNotNull(calMetric)
-        assertEquals("🔥 195 kcal", calMetric!!.label)
+        assertEquals("195 kcal", calMetric!!.label)
 
         val carbMetric = metrics.firstOrNull { it.badgeType == BadgeType.CARBOHYDRATES }
         assertNotNull(carbMetric)
-        assertEquals("🍞 Carbs: 30.9g", carbMetric!!.label)
+        assertEquals("Carbs: 30.9g", carbMetric!!.label)
     }
 
     @Test
@@ -131,7 +131,7 @@ class ChatViewModelTest {
         val fibreMetric = metrics.firstOrNull { it.badgeType == BadgeType.HIGH_FIBRE }
         assertNotNull(fibreMetric)
         assertFalse(fibreMetric!!.isHighlight)
-        assertEquals("🌾 Fibre: 1.86g", fibreMetric.label)
+        assertEquals("Fibre: 1.86g", fibreMetric.label)
     }
 
     @Test
@@ -142,6 +142,6 @@ class ChatViewModelTest {
         val metMetric = metrics.firstOrNull { it.badgeType == BadgeType.MET_ACTIVITY }
         assertNotNull(metMetric)
         assertTrue(metMetric!!.isHighlight)
-        assertEquals("⚡ 4.3 METs", metMetric.label)
+        assertEquals("4.3 METs", metMetric.label)
     }
 }
