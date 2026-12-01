@@ -443,9 +443,16 @@ object SnapFoodAnalyzer {
             "http://10.0.2.2/diawell_backend/ai/analyze_food.php"
         )
 
+        val defaultMealType = when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
+            in 5..11 -> "Breakfast"
+            in 12..15 -> "Lunch"
+            in 16..18 -> "Snack"
+            else -> "Dinner"
+        }
+
         val jsonPayload = JSONObject().apply {
             put("image_base64", base64Image)
-            put("meal_type", "Lunch")
+            put("meal_type", defaultMealType)
         }
         val requestBody = jsonPayload.toString().toRequestBody("application/json".toMediaType())
 
@@ -484,7 +491,15 @@ object SnapFoodAnalyzer {
     ): SnapFoodAnalysis? {
         val base64Image = encodeBitmapToBase64(bitmap) ?: return null
 
-        val prompt = "Identify all foods and portion sizes in this photo (Indian or international dishes). Compute realistic nutrition totals specifically for what you see. Return ONLY valid JSON with keys: dish_name (string), calories (int), protein_g (int), carbs_g (int), fat_g (int), fiber_g (int), health_score (int 1-10 for diabetes), health_reason (short 1-line string), items (array of {name: string, calories: int})."
+        val prompt = "You are an expert Indian and international clinical nutritionist analyzing a meal photo. " +
+            "Carefully distinguish Indian dishes by shape, texture, and sides: " +
+            "Idli (round white steamed cakes) vs Appam vs Dhokla (yellow spongy squares); " +
+            "Dosa (thin crisp crepe) vs Uttapam vs Chapati/Roti (soft round wheat flatbread) vs Naan vs Parotta vs Poori; " +
+            "Sambar vs Rasam vs Dal vs Curry; Biryani vs Curd Rice vs Pongal vs Upma vs Poha; Vada vs Samosa. " +
+            "Identify ALL visible foods and portion sizes. Return ONLY valid JSON with keys: " +
+            "dish_name (string), meal_type (Breakfast|Lunch|Snack|Dinner), calories (int), protein_g (int), carbs_g (int), fat_g (int), fiber_g (int), " +
+            "health_score (int 1-10 for diabetes), health_reason (short 1-line diabetic advice), " +
+            "items (array of {name: string, portion: string, calories: int, carbs_g: float, protein_g: float, fat_g: float, fiber_g: float})."
 
         val jsonPayload = JSONObject().apply {
             put("model", "qwen2.5vl:3b")
@@ -495,8 +510,8 @@ object SnapFoodAnalyzer {
             put("keep_alive", "30m")
             put("options", JSONObject().apply {
                 put("temperature", 0.1)
-                put("num_predict", 220)
-                put("num_ctx", 1024)
+                put("num_predict", 420)
+                put("num_ctx", 2048)
             })
         }
         val requestBody = jsonPayload.toString().toRequestBody("application/json".toMediaType())
@@ -539,14 +554,14 @@ object SnapFoodAnalyzer {
 
     private suspend fun encodeBitmapToBase64(bitmap: Bitmap): String? = withContext(Dispatchers.Default) {
         try {
-            val maxDim = 512
+            val maxDim = 640
             val scale = (maxDim.toFloat() / maxOf(bitmap.width, bitmap.height)).coerceAtMost(1.0f)
             val scaledBmp = if (scale < 1.0f) {
                 Bitmap.createScaledBitmap(bitmap, (bitmap.width * scale).toInt(), (bitmap.height * scale).toInt(), true)
             } else bitmap
 
             val stream = ByteArrayOutputStream()
-            scaledBmp.compress(Bitmap.CompressFormat.JPEG, 80, stream)
+            scaledBmp.compress(Bitmap.CompressFormat.JPEG, 85, stream)
             val b64 = Base64.encodeToString(stream.toByteArray(), Base64.NO_WRAP)
             if (scaledBmp != bitmap) scaledBmp.recycle()
             b64
@@ -571,11 +586,34 @@ object SnapFoodAnalyzer {
 
         val dishName = rawName
         val mealSlot = dataObj.optString("meal_type", dataObj.optString("meal_slot", "Lunch"))
-        val calories = dataObj.optInt("calories", 320).coerceAtLeast(50)
-        val carbs = dataObj.optDouble("carbs_g", 38.0).toFloat().coerceAtLeast(0f)
-        val protein = dataObj.optDouble("protein_g", 12.0).toFloat().coerceAtLeast(0f)
-        val fat = dataObj.optDouble("fat_g", 8.0).toFloat().coerceAtLeast(0f)
-        val fiber = dataObj.optDouble("fiber_g", 5.0).toFloat().coerceAtLeast(0f)
+        var calories = dataObj.optInt("calories", 0)
+        var carbs = dataObj.optDouble("carbs_g", 0.0).toFloat().coerceAtLeast(0f)
+        var protein = dataObj.optDouble("protein_g", 0.0).toFloat().coerceAtLeast(0f)
+        var fat = dataObj.optDouble("fat_g", 0.0).toFloat().coerceAtLeast(0f)
+        var fiber = dataObj.optDouble("fiber_g", 0.0).toFloat().coerceAtLeast(0f)
+        if (calories <= 50 || (carbs == 0f && protein == 0f && fat == 0f)) {
+            val matchedTemplate = templateBreakdowns.firstOrNull {
+                it.detectedDishName.contains(dishName, ignoreCase = true) ||
+                    dishName.split(" ", ",", "&", "+").any { tok ->
+                        tok.length >= 4 && it.detectedDishName.contains(tok, ignoreCase = true)
+                    }
+            }
+            if (matchedTemplate != null) {
+                if (calories <= 50) calories = matchedTemplate.baseCalories
+                if (carbs == 0f) carbs = matchedTemplate.baseCarbs
+                if (protein == 0f) protein = matchedTemplate.baseProtein
+                if (fat == 0f) fat = matchedTemplate.baseFat
+                if (fiber == 0f) fiber = matchedTemplate.baseFiber
+            } else {
+                if (calories <= 50) calories = 320
+                if (carbs == 0f && protein == 0f && fat == 0f) {
+                    carbs = 42f
+                    protein = 11f
+                    fat = 9f
+                    fiber = 5f
+                }
+            }
+        }
         val score = dataObj.optDouble("health_score", 8.0).toFloat().coerceIn(1.0f, 10.0f)
         val explanation = dataObj.optString("health_reason", "Nutritionally balanced meal with moderate glycemic impact.")
 
@@ -849,7 +887,11 @@ object SnapFoodAnalyzer {
 
         val chosenTemplate = when {
             redCount > totalPixels * 0.10f && yellowGoldenCount > totalPixels * 0.08f -> {
-                templateBreakdowns.firstOrNull { it.detectedDishName.contains("Pizza", ignoreCase = true) }
+                when (defaultSlot) {
+                    "Breakfast" -> templateBreakdowns.firstOrNull { it.detectedDishName.contains("Dosa", ignoreCase = true) }
+                    "Dinner" -> templateBreakdowns.firstOrNull { it.detectedDishName.contains("Chapati", ignoreCase = true) }
+                    else -> templateBreakdowns.firstOrNull { it.detectedDishName.contains("Brown Rice", ignoreCase = true) }
+                }
             }
             greenCount > totalPixels * 0.16f -> {
                 templateBreakdowns.firstOrNull { it.detectedDishName.contains("Salad", ignoreCase = true) }
