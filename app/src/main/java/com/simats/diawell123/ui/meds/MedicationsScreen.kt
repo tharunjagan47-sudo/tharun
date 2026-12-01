@@ -424,9 +424,11 @@ fun MedicationsScreen(
                                     .background(Color(0xFFA855F7).copy(alpha = 0.15f)),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(
-                                    text = "💊",
-                                    fontSize = 28.sp
+                                Icon(
+                                    imageVector = Icons.Rounded.Medication,
+                                    contentDescription = "Medications",
+                                    tint = Color(0xFFA855F7),
+                                    modifier = Modifier.size(28.dp),
                                 )
                             }
                             Spacer(modifier = Modifier.height(10.dp))
@@ -438,7 +440,7 @@ fun MedicationsScreen(
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "Tap '+ Add medication' above to add your daily tablets and configure schedules.",
+                                text = "Tap '+ Add Med' above to add your daily tablets and configure schedules.",
                                 fontSize = 12.sp,
                                 color = AppTheme.colors.textSecondary,
                                 textAlign = TextAlign.Center
@@ -621,9 +623,11 @@ fun MedicationScheduleCard(
                         .background(Color(0xFFA855F7).copy(alpha = 0.15f)),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = resolveMedEmoji(dosageForm, name),
-                        fontSize = 22.sp
+                    Icon(
+                        imageVector = iconVector,
+                        contentDescription = dosageForm,
+                        tint = Color(0xFFA855F7),
+                        modifier = Modifier.size(22.dp),
                     )
                 }
                 Spacer(modifier = Modifier.width(14.dp))
