@@ -1,10 +1,13 @@
 package com.simats.diawell123.ui.diet
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -115,6 +118,37 @@ fun SnapFoodCameraOverlay(
         if (bitmap != null) {
             isAnalyzing = true
             onPhotoCaptured(bitmap, null, null)
+        }
+    }
+
+    // Runtime Camera permission launcher (shows Allow / Don't allow dialog directly)
+    val cameraPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if (isGranted) {
+            try {
+                cameraLauncher.launch(null)
+            } catch (e: Exception) {
+                Toast.makeText(context, "Unable to capture photo.", Toast.LENGTH_SHORT).show()
+            }
+        } else {
+            Toast.makeText(context, "Camera permission is required to snap food.", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun launchCameraWithPermission() {
+        val hasPermission = ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.CAMERA
+        ) == PackageManager.PERMISSION_GRANTED
+        if (hasPermission) {
+            try {
+                cameraLauncher.launch(null)
+            } catch (e: Exception) {
+                Toast.makeText(context, "Unable to capture photo.", Toast.LENGTH_SHORT).show()
+            }
+        } else {
+            cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
         }
     }
 
@@ -346,11 +380,7 @@ fun SnapFoodCameraOverlay(
                                     Brush.linearGradient(listOf(Color(0xFF7E22CE), Color(0xFFA855F7), Color(0xFF00E5FF)))
                                 )
                                 .clickable {
-                                    try {
-                                        cameraLauncher.launch(null)
-                                    } catch (e: Exception) {
-                                        Toast.makeText(context, "Unable to capture photo.", Toast.LENGTH_SHORT).show()
-                                    }
+                                    launchCameraWithPermission()
                                 },
                             contentAlignment = Alignment.Center
                         ) {
