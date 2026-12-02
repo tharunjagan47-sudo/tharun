@@ -35,5 +35,6 @@ data class SnapFoodAnalysis(
     val imageBitmap: Bitmap? = null,
     val imageUri: Uri? = null,
     val icon: String = "restaurant",
-    val needsUserSelection: Boolean = false
+    val needsUserSelection: Boolean = false,
+    val analyzedByAi: Boolean = true
 )

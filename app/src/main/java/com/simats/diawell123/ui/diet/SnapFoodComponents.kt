@@ -8,6 +8,8 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
+import java.io.File
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -111,13 +113,30 @@ fun SnapFoodCameraOverlay(
         SnapFoodAnalyzer.preWarmModel()
     }
 
-    // System camera capture launcher
+    // Full-resolution camera capture launcher via FileProvider (avoids tiny TakePicturePreview thumbnails)
+    var pendingCameraUri by remember { mutableStateOf<Uri?>(null) }
     val cameraLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.TakePicturePreview()
-    ) { bitmap ->
-        if (bitmap != null) {
+        contract = ActivityResultContracts.TakePicture()
+    ) { success ->
+        val capturedUri = pendingCameraUri
+        if (success && capturedUri != null) {
             isAnalyzing = true
-            onPhotoCaptured(bitmap, null, null)
+            onPhotoCaptured(null, capturedUri, null)
+        }
+    }
+
+    fun startCameraCapture() {
+        try {
+            val photoFile = File(context.cacheDir, "snap_food_${System.currentTimeMillis()}.jpg")
+            val uri = FileProvider.getUriForFile(
+                context,
+                "${context.packageName}.fileprovider",
+                photoFile
+            )
+            pendingCameraUri = uri
+            cameraLauncher.launch(uri)
+        } catch (e: Exception) {
+            Toast.makeText(context, "Unable to capture photo.", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -126,11 +145,7 @@ fun SnapFoodCameraOverlay(
         contract = ActivityResultContracts.RequestPermission()
     ) { isGranted ->
         if (isGranted) {
-            try {
-                cameraLauncher.launch(null)
-            } catch (e: Exception) {
-                Toast.makeText(context, "Unable to capture photo.", Toast.LENGTH_SHORT).show()
-            }
+            startCameraCapture()
         } else {
             Toast.makeText(context, "Camera permission is required to snap food.", Toast.LENGTH_SHORT).show()
         }
@@ -142,11 +157,7 @@ fun SnapFoodCameraOverlay(
             Manifest.permission.CAMERA
         ) == PackageManager.PERMISSION_GRANTED
         if (hasPermission) {
-            try {
-                cameraLauncher.launch(null)
-            } catch (e: Exception) {
-                Toast.makeText(context, "Unable to capture photo.", Toast.LENGTH_SHORT).show()
-            }
+            startCameraCapture()
         } else {
             cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
         }
@@ -630,26 +641,27 @@ fun MealNutritionBreakdownSheet(
                         )
                     }
 
+                    val badgeColor = if (analysis.analyzedByAi) Color(0xFF10B981) else Color(0xFFF59E0B)
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(10.dp))
-                            .background(Color(0xFF10B981).copy(alpha = 0.15f))
-                            .border(1.dp, Color(0xFF10B981).copy(alpha = 0.3f), RoundedCornerShape(10.dp))
+                            .background(badgeColor.copy(alpha = 0.15f))
+                            .border(1.dp, badgeColor.copy(alpha = 0.3f), RoundedCornerShape(10.dp))
                             .padding(horizontal = 10.dp, vertical = 6.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Rounded.AutoAwesome,
                                 contentDescription = null,
-                                tint = Color(0xFF10B981),
+                                tint = badgeColor,
                                 modifier = Modifier.size(13.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "AI Verified",
+                                text = if (analysis.analyzedByAi) "Qwen AI" else "Offline Est.",
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF10B981)
+                                color = badgeColor
                             )
                         }
                     }
