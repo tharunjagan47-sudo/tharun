@@ -3,13 +3,17 @@ package com.simats.diawell123.data.repository
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
+import android.media.ExifInterface
 import android.net.Uri
 import android.util.Base64
+import android.util.Log
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.label.ImageLabeling
 import com.google.mlkit.vision.label.defaults.ImageLabelerOptions
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
+import com.simats.diawell123.data.api.ApiClient
 import com.simats.diawell123.data.api.NetworkConstants
 import com.simats.diawell123.data.model.HealthFoodItem
 import com.simats.diawell123.data.model.SnapFoodAnalysis
@@ -39,16 +43,52 @@ import java.util.concurrent.TimeUnit
  */
 object SnapFoodAnalyzer {
 
+    private const val TAG = "SnapFoodAnalyzer"
+
     private val httpClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
-            .connectTimeout(5000, TimeUnit.MILLISECONDS)
-            .readTimeout(120, TimeUnit.SECONDS)
+            .connectTimeout(2500, TimeUnit.MILLISECONDS)
+            .readTimeout(95, TimeUnit.SECONDS)
             .writeTimeout(45, TimeUnit.SECONDS)
             .build()
     }
 
+    private val ngrokHttpClient: OkHttpClient by lazy {
+        httpClient.newBuilder()
+            .connectTimeout(10, TimeUnit.SECONDS)
+            .build()
+    }
+
+    private fun clientForUrl(url: String): OkHttpClient =
+        if (url.startsWith("https://", ignoreCase = true)) ngrokHttpClient else httpClient
+
     private val ollamaBaseUrl: String
         get() = if (NetworkConstants.isEmulator) "http://10.0.2.2:11434" else "http://127.0.0.1:11434"
+
+    @Volatile
+    private var lastWorkingPhpEndpoint: String? = null
+
+    private fun getCandidatePhpEndpoints(): List<String> {
+        val preferred = "${ApiClient.getPreferredPhpBaseUrl()}ai/analyze_food.php"
+        val ngrokUrl = "${NetworkConstants.NGROK_BASE_URL}ai/analyze_food.php"
+        val base = buildList {
+            lastWorkingPhpEndpoint?.let { add(it) }
+            add(preferred)
+            if (NetworkConstants.isEmulator) {
+                add("http://10.0.2.2/diawell_backend/ai/analyze_food.php")
+                add(ngrokUrl)
+            } else {
+                add("${NetworkConstants.BASE_URL}ai/analyze_food.php")
+                add(ngrokUrl)
+            }
+            add("http://127.0.0.1:8080/diawell_backend/ai/analyze_food.php")
+            add("http://127.0.0.1/diawell_backend/ai/analyze_food.php")
+            add("http://172.23.176.99/diawell_backend/ai/analyze_food.php")
+            add("http://10.0.2.2/diawell_backend/ai/analyze_food.php")
+            add(ngrokUrl)
+        }
+        return base.distinct()
+    }
 
     /**
      * Handcrafted reference breakdowns with verified nutritional values.
@@ -370,17 +410,50 @@ object SnapFoodAnalyzer {
     )
 
     /**
-     * Resolves a Bitmap from either an explicit bitmap or an image Uri.
+     * Resolves a Bitmap from either an explicit bitmap or an image Uri,
+     * applying EXIF orientation and clean downsampling so Vision AI sees an upright, sharp photo.
      */
     private fun resolveBitmap(context: Context?, bitmap: Bitmap?, imageUri: Uri?): Bitmap? {
         if (bitmap != null) return bitmap
         if (context == null || imageUri == null) return null
         return try {
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             context.contentResolver.openInputStream(imageUri)?.use { stream ->
-                val options = BitmapFactory.Options().apply {
-                    inSampleSize = 2 // downsample for performance
-                }
-                BitmapFactory.decodeStream(stream, null, options)
+                BitmapFactory.decodeStream(stream, null, bounds)
+            }
+            var sampleSize = 1
+            val maxSide = maxOf(bounds.outWidth, bounds.outHeight)
+            while (maxSide / sampleSize > 1280) {
+                sampleSize *= 2
+            }
+
+            val decoded = context.contentResolver.openInputStream(imageUri)?.use { stream ->
+                BitmapFactory.decodeStream(stream, null, BitmapFactory.Options().apply {
+                    inSampleSize = sampleSize
+                })
+            } ?: return null
+
+            val rotationDegrees = try {
+                context.contentResolver.openInputStream(imageUri)?.use { exifStream ->
+                    when (ExifInterface(exifStream).getAttributeInt(
+                        ExifInterface.TAG_ORIENTATION,
+                        ExifInterface.ORIENTATION_NORMAL
+                    )) {
+                        ExifInterface.ORIENTATION_ROTATE_90 -> 90f
+                        ExifInterface.ORIENTATION_ROTATE_180 -> 180f
+                        ExifInterface.ORIENTATION_ROTATE_270 -> 270f
+                        else -> 0f
+                    }
+                } ?: 0f
+            } catch (_: Throwable) {
+                0f
+            }
+
+            if (rotationDegrees != 0f) {
+                val matrix = Matrix().apply { postRotate(rotationDegrees) }
+                Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, matrix, true)
+            } else {
+                decoded
             }
         } catch (_: Throwable) {
             null
@@ -391,15 +464,7 @@ object SnapFoodAnalyzer {
      * Silent model pre-warm on screen open: Sends keep-alive ping to analyze_food.php.
      */
     suspend fun preWarmModel() = withContext(Dispatchers.IO) {
-        val endpoints = listOf(
-            "${NetworkConstants.BASE_URL}ai/analyze_food.php",
-            "http://127.0.0.1:8080/diawell_backend/ai/analyze_food.php",
-            "http://172.23.176.99/diawell_backend/ai/analyze_food.php",
-            "http://127.0.0.1/diawell_backend/ai/analyze_food.php",
-            "http://127.0.0.1:8080/DiaWell_backend/ai/analyze_food.php",
-            "http://127.0.0.1/DiaWell_backend/ai/analyze_food.php",
-            "http://10.0.2.2/diawell_backend/ai/analyze_food.php"
-        )
+        val endpoints = getCandidatePhpEndpoints()
         val jsonPayload = JSONObject().apply {
             put("warmup", true)
         }
@@ -409,16 +474,19 @@ object SnapFoodAnalyzer {
             try {
                 val request = Request.Builder()
                     .url(endpoint)
+                    .header("ngrok-skip-browser-warning", "true")
+                    .header("User-Agent", "DiaWell-Android-Client")
                     .post(requestBody)
                     .build()
-                val response = httpClient.newCall(request).execute()
-                if (response.isSuccessful) {
-                    response.close()
-                    break
+                clientForUrl(endpoint).newCall(request).execute().use { response ->
+                    if (response.isSuccessful) {
+                        lastWorkingPhpEndpoint = endpoint
+                        Log.d(TAG, "preWarmModel succeeded on $endpoint")
+                        return@withContext
+                    }
                 }
-                response.close()
-            } catch (_: Throwable) {
-                // Try next
+            } catch (t: Throwable) {
+                Log.d(TAG, "preWarmModel skipped $endpoint: ${t.message}")
             }
         }
     }
@@ -433,15 +501,7 @@ object SnapFoodAnalyzer {
     ): SnapFoodAnalysis? {
         val base64Image = encodeBitmapToBase64(bitmap) ?: return null
 
-        val endpoints = listOf(
-            "${NetworkConstants.BASE_URL}ai/analyze_food.php",
-            "http://127.0.0.1:8080/diawell_backend/ai/analyze_food.php",
-            "http://172.23.176.99/diawell_backend/ai/analyze_food.php",
-            "http://127.0.0.1/diawell_backend/ai/analyze_food.php",
-            "http://127.0.0.1:8080/DiaWell_backend/ai/analyze_food.php",
-            "http://127.0.0.1/DiaWell_backend/ai/analyze_food.php",
-            "http://10.0.2.2/diawell_backend/ai/analyze_food.php"
-        )
+        val endpoints = getCandidatePhpEndpoints()
 
         val defaultMealType = when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
             in 5..11 -> "Breakfast"
@@ -458,24 +518,34 @@ object SnapFoodAnalyzer {
 
         for (endpoint in endpoints) {
             try {
+                Log.d(TAG, "Trying PHP Qwen Vision endpoint: $endpoint (b64=${base64Image.length})")
                 val request = Request.Builder()
                     .url(endpoint)
+                    .header("ngrok-skip-browser-warning", "true")
+                    .header("User-Agent", "DiaWell-Android-Client")
                     .post(requestBody)
                     .build()
 
-                val response = httpClient.newCall(request).execute()
-                if (response.isSuccessful) {
-                    val bodyString = response.body?.string() ?: continue
-                    val rootJson = JSONObject(bodyString)
-                    if (rootJson.optBoolean("success", false)) {
-                        val analysis = parseVisionJsonResponse(rootJson, bitmap, imageUri, userGlucose)
-                        if (analysis != null) {
-                            return analysis
+                clientForUrl(endpoint).newCall(request).execute().use { response ->
+                    if (response.isSuccessful) {
+                        val bodyString = response.body?.string() ?: return@use
+                        val rootJson = JSONObject(bodyString)
+                        if (rootJson.optBoolean("success", false)) {
+                            lastWorkingPhpEndpoint = endpoint
+                            val analysis = parseVisionJsonResponse(rootJson, bitmap, imageUri, userGlucose)
+                            if (analysis != null) {
+                                Log.d(TAG, "PHP Qwen Vision succeeded ($endpoint): ${analysis.detectedDishName} / ${analysis.baseCalories} kcal")
+                                return analysis
+                            }
+                        } else {
+                            Log.w(TAG, "PHP Vision non-success ($endpoint): $bodyString")
                         }
+                    } else {
+                        Log.w(TAG, "PHP Vision HTTP ${response.code} on $endpoint")
                     }
                 }
-            } catch (_: Throwable) {
-                // Try next endpoint candidate
+            } catch (t: Throwable) {
+                Log.w(TAG, "PHP Vision failed on $endpoint: ${t.javaClass.simpleName}: ${t.message}")
             }
         }
         return null
@@ -491,15 +561,17 @@ object SnapFoodAnalyzer {
     ): SnapFoodAnalysis? {
         val base64Image = encodeBitmapToBase64(bitmap) ?: return null
 
-        val prompt = "You are an expert Indian and international clinical nutritionist analyzing a meal photo. " +
-            "Carefully distinguish Indian dishes by shape, texture, and sides: " +
-            "Idli (round white steamed cakes) vs Appam vs Dhokla (yellow spongy squares); " +
-            "Dosa (thin crisp crepe) vs Uttapam vs Chapati/Roti (soft round wheat flatbread) vs Naan vs Parotta vs Poori; " +
-            "Sambar vs Rasam vs Dal vs Curry; Biryani vs Curd Rice vs Pongal vs Upma vs Poha; Vada vs Samosa. " +
-            "Identify ALL visible foods and portion sizes. Return ONLY valid JSON with keys: " +
-            "dish_name (string), meal_type (Breakfast|Lunch|Snack|Dinner), calories (int), protein_g (int), carbs_g (int), fat_g (int), fiber_g (int), " +
-            "health_score (int 1-10 for diabetes), health_reason (short 1-line diabetic advice), " +
-            "items (array of {name: string, portion: string, calories: int, carbs_g: float, protein_g: float, fat_g: float, fiber_g: float})."
+        val prompt = "Look closely at this food photo and identify the exact dish variety shown (for example: Masala Dosa with Sambar & Chutney, 2 Steamed Idlis with Vada & Sambar, Chicken Biryani, 2 Chapatis with Dal & Sabzi, Punjabi Samosa, Pizza, Burger, Caesar Salad). " +
+            "Be specific, never say just 'Indian Breakfast' or 'Food'. " +
+            "Count pieces if visible and distinguish carefully by shape and texture: Idli (round white steamed cakes) vs Vada (donut-shaped fritter) vs Dosa (thin crisp crepe) vs Uttapam (thick pancake) vs Chapati/Roti (soft round wheat flatbread) vs Naan (oval tandoor bread) vs Parotta (flaky layered) vs Poori (puffed fried bread). " +
+            "Estimate realistic calories and macros for the exact serving shown where calories is close to (protein_g*4 + carbs_g*4 + fat_g*9). " +
+            "Reply ONLY with JSON using these exact keys: " +
+            "dish_name (specific name of the dish), " +
+            "visible_items (comma-separated list of distinct visible foods with portions, e.g. '2 Idlis, 1 bowl Sambar, Coconut Chutney'), " +
+            "meal_type (Breakfast, Lunch, Snack, or Dinner), " +
+            "calories (integer kcal), protein_g (integer), carbs_g (integer), fat_g (integer), fiber_g (integer), " +
+            "health_score (integer 1 to 10 for diabetes), " +
+            "health_reason (one short sentence for a diabetic patient)."
 
         val jsonPayload = JSONObject().apply {
             put("model", "qwen2.5vl:3b")
@@ -510,8 +582,9 @@ object SnapFoodAnalyzer {
             put("keep_alive", "30m")
             put("options", JSONObject().apply {
                 put("temperature", 0.1)
-                put("num_predict", 420)
-                put("num_ctx", 2048)
+                put("repeat_penalty", 1.15)
+                put("num_predict", 240)
+                put("num_ctx", 1536)
             })
         }
         val requestBody = jsonPayload.toString().toRequestBody("application/json".toMediaType())
@@ -521,7 +594,7 @@ object SnapFoodAnalyzer {
             "http://127.0.0.1:11434/api/generate",
             "http://172.23.176.99:11434/api/generate",
             "http://10.0.2.2:11434/api/generate"
-        )
+        ).distinct()
 
         for (url in ollamaUrls) {
             try {
@@ -530,18 +603,19 @@ object SnapFoodAnalyzer {
                     .post(requestBody)
                     .build()
 
-                val response = httpClient.newCall(request).execute()
-                if (response.isSuccessful) {
-                    val bodyString = response.body?.string() ?: continue
-                    val rootJson = JSONObject(bodyString)
-                    val rawOutput = rootJson.optString("response", "")
-                    if (rawOutput.isNotBlank()) {
-                        val cleanJsonStr = rawOutput.trim()
-                            .removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
-                        val parsed = JSONObject(cleanJsonStr)
-                        val analysis = parseVisionJsonResponse(parsed, bitmap, imageUri, userGlucose)
-                        if (analysis != null) {
-                            return analysis
+                httpClient.newCall(request).execute().use { response ->
+                    if (response.isSuccessful) {
+                        val bodyString = response.body?.string() ?: return@use
+                        val rootJson = JSONObject(bodyString)
+                        val rawOutput = rootJson.optString("response", "")
+                        if (rawOutput.isNotBlank()) {
+                            val cleanJsonStr = rawOutput.trim()
+                                .removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
+                            val parsed = JSONObject(cleanJsonStr)
+                            val analysis = parseVisionJsonResponse(parsed, bitmap, imageUri, userGlucose)
+                            if (analysis != null) {
+                                return analysis
+                            }
                         }
                     }
                 }
@@ -570,6 +644,15 @@ object SnapFoodAnalyzer {
         }
     }
 
+    private fun extractFloat(obj: JSONObject, key: String, fallback: Float = 0f): Float {
+        val raw = obj.opt(key) ?: return fallback
+        return when (raw) {
+            is Number -> raw.toFloat()
+            is String -> Regex("""-?\d+(\.\d+)?""").find(raw)?.value?.toFloatOrNull() ?: fallback
+            else -> fallback
+        }
+    }
+
     private fun parseVisionJsonResponse(
         json: JSONObject,
         bitmap: Bitmap?,
@@ -586,11 +669,12 @@ object SnapFoodAnalyzer {
 
         val dishName = rawName
         val mealSlot = dataObj.optString("meal_type", dataObj.optString("meal_slot", "Lunch"))
-        var calories = dataObj.optInt("calories", 0)
-        var carbs = dataObj.optDouble("carbs_g", 0.0).toFloat().coerceAtLeast(0f)
-        var protein = dataObj.optDouble("protein_g", 0.0).toFloat().coerceAtLeast(0f)
-        var fat = dataObj.optDouble("fat_g", 0.0).toFloat().coerceAtLeast(0f)
-        var fiber = dataObj.optDouble("fiber_g", 0.0).toFloat().coerceAtLeast(0f)
+            .takeIf { it in listOf("Breakfast", "Lunch", "Snack", "Dinner") } ?: "Lunch"
+        var calories = extractFloat(dataObj, "calories", 0f).toInt()
+        var carbs = extractFloat(dataObj, "carbs_g", 0f).coerceAtLeast(0f)
+        var protein = extractFloat(dataObj, "protein_g", 0f).coerceAtLeast(0f)
+        var fat = extractFloat(dataObj, "fat_g", 0f).coerceAtLeast(0f)
+        var fiber = extractFloat(dataObj, "fiber_g", 0f).coerceAtLeast(0f)
         if (calories <= 50 || (carbs == 0f && protein == 0f && fat == 0f)) {
             val matchedTemplate = templateBreakdowns.firstOrNull {
                 it.detectedDishName.contains(dishName, ignoreCase = true) ||
@@ -614,16 +698,25 @@ object SnapFoodAnalyzer {
                 }
             }
         }
-        val score = dataObj.optDouble("health_score", 8.0).toFloat().coerceIn(1.0f, 10.0f)
+        val macroCal = (4f * protein) + (4f * carbs) + (9f * fat)
+        if (calories > 40 && macroCal > 0f && (macroCal > calories * 1.35f || macroCal < calories * 0.65f)) {
+            val scale = calories / macroCal
+            protein = (protein * scale).coerceAtLeast(1f)
+            carbs = (carbs * scale).coerceAtLeast(1f)
+            fat = (fat * scale).coerceAtLeast(1f)
+        }
+        val rawScore = extractFloat(dataObj, "health_score", 8.0f)
+        val score = (if (rawScore > 10f) rawScore / 10f else rawScore).coerceIn(1.0f, 10.0f)
         val explanation = dataObj.optString("health_reason", "Nutritionally balanced meal with moderate glycemic impact.")
 
         val subItems = mutableListOf<SnapFoodSubItem>()
+        val seenSubItemNames = mutableSetOf<String>()
         val itemsArr = dataObj.optJSONArray("items")
         if (itemsArr != null && itemsArr.length() > 0) {
             for (i in 0 until itemsArr.length()) {
                 val itObj = itemsArr.optJSONObject(i) ?: continue
                 val itName = itObj.optString("name", "Component ${i + 1}").trim()
-                if (itName.isBlank()) continue
+                if (itName.isBlank() || !seenSubItemNames.add(itName.lowercase(Locale.ROOT))) continue
                 val itCalories = itObj.optInt("calories", (calories / itemsArr.length()).coerceAtLeast(10))
                 val itCarbs = itObj.optDouble("carbs_g", (carbs / itemsArr.length()).toDouble()).toFloat()
                 val itProtein = itObj.optDouble("protein_g", (protein / itemsArr.length()).toDouble()).toFloat()
@@ -641,6 +734,36 @@ object SnapFoodAnalyzer {
                         fiberG = itFiber
                     )
                 )
+            }
+        }
+
+        if (subItems.isEmpty()) {
+            val visibleItems = dataObj.optString("visible_items", "")
+                .split(",")
+                .map { it.trim() }
+                .filter { it.isNotBlank() }
+                .distinctBy { it.lowercase(Locale.ROOT) }
+                .take(5)
+            if (visibleItems.isNotEmpty()) {
+                val weights = visibleItems.indices.map { if (it == 0) 2.0f else 1.0f }
+                val wSum = weights.sum()
+                var remCal = calories
+                visibleItems.forEachIndexed { idx, partName ->
+                    val ratio = weights[idx] / wSum
+                    val itemCal = if (idx == visibleItems.lastIndex) remCal.coerceAtLeast(10) else (calories * ratio).toInt().coerceAtLeast(10)
+                    remCal -= itemCal
+                    subItems.add(
+                        SnapFoodSubItem(
+                            name = partName,
+                            portion = "1 serving",
+                            calories = itemCal,
+                            carbsG = carbs * ratio,
+                            proteinG = protein * ratio,
+                            fatG = fat * ratio,
+                            fiberG = fiber * ratio
+                        )
+                    )
+                }
             }
         }
 
@@ -742,6 +865,7 @@ object SnapFoodAnalyzer {
         }
 
         // 4. Intelligent On-Device Food Classification from Bitmap
+        Log.w(TAG, "All Qwen Vision endpoints unreachable; falling back to local heuristic classifier")
         val localAnalysis = if (resolvedBmp != null) {
             classifyFoodLocally(resolvedBmp, userGlucose)
         } else {
@@ -751,7 +875,8 @@ object SnapFoodAnalyzer {
         return@withContext localAnalysis.copy(
             imageBitmap = bitmap ?: resolvedBmp,
             imageUri = imageUri,
-            needsUserSelection = false
+            needsUserSelection = false,
+            analyzedByAi = false
         )
     }
 

@@ -347,6 +347,18 @@ object ApiClient {
         }
     }
 
+    fun getPreferredPhpBaseUrl(): String {
+        val sticky = stickyWorkingEndpoint
+        return if (sticky != null) {
+            val (scheme, host, port) = sticky
+            val defaultPort = (scheme == "https" && port == 443) || (scheme == "http" && port == 80)
+            val portPart = if (defaultPort) "" else ":$port"
+            "$scheme://$host$portPart/diawell_backend/"
+        } else {
+            baseUrl
+        }
+    }
+
     val diaWellApiService: DiaWellApiService
         get() = getRetrofit().create(DiaWellApiService::class.java)
 
