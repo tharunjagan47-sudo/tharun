@@ -36,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -302,42 +303,81 @@ fun ExploreFoodScreen(
                                 }
                             }
                         } else {
-                            Text(
-                                text = "Search Results (${uiState.filteredMeals.size} found)",
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = AppTheme.colors.textPrimary,
-                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = if (uiState.isLoading && uiState.filteredMeals.isEmpty()) {
+                                        "Searching \"$query\"..."
+                                    } else {
+                                        "Search Results (${uiState.filteredMeals.size} found)"
+                                    },
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AppTheme.colors.textPrimary,
+                                )
+                                if (uiState.isLoading) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.size(16.dp),
+                                        strokeWidth = 2.dp,
+                                        color = Color(0xFFA855F7)
+                                    )
+                                }
+                            }
 
                             Spacer(modifier = Modifier.height(10.dp))
 
                             if (uiState.filteredMeals.isNotEmpty()) {
                                 uiState.filteredMeals.forEach { meal ->
-                                    ExploreMealCard(
-                                        icon = meal.icon,
-                                        category = meal.category.uppercase(),
-                                        name = meal.title,
-                                        serving = "${meal.portion} • ${meal.calories}",
-                                        macros = "C:${meal.carbsG.toInt()}g • P:${meal.proteinG.toInt()}g • F:${meal.fatG.toInt()}g",
-                                        onClick = { onMealDetailsClick(meal.category.lowercase(), meal.id, meal.title) },
-                                        onAddClick = {
-                                            val calNum = meal.calories.replace(Regex("[^0-9]"), "").toIntOrNull() ?: 250
-                                            viewModel.logCustomMeal(
-                                                category = meal.category,
-                                                title = meal.title,
-                                                portion = meal.portion,
-                                                calories = calNum,
-                                                carbs = meal.carbsG,
-                                                protein = meal.proteinG,
-                                                fat = meal.fatG,
-                                                icon = meal.icon,
-                                                onSuccess = {
-                                                    Toast.makeText(context, "Added ${meal.title} to your food log!", Toast.LENGTH_SHORT).show()
-                                                }
-                                            )
-                                        }
-                                    )
-                                    Spacer(modifier = Modifier.height(10.dp))
+                                    key(meal.id, meal.title) {
+                                        ExploreMealCard(
+                                            icon = meal.icon,
+                                            category = meal.category.uppercase(),
+                                            name = meal.title,
+                                            serving = "${meal.portion} • ${meal.calories}",
+                                            macros = "C:${meal.carbsG.toInt()}g • P:${meal.proteinG.toInt()}g • F:${meal.fatG.toInt()}g",
+                                            onClick = { onMealDetailsClick(meal.category, meal.id, meal.title) },
+                                            onAddClick = {
+                                                val calNum = meal.calories.replace(Regex("[^0-9]"), "").toIntOrNull() ?: 250
+                                                viewModel.logCustomMeal(
+                                                    category = meal.category,
+                                                    title = meal.title,
+                                                    portion = meal.portion,
+                                                    calories = calNum,
+                                                    carbs = meal.carbsG,
+                                                    protein = meal.proteinG,
+                                                    fat = meal.fatG,
+                                                    icon = meal.icon,
+                                                    onSuccess = {
+                                                        Toast.makeText(context, "Added ${meal.title} to your food log!", Toast.LENGTH_SHORT).show()
+                                                    }
+                                                )
+                                            }
+                                        )
+                                        Spacer(modifier = Modifier.height(10.dp))
+                                    }
+                                }
+                            } else if (uiState.isLoading) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(vertical = 32.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                        CircularProgressIndicator(
+                                            color = Color(0xFFA855F7),
+                                            modifier = Modifier.size(32.dp)
+                                        )
+                                        Spacer(modifier = Modifier.height(10.dp))
+                                        Text(
+                                            text = "Searching dishes for \"$query\"...",
+                                            fontSize = 13.sp,
+                                            color = AppTheme.colors.textSecondary,
+                                        )
+                                    }
                                 }
                             } else {
                                 Box(

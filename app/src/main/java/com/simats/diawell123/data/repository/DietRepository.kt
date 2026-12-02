@@ -11,6 +11,7 @@ import com.simats.diawell123.data.model.FoodItem
 import com.simats.diawell123.data.model.FoodLogData
 import com.simats.diawell123.data.model.FoodLogItem
 import com.simats.diawell123.data.model.FoodLogRequest
+import com.simats.diawell123.data.model.FoodMacros
 import com.simats.diawell123.data.model.GlycemicDetails
 import com.simats.diawell123.data.model.NutritionSummaryData
 import com.simats.diawell123.data.model.PatientContext
@@ -145,7 +146,7 @@ class DietRepositoryImpl(
                 item.healthTags.any { it.contains(query, ignoreCase = true) }
             val matchesCat = category.isNullOrBlank() ||
                 category.equals("All", ignoreCase = true) ||
-                item.mealSlot.equals(category, ignoreCase = true)
+                item.mealSlot.contains(category, ignoreCase = true)
             val matchesDiet = dietType.isNullOrBlank() ||
                 item.dietType.contains(dietType, ignoreCase = true)
             matchesQuery && matchesCat && matchesDiet
@@ -209,11 +210,74 @@ class DietRepositoryImpl(
         }
     }
 
+    private fun buildDetailsFromDataset(foodId: Int?, dishName: String?): FoodDetailsData? {
+        val matched = AiFoodRecommendationEngine.foodDataset.firstOrNull { h ->
+            (foodId != null && foodId > 0 && h.id == foodId &&
+                (dishName.isNullOrBlank() || h.name.equals(dishName.trim(), ignoreCase = true))) ||
+                (!dishName.isNullOrBlank() && h.name.equals(dishName.trim(), ignoreCase = true))
+        } ?: AiFoodRecommendationEngine.foodDataset.firstOrNull { h ->
+            !dishName.isNullOrBlank() && (
+                h.name.contains(dishName.trim(), ignoreCase = true) ||
+                    dishName.trim().contains(h.name, ignoreCase = true)
+                )
+        } ?: return null
+
+        val gi = matched.glycemicLoad
+        val (giColor, giBg, giDesc) = when {
+            gi.equals("Low", ignoreCase = true) ->
+                Triple("#2E7D32", "#E8F5E9", "Low Glycemic Impact: ${matched.healthReason}")
+            gi.equals("Medium", ignoreCase = true) || gi.equals("Moderate", ignoreCase = true) ->
+                Triple("#E65100", "#FFF3E0", "Moderate Glycemic Impact: ${matched.healthReason}")
+            else ->
+                Triple("#C62828", "#FFEBEE", matched.healthReason)
+        }
+
+        return FoodDetailsData(
+            id = matched.id,
+            title = matched.name,
+            category = matched.mealSlot,
+            dietType = matched.dietType,
+            portion = matched.portion,
+            calories = matched.calories,
+            caloriesLabel = "${matched.calories} kcal",
+            macros = FoodMacros(
+                carbsG = matched.carbsGrams,
+                proteinG = matched.proteinGrams,
+                fatG = matched.fatGrams,
+                fiberG = matched.fiberGrams,
+                summary = "Carbs ${matched.carbsGrams}g • Protein ${matched.proteinGrams}g • Fat ${matched.fatGrams}g • Fiber ${matched.fiberGrams}g"
+            ),
+            glycemicIndex = gi,
+            glycemicDetails = GlycemicDetails(
+                badge = "$gi Glycemic Impact",
+                color = giColor,
+                bgColor = giBg,
+                description = giDesc
+            ),
+            diabeticGuidance = "Suggested portion: ${matched.portion}.",
+            icon = resolveFoodEmoji(matched.icon, matched.name),
+            ingredients = listOf(matched.portion, "Balanced ${matched.dietType} diabetes meal"),
+            healthBenefits = matched.healthReason
+        )
+    }
+
+    private fun isTitleConsistent(requestedName: String?, returnedTitle: String, foodId: Int?): Boolean {
+        val req = requestedName?.trim() ?: ""
+        if (req.isBlank()) return true
+        if (returnedTitle.equals(req, ignoreCase = true)) return true
+        if (returnedTitle.contains(req, ignoreCase = true) || req.contains(returnedTitle, ignoreCase = true)) return true
+        val reqTokens = req.lowercase().split(Regex("[^a-z0-9]+")).filter { it.length >= 4 }
+        val retLower = returnedTitle.lowercase()
+        if (reqTokens.any { retLower.contains(it) }) return true
+        return false
+    }
+
     override suspend fun getFoodDetails(
         foodId: Int?,
         dishName: String?,
         category: String?
     ): Result<FoodDetailsData> = withContext(Dispatchers.IO) {
+        val localDatasetMatch = buildDetailsFromDataset(foodId, dishName)
         try {
             val response = apiService.getFoodDetails(
                 foodId = foodId?.takeIf { it > 0 },
@@ -222,20 +286,35 @@ class DietRepositoryImpl(
             )
             if (response.isSuccessful && response.body() != null) {
                 val body = response.body()!!
-                if (body.success && body.data != null) {
-                    Result.success(body.data)
+                val data = body.data
+                if (body.success && data != null && isTitleConsistent(dishName, data.title, foodId)) {
+                    Result.success(data)
+                } else if (localDatasetMatch != null) {
+                    Result.success(localDatasetMatch)
+                } else if (body.success && data != null) {
+                    Result.success(data)
                 } else {
                     Result.failure(Exception(body.message.ifEmpty { "Food details not found." }))
                 }
+            } else if (localDatasetMatch != null) {
+                Result.success(localDatasetMatch)
             } else {
                 val errorMsg = parseErrorMessage(response.errorBody()?.string())
                     ?: "Failed to load food details (${response.code()})."
                 Result.failure(Exception(errorMsg))
             }
         } catch (e: IOException) {
-            Result.failure(Exception("Cannot connect to server. Please verify network and backend."))
+            if (localDatasetMatch != null) {
+                Result.success(localDatasetMatch)
+            } else {
+                Result.failure(Exception("Cannot connect to server. Please verify network and backend."))
+            }
         } catch (e: Exception) {
-            Result.failure(Exception(e.localizedMessage ?: "An unexpected error occurred."))
+            if (localDatasetMatch != null) {
+                Result.success(localDatasetMatch)
+            } else {
+                Result.failure(Exception(e.localizedMessage ?: "An unexpected error occurred."))
+            }
         }
     }
 

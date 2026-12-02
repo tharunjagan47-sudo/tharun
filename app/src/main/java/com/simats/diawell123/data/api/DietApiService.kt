@@ -34,7 +34,8 @@ interface DietApiService {
     suspend fun exploreFoods(
         @Query("query") query: String? = null,
         @Query("category") category: String? = null,
-        @Query("diet_type") dietType: String? = null
+        @Query("diet_type") dietType: String? = null,
+        @Query("limit") limit: Int? = 60
     ): Response<FoodExploreResponse>
 
     @GET("diet/details.php")

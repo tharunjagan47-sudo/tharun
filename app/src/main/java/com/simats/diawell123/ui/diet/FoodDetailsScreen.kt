@@ -85,9 +85,13 @@ fun FoodDetailsScreen(
     }
 
     val displayDetails = uiState.details
-    val title = displayDetails?.title ?: fallbackDetails.title
-    val portionText = if (displayDetails != null) "${displayDetails.portion} • ${displayDetails.caloriesLabel}" else "${fallbackDetails.portion} • ${fallbackDetails.calories} kcal"
-    val icon = displayDetails?.icon ?: fallbackDetails.icon
+    val title = displayDetails?.title ?: dishName?.takeIf { it.isNotBlank() } ?: fallbackDetails.title
+    val portionText = when {
+        displayDetails != null -> "${displayDetails.portion} • ${displayDetails.caloriesLabel}"
+        uiState.isLoading && !dishName.isNullOrBlank() -> "Loading nutrition breakdown..."
+        else -> "${fallbackDetails.portion} • ${fallbackDetails.calories} kcal"
+    }
+    val icon = displayDetails?.icon ?: resolveFoodEmoji(fallbackDetails.icon, title)
     val giIndex = displayDetails?.glycemicIndex ?: fallbackDetails.glycemicIndex
     val giNote = displayDetails?.glycemicDetails?.description?.takeIf { it.isNotBlank() } ?: fallbackDetails.giNote
     val carbsVal = displayDetails?.macros?.carbsG?.let { "${it.toInt()}g" } ?: fallbackDetails.carbs
@@ -95,6 +99,8 @@ fun FoodDetailsScreen(
     val fatVal = displayDetails?.macros?.fatG?.let { "${it.toInt()}g" } ?: fallbackDetails.fats
     val fiberVal = displayDetails?.macros?.fiberG?.let { "${it.toInt()}g" } ?: fallbackDetails.fiber
     val ingredientsList = displayDetails?.ingredients?.takeIf { it.isNotEmpty() } ?: fallbackDetails.ingredients
+    val headerCategory = (displayDetails?.category?.takeIf { it.isNotBlank() } ?: mealCategory)
+        .replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
 
     Box(
         modifier = modifier
@@ -121,7 +127,7 @@ fun FoodDetailsScreen(
                     Spacer(modifier = Modifier.width(8.dp))
 
                     Text(
-                        text = "$mealCategory Details",
+                        text = "$headerCategory Details",
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
                         color = AppTheme.colors.textPrimary,

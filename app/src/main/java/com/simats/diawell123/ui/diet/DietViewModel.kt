@@ -13,6 +13,8 @@ import com.simats.diawell123.data.model.FoodDetailsData
 import com.simats.diawell123.data.model.FoodItem
 import com.simats.diawell123.data.model.FoodLogItem
 import com.simats.diawell123.data.model.FoodLogRequest
+import com.simats.diawell123.data.model.FoodMacros
+import com.simats.diawell123.data.model.GlycemicDetails
 import com.simats.diawell123.data.model.HealthFoodItem
 import com.simats.diawell123.data.model.RecommendedFoodItem
 import com.simats.diawell123.data.repository.AiFoodRecommendationEngine
@@ -20,6 +22,8 @@ import com.simats.diawell123.data.repository.DietRepository
 import com.simats.diawell123.data.repository.DietRepositoryImpl
 import com.simats.diawell123.data.repository.HealthRecommendationResult
 import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -58,13 +62,16 @@ data class DailyDietUiState(
     val errorMessage: String? = null
 ) {
     val filteredMeals: List<FoodItem>
-        get() = meals.filter { item ->
-            val matchesCategory = selectedCategory.equals("All", ignoreCase = true) ||
-                item.category.equals(selectedCategory, ignoreCase = true)
-            val matchesSearch = searchQuery.isBlank() ||
-                item.title.contains(searchQuery, ignoreCase = true) ||
-                item.category.contains(searchQuery, ignoreCase = true)
-            matchesCategory && matchesSearch
+        get() {
+            val q = searchQuery.trim()
+            return meals.filter { item ->
+                val matchesCategory = selectedCategory.equals("All", ignoreCase = true) ||
+                    item.category.contains(selectedCategory, ignoreCase = true)
+                val matchesSearch = q.isBlank() ||
+                    item.title.contains(q, ignoreCase = true) ||
+                    item.category.contains(q, ignoreCase = true)
+                matchesCategory && matchesSearch
+            }.distinctBy { "${it.id}_${it.title.lowercase(Locale.ROOT)}" }
         }
 }
 
@@ -244,19 +251,45 @@ class DietViewModel(
         }
     }
 
-    fun loadExploreFoods() {
-        viewModelScope.launch(exceptionHandler) {
+    private var exploreSearchJob: Job? = null
+    private var exploreSearchSeq: Int = 0
+    private val knownFoodsCache = LinkedHashMap<String, FoodItem>()
+    private var foodDetailsJob: Job? = null
+    private var foodDetailsSeq: Int = 0
+
+    private fun mergeKnownFoods(items: List<FoodItem>): List<FoodItem> {
+        items.forEach { item ->
+            knownFoodsCache["${item.id}_${item.title.lowercase(Locale.ROOT)}"] = item
+        }
+        return (items + knownFoodsCache.values).distinctBy { "${it.id}_${it.title.lowercase(Locale.ROOT)}" }
+    }
+
+    fun loadExploreFoods(debounceMs: Long = 0L) {
+        val requestedQuery = _dailyDietState.value.searchQuery.trim()
+        val requestedCategory = _dailyDietState.value.selectedCategory
+        val requestSeq = ++exploreSearchSeq
+        exploreSearchJob?.cancel()
+        exploreSearchJob = viewModelScope.launch(exceptionHandler) {
+            if (debounceMs > 0L && requestedQuery.isNotBlank()) {
+                delay(debounceMs)
+            }
+            if (requestSeq != exploreSearchSeq) return@launch
+
             _dailyDietState.update { it.copy(isLoading = true, errorMessage = null) }
             val result = dietRepository.exploreFoods(
-                query = _dailyDietState.value.searchQuery,
-                category = _dailyDietState.value.selectedCategory
+                query = requestedQuery,
+                category = requestedCategory
             )
+            if (requestSeq != exploreSearchSeq) return@launch
+
             result.onSuccess { data ->
-                _dailyDietState.update {
-                    it.copy(
-                        isLoading = false,
-                        meals = data.foods
-                    )
+                val merged = mergeKnownFoods(data.foods)
+                _dailyDietState.update { state ->
+                    if (state.searchQuery.trim() != requestedQuery || state.selectedCategory != requestedCategory) {
+                        state.copy(meals = mergeKnownFoods(state.meals + data.foods))
+                    } else {
+                        state.copy(isLoading = false, meals = merged)
+                    }
                 }
             }.onFailure { error ->
                 _dailyDietState.update {
@@ -295,9 +328,33 @@ class DietViewModel(
     }
 
     fun onDailyDietSearchChanged(query: String) {
-        _dailyDietState.update { it.copy(searchQuery = query) }
-        loadExploreFoods()
-
+        _dailyDietState.update { state ->
+            val datasetExtras = AiFoodRecommendationEngine.foodDataset.map { h ->
+                FoodItem(
+                    id = h.id,
+                    title = h.name,
+                    category = h.mealSlot,
+                    dietType = h.dietType,
+                    isUserPreference = true,
+                    portion = h.portion,
+                    calories = "${h.calories} kcal",
+                    caloriesNum = h.calories,
+                    carbsG = h.carbsGrams,
+                    proteinG = h.proteinGrams,
+                    fatG = h.fatGrams,
+                    fiberG = h.fiberGrams,
+                    glycemicIndex = h.glycemicLoad,
+                    icon = h.icon,
+                    healthBenefits = h.healthReason
+                )
+            }
+            state.copy(
+                searchQuery = query,
+                isLoading = query.isNotBlank(),
+                meals = mergeKnownFoods(state.meals + datasetExtras)
+            )
+        }
+        loadExploreFoods(debounceMs = 200L)
     }
 
     fun onDailyDietCategoryChanged(category: String) {
@@ -350,14 +407,75 @@ class DietViewModel(
             c1.get(Calendar.DAY_OF_YEAR) == c2.get(Calendar.DAY_OF_YEAR)
     }
 
+    private fun findSeedFoodDetails(foodId: Int?, dishName: String?, category: String?): FoodDetailsData? {
+        val targetName = dishName?.trim()
+        val matchedItem = _dailyDietState.value.meals.firstOrNull { item ->
+            (foodId != null && foodId > 0 && item.id == foodId &&
+                (targetName.isNullOrBlank() || item.title.equals(targetName, ignoreCase = true))) ||
+                (!targetName.isNullOrBlank() && item.title.equals(targetName, ignoreCase = true))
+        } ?: knownFoodsCache.values.firstOrNull { item ->
+            (foodId != null && foodId > 0 && item.id == foodId &&
+                (targetName.isNullOrBlank() || item.title.equals(targetName, ignoreCase = true))) ||
+                (!targetName.isNullOrBlank() && item.title.equals(targetName, ignoreCase = true))
+        }
+
+        if (matchedItem != null) {
+            val cal = matchedItem.caloriesNum.takeIf { it > 0 }
+                ?: matchedItem.calories.filter { it.isDigit() }.toIntOrNull()
+                ?: 200
+            val gi = matchedItem.glycemicIndex
+            val (giColor, giBg) = when {
+                gi.contains("Low", ignoreCase = true) -> "#2E7D32" to "#E8F5E9"
+                gi.contains("Medium", ignoreCase = true) || gi.contains("Mod", ignoreCase = true) -> "#E65100" to "#FFF3E0"
+                else -> "#C62828" to "#FFEBEE"
+            }
+            return FoodDetailsData(
+                id = matchedItem.id,
+                title = matchedItem.title,
+                category = matchedItem.category,
+                dietType = matchedItem.dietType,
+                portion = matchedItem.portion,
+                calories = cal,
+                caloriesLabel = if (matchedItem.calories.isNotBlank()) matchedItem.calories else "$cal kcal",
+                macros = FoodMacros(
+                    carbsG = matchedItem.carbsG,
+                    proteinG = matchedItem.proteinG,
+                    fatG = matchedItem.fatG,
+                    fiberG = matchedItem.fiberG,
+                    summary = "Carbs ${matchedItem.carbsG}g • Protein ${matchedItem.proteinG}g • Fat ${matchedItem.fatG}g • Fiber ${matchedItem.fiberG}g"
+                ),
+                glycemicIndex = gi,
+                glycemicDetails = GlycemicDetails(
+                    badge = "$gi Glycemic Impact",
+                    color = giColor,
+                    bgColor = giBg,
+                    description = matchedItem.healthBenefits ?: "Evaluated based on nutritional composition."
+                ),
+                diabeticGuidance = "Suggested portion: ${matchedItem.portion}.",
+                icon = matchedItem.icon,
+                ingredients = listOf(matchedItem.portion, "${matchedItem.dietType} meal option"),
+                healthBenefits = matchedItem.healthBenefits
+            )
+        }
+        return null
+    }
+
     fun loadFoodDetails(foodId: Int? = null, dishName: String? = null, category: String? = null) {
-        viewModelScope.launch(exceptionHandler) {
-            _detailsState.update { it.copy(isLoading = true, errorMessage = null) }
+        val requestSeq = ++foodDetailsSeq
+        val seedDetails = findSeedFoodDetails(foodId, dishName, category)
+        // Clear any previous food immediately so the tapped dish is shown without stale/wrong cards
+        _detailsState.update { it.copy(isLoading = true, details = seedDetails, errorMessage = null) }
+
+        foodDetailsJob?.cancel()
+        foodDetailsJob = viewModelScope.launch(exceptionHandler) {
             val result = dietRepository.getFoodDetails(foodId = foodId, dishName = dishName, category = category)
+            if (requestSeq != foodDetailsSeq) return@launch
             result.onSuccess { data ->
                 _detailsState.update { it.copy(isLoading = false, details = data) }
             }.onFailure { error ->
-                _detailsState.update { it.copy(isLoading = false, errorMessage = error.localizedMessage) }
+                _detailsState.update { state ->
+                    state.copy(isLoading = false, errorMessage = error.localizedMessage)
+                }
             }
         }
     }
