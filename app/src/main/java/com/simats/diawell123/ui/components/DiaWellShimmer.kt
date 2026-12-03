@@ -37,6 +37,74 @@ import androidx.compose.ui.unit.dp
 import com.simats.diawell123.ui.theme.AppTheme
 
 /**
+ * Draws a crisp, luminous diagonal light shimmer sweep directly across a gradient
+ * button background (behind foreground text/icons by default) for a refined liquid-glass finish.
+ */
+fun Modifier.buttonGradientShimmer(
+    enabled: Boolean = true,
+    durationMillis: Int = 2600,
+    peakAlpha: Float = 0.44f,
+    behindContent: Boolean = true,
+): Modifier = composed {
+    if (!enabled) return@composed this
+
+    val transition = rememberInfiniteTransition(label = "ButtonGradientShimmer")
+    val rawProgress by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = durationMillis, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "ButtonShimmerProgress",
+    )
+
+    val sweepFraction = (rawProgress / 0.68f).coerceIn(0f, 1f)
+    val eased = if (sweepFraction < 0.5f) {
+        4f * sweepFraction * sweepFraction * sweepFraction
+    } else {
+        1f - (-2f * sweepFraction + 2f).let { it * it * it } / 2f
+    }
+    val progress = -0.55f + eased * 2.10f
+
+    drawWithContent {
+        val w = size.width
+        val h = size.height
+        val bandHalfWidth = (w * 0.24f).coerceIn(28.dp.toPx(), 110.dp.toPx())
+        val slant = (h * 0.65f).coerceIn(14.dp.toPx(), 54.dp.toPx())
+
+        val drawSheen = {
+            if (w > 0f && h > 0f && rawProgress <= 0.72f) {
+                val centerX = w * progress
+                drawRect(
+                    brush = Brush.linearGradient(
+                        colors = listOf(
+                            Color.Transparent,
+                            Color.White.copy(alpha = peakAlpha * 0.22f),
+                            Color.White.copy(alpha = peakAlpha * 0.72f),
+                            Color.White.copy(alpha = peakAlpha),
+                            Color.White.copy(alpha = peakAlpha * 0.72f),
+                            Color.White.copy(alpha = peakAlpha * 0.22f),
+                            Color.Transparent,
+                        ),
+                        start = Offset(centerX - bandHalfWidth - slant * 0.5f, 0f),
+                        end = Offset(centerX + bandHalfWidth + slant * 0.5f, h),
+                    ),
+                )
+            }
+        }
+
+        if (behindContent) {
+            drawSheen()
+            drawContent()
+        } else {
+            drawContent()
+            drawSheen()
+        }
+    }
+}
+
+/**
  * Adds a subtle, slow diagonal glass sheen across hero surfaces without distracting motion.
  */
 fun Modifier.lightShimmerSheen(

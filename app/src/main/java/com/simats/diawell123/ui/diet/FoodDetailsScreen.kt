@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.simats.diawell123.data.model.resolveFoodEmoji
 import com.simats.diawell123.ui.components.ElementPopUpContainer
+import com.simats.diawell123.ui.components.buttonGradientShimmer
 import com.simats.diawell123.ui.theme.Diawell123Theme
 import com.simats.diawell123.util.DiaWellNotificationHelper
 
@@ -457,18 +458,6 @@ fun IosLiquidGlassButton(
         Color(0xFFF0ABFC),
     ),
 ) {
-    val infiniteTransition = rememberInfiniteTransition(label = "LiquidGlassPulse")
-
-    val shimmerProgress by infiniteTransition.animateFloat(
-        initialValue = -1.2f,
-        targetValue = 2.2f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 3400, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "shimmerProgress",
-    )
-
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -485,29 +474,10 @@ fun IosLiquidGlassButton(
                     colors = gradientColors,
                 ),
             )
+            .buttonGradientShimmer(durationMillis = 2600, peakAlpha = 0.44f, behindContent = true)
             .clickable { onClick() },
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(modifier = Modifier.matchParentSize()) {
-            val width = size.width
-            val height = size.height
-
-            val shimmerX = width * shimmerProgress
-            drawRect(
-                brush = Brush.linearGradient(
-                    colors = listOf(
-                        Color.Transparent,
-                        Color.White.copy(alpha = 0.12f),
-                        Color.White.copy(alpha = 0.24f),
-                        Color.White.copy(alpha = 0.12f),
-                        Color.Transparent,
-                    ),
-                    start = Offset(shimmerX - 80f, 0f),
-                    end = Offset(shimmerX + 80f, height),
-                ),
-            )
-        }
-
         Box(
             modifier = Modifier
                 .matchParentSize()
