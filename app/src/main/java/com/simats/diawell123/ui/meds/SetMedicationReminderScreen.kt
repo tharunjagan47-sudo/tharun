@@ -76,6 +76,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.simats.diawell123.data.local.SessionManager
 import com.simats.diawell123.data.model.resolveMedEmoji
+import com.simats.diawell123.ui.components.buttonGradientShimmer
 import com.simats.diawell123.ui.diet.StyledBackButton
 import com.simats.diawell123.ui.theme.Diawell123Theme
 import kotlinx.coroutines.delay
@@ -905,6 +906,7 @@ fun SetMedicationReminderScreen(
                             colors = listOf(Color(0xFF1E1B4B), Color(0xFF7E22CE), Color(0xFFA855F7), Color(0xFFF0ABFC)),
                         ),
                     )
+                    .buttonGradientShimmer()
                     .clickable(enabled = !reminderState.isSaving) {
                         val effectiveDateText = if (isDailySchedule) todayDateText else reminderDateText
                         val frequencyValue = if (isDailySchedule) "Daily" else "Once"

@@ -102,6 +102,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.simats.diawell123.R
 import com.simats.diawell123.ui.components.FluidGlassBackButton
 import com.simats.diawell123.ui.components.FluidGlassPillContainer
+import com.simats.diawell123.ui.components.buttonGradientShimmer
 import com.simats.diawell123.data.model.AlertType
 import com.simats.diawell123.data.model.BadgeType
 import com.simats.diawell123.data.model.ChatMessage
@@ -695,6 +696,7 @@ fun ChatScreen(
                             .size(38.dp)
                             .clip(CircleShape)
                             .background(actionButtonBrush)
+                            .buttonGradientShimmer(enabled = isLoading || canSend)
                             .clickable {
                                 if (isLoading) {
                                     viewModel.stopGenerating()

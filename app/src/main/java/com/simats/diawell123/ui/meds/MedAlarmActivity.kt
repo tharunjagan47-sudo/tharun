@@ -65,6 +65,7 @@ import androidx.lifecycle.lifecycleScope
 import com.simats.diawell123.data.local.MedicationAlarmStorage
 import com.simats.diawell123.data.model.resolveMedEmoji
 import com.simats.diawell123.service.MedicineVoiceService
+import com.simats.diawell123.ui.components.buttonGradientShimmer
 import com.simats.diawell123.ui.theme.Diawell123Theme
 import com.simats.diawell123.util.DiaWellNotificationHelper
 import com.simats.diawell123.util.MedicationStatusUpdater
@@ -429,6 +430,7 @@ fun MedAlarmScreen(
                                 )
                             )
                         )
+                        .buttonGradientShimmer()
                         .clickable { onTaken() }
                         .padding(vertical = 12.dp, horizontal = 16.dp),
                     contentAlignment = Alignment.Center

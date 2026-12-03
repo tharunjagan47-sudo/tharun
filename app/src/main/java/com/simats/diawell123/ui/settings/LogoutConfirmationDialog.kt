@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.simats.diawell123.ui.components.buttonGradientShimmer
 import com.simats.diawell123.ui.theme.Diawell123Theme
 
 @Composable
@@ -124,6 +125,7 @@ fun LogoutConfirmationDialog(
                                 colors = listOf(Color(0xFF1E1B4B), Color(0xFF7E22CE), Color(0xFFA855F7), Color(0xFFF0ABFC)),
                             ),
                         )
+                        .buttonGradientShimmer()
                         .clickable {
                             Toast.makeText(context, "Logged out successfully", Toast.LENGTH_SHORT).show()
                             onConfirmLogoutClick()
