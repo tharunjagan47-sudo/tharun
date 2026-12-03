@@ -84,6 +84,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.simats.diawell123.ui.components.ElementPopUpContainer
 import com.simats.diawell123.ui.components.FluidGlassCircleButton
+import com.simats.diawell123.ui.components.buttonGradientShimmer
 import com.simats.diawell123.ui.diet.IosLiquidGlassButton
 import com.simats.diawell123.ui.diet.StyledBackButton
 import com.simats.diawell123.ui.theme.AppTheme
@@ -478,6 +479,7 @@ fun ActivityTrackingScreen(
                                         )
                                     },
                                 )
+                                .buttonGradientShimmer(enabled = isSelected)
                                 .border(
                                     width = if (isSelected) 0.dp else 1.dp,
                                     color = if (isSelected) Color(0xFF14B8A6) else AppTheme.colors.border,

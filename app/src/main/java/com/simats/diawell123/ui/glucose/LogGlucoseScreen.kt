@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.simats.diawell123.ui.components.ElementPopUpContainer
+import com.simats.diawell123.ui.components.buttonGradientShimmer
 import com.simats.diawell123.ui.diet.IosLiquidGlassButton
 import com.simats.diawell123.ui.diet.StyledBackButton
 import com.simats.diawell123.ui.theme.Diawell123Theme
@@ -337,6 +338,7 @@ fun LogGlucoseScreen(
                                             )
                                         },
                                     )
+                                    .buttonGradientShimmer(enabled = isSelected)
                                     .border(
                                         1.dp,
                                         if (isSelected) Color(0xFFA855F7) else AppTheme.colors.border,

@@ -136,6 +136,7 @@ import androidx.compose.ui.unit.sp
 import com.simats.diawell123.R
 import com.simats.diawell123.ui.components.ElementPopUpContainer
 import com.simats.diawell123.ui.components.FluidGlassCircleButton
+import com.simats.diawell123.ui.components.buttonGradientShimmer
 import com.simats.diawell123.ui.components.lightShimmerSheen
 import com.simats.diawell123.ui.profile.ProfileAvatarView
 import com.simats.diawell123.ui.profile.ProfileState
@@ -2208,7 +2209,8 @@ fun VibrantQuickActionButton(
                 modifier = Modifier
                     .size(38.dp)
                     .clip(CircleShape)
-                    .background(brush = Brush.linearGradient(colors = gradientColors)),
+                    .background(brush = Brush.linearGradient(colors = gradientColors))
+                    .buttonGradientShimmer(),
                 contentAlignment = Alignment.Center,
             ) {
                 if (vectorIcon != null) {
