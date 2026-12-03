@@ -93,6 +93,7 @@ import com.simats.diawell123.data.model.SnapFoodSubItem
 import com.simats.diawell123.data.repository.SnapFoodAnalyzer
 import com.simats.diawell123.ui.components.FluidGlassCircleButton
 import com.simats.diawell123.ui.components.aiRotatingBorder
+import com.simats.diawell123.ui.components.buttonGradientShimmer
 import com.simats.diawell123.ui.theme.AppTheme
 
 /**
@@ -390,6 +391,7 @@ fun SnapFoodCameraOverlay(
                                 .background(
                                     Brush.linearGradient(listOf(Color(0xFF7E22CE), Color(0xFFA855F7), Color(0xFF00E5FF)))
                                 )
+                                .buttonGradientShimmer()
                                 .clickable {
                                     launchCameraWithPermission()
                                 },
@@ -593,6 +595,7 @@ fun MealNutritionBreakdownSheet(
                                         )
                                     }
                                 )
+                                .buttonGradientShimmer(enabled = isSelected)
                                 .clickable { selectedMealSlot = slot }
                                 .padding(vertical = 8.dp),
                             contentAlignment = Alignment.Center
@@ -970,6 +973,7 @@ fun MealNutritionBreakdownSheet(
                                 listOf(Color(0xFF7E22CE), Color(0xFFA855F7), Color(0xFF00E5FF))
                             )
                         )
+                        .buttonGradientShimmer()
                         .clickable {
                             if (dishTitle.isBlank() || totalCalories <= 0) {
                                 Toast.makeText(context, "Please wait for nutrition analysis to complete", Toast.LENGTH_SHORT).show()

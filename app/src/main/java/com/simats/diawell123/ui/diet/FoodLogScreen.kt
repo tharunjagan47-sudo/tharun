@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.simats.diawell123.data.model.resolveFoodEmoji
+import com.simats.diawell123.ui.components.buttonGradientShimmer
 import com.simats.diawell123.ui.theme.Diawell123Theme
 
 @Composable
@@ -451,6 +452,7 @@ fun FoodLogScreen(
                                         listOf(Color(0xFF7E22CE), Color(0xFFA855F7), Color(0xFF00E5FF))
                                     )
                                 )
+                                .buttonGradientShimmer()
                                 .clickable {
                                     val name = foodName.trim()
                                     if (name.isBlank()) {

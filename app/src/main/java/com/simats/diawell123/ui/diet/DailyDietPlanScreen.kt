@@ -77,6 +77,7 @@ import com.simats.diawell123.data.repository.HealthRecommendationResult
 import com.simats.diawell123.data.repository.SnapFoodAnalyzer
 import com.simats.diawell123.ui.components.ElementPopUpContainer
 import com.simats.diawell123.ui.components.aiRotatingBorder
+import com.simats.diawell123.ui.components.buttonGradientShimmer
 import com.simats.diawell123.ui.theme.Diawell123Theme
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -247,6 +248,7 @@ fun DailyDietPlanScreen(
                                     .background(
                                         Brush.horizontalGradient(listOf(Color(0xFF7E22CE), Color(0xFFA855F7), Color(0xFF00E5FF)))
                                     )
+                                    .buttonGradientShimmer()
                                     .clickable {
                                         showSnapFoodCamera = true
                                         coroutineScope.launch { SnapFoodAnalyzer.preWarmModel() }
@@ -978,6 +980,7 @@ fun AdjustHealthInputsDialog(
                                         Brush.horizontalGradient(listOf(AppTheme.colors.secondaryBackground, AppTheme.colors.secondaryBackground))
                                     }
                                 )
+                                .buttonGradientShimmer(enabled = isSelected)
                                 .border(
                                     1.dp,
                                     if (isSelected) Color(0xFFA855F7) else AppTheme.colors.border,
@@ -1050,6 +1053,7 @@ fun AdjustHealthInputsDialog(
                                         Brush.horizontalGradient(listOf(AppTheme.colors.secondaryBackground, AppTheme.colors.secondaryBackground))
                                     }
                                 )
+                                .buttonGradientShimmer(enabled = isSelected)
                                 .border(
                                     1.dp,
                                     if (isSelected) Color(0xFFA855F7) else AppTheme.colors.border,
@@ -1624,6 +1628,7 @@ fun AiFoodRecommendationForHealthCard(
                                 colors = listOf(Color(0xFF7E22CE), Color(0xFFA855F7), Color(0xFF00E5FF))
                             )
                         )
+                        .buttonGradientShimmer()
                         .clickable(enabled = !isLogging) { onLogMealClick() },
                     contentAlignment = Alignment.Center,
                 ) {
