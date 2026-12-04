@@ -65,6 +65,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.simats.diawell123.ui.components.ElementPopUpContainer
+import com.simats.diawell123.ui.components.lightShimmerSheen
 import com.simats.diawell123.ui.components.FluidGlassCircleButton
 import com.simats.diawell123.ui.components.ShimmerCardList
 import com.simats.diawell123.ui.components.ShimmerPlaceholderBox
@@ -185,6 +186,7 @@ fun WeeklyReportScreen(
                                 .clip(RoundedCornerShape(16.dp))
                                 .background(AppTheme.colors.cardBackground)
                                 .border(1.dp, AppTheme.colors.border, RoundedCornerShape(16.dp))
+                                .lightShimmerSheen()
                                 .clickable { showCalendarDialog = true }
                                 .padding(horizontal = 16.dp, vertical = 12.dp),
                         ) {
