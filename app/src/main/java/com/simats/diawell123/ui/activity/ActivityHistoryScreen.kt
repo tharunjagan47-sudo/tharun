@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.simats.diawell123.data.model.ActivityHistoryItem
 import com.simats.diawell123.ui.components.ElementPopUpContainer
+import com.simats.diawell123.ui.components.lightShimmerSheen
 import com.simats.diawell123.ui.diet.IosLiquidGlassButton
 import com.simats.diawell123.ui.diet.StyledBackButton
 import com.simats.diawell123.ui.theme.Diawell123Theme
@@ -127,6 +128,7 @@ fun ActivityHistoryScreen(
                                 ),
                             ),
                         )
+                        .lightShimmerSheen()
                         .padding(18.dp),
                 ) {
                     Column {
