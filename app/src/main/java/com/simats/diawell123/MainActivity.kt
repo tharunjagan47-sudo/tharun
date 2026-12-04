@@ -76,6 +76,7 @@ import com.simats.diawell123.ui.auth.ForgotPasswordScreen
 import com.simats.diawell123.ui.auth.LoginScreen
 import com.simats.diawell123.ui.auth.SignUpScreen
 import com.simats.diawell123.ui.components.DiaWellAmbientBackground
+import com.simats.diawell123.ui.components.DiaWellScreenShimmerOverlay
 import com.simats.diawell123.ui.components.DiaWellAssistiveButton
 import com.simats.diawell123.ui.diet.DailyDietPlanScreen
 import com.simats.diawell123.ui.diet.DietViewModel
@@ -1028,6 +1029,10 @@ class MainActivity : FragmentActivity() {
                         "food_log",
                         "activity_history",
                         "activity_tracking"
+                    )
+
+                    DiaWellScreenShimmerOverlay(
+                        modifier = Modifier.zIndex(50f),
                     )
 
                     DiaWellAssistiveButton(
