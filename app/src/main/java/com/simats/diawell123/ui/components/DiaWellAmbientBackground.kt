@@ -70,6 +70,15 @@ fun DiaWellAmbientBackground(
         ),
         label = "pulseScale"
     )
+    val screenShimmerProgress by ambientTransition.animateFloat(
+        initialValue = -0.5f,
+        targetValue = 1.5f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 4200, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "screenShimmerProgress"
+    )
 
     Box(
         modifier = modifier
@@ -163,5 +172,52 @@ fun DiaWellAmbientBackground(
         }
 
         content?.invoke(this)
+    }
+}
+
+/**
+ * Subtle, slow full-screen diagonal shimmer overlay drawn across every screen (including Splash).
+ * Non-interactive and low-alpha so content remains crisp and readable.
+ */
+@Composable
+fun DiaWellScreenShimmerOverlay(
+    modifier: Modifier = Modifier,
+) {
+    val isDark = AppTheme.colors.isDark
+    val transition = rememberInfiniteTransition(label = "GlobalScreenShimmerOverlay")
+    val shimmerProgress by transition.animateFloat(
+        initialValue = -0.55f,
+        targetValue = 1.55f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 2800, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "screenShimmerOverlayProgress",
+    )
+
+    Canvas(modifier = modifier.fillMaxSize()) {
+        val w = size.width
+        val h = size.height
+        if (w > 0f && h > 0f) {
+            val bandHalfWidth = w * 0.18f
+            val slant = h * 0.20f
+            val centerX = w * shimmerProgress
+            val peakAlpha = if (isDark) 0.11f else 0.14f
+            val deepPurple = Color(0xFF7C3AED)
+            val brightPurple = Color(0xFFA855F7)
+            drawRect(
+                brush = Brush.linearGradient(
+                    colors = listOf(
+                        Color.Transparent,
+                        deepPurple.copy(alpha = peakAlpha * 0.35f),
+                        brightPurple.copy(alpha = peakAlpha),
+                        deepPurple.copy(alpha = peakAlpha * 0.35f),
+                        Color.Transparent,
+                    ),
+                    start = Offset(centerX - bandHalfWidth - slant, 0f),
+                    end = Offset(centerX + bandHalfWidth + slant, h),
+                ),
+            )
+        }
     }
 }
