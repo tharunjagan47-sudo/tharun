@@ -77,12 +77,26 @@ object ApiClient {
 
     private val backendEndpoints: List<Triple<String, String, Int>>
         get() = buildList {
-            for ((host, port) in localBackendHostPorts) {
-                add(Triple("http", host, port))
-            }
             val ngrokHost = NetworkConstants.NGROK_HOST.trim()
-            if (ngrokHost.isNotEmpty()) {
-                add(Triple("https", ngrokHost, 443))
+            if (NetworkConstants.isEmulator) {
+                for ((host, port) in localBackendHostPorts) {
+                    add(Triple("http", host, port))
+                }
+                if (ngrokHost.isNotEmpty()) {
+                    add(Triple("https", ngrokHost, 443))
+                }
+            } else {
+                // On physical devices, probe fast 127.0.0.1 ADB reverse ports first, then Ngrok immediately
+                // before falling back to emulator-only 10.0.2.2 addresses (avoids a 4s timeout stall).
+                for ((host, port) in localBackendHostPorts.filter { it.first != "10.0.2.2" }) {
+                    add(Triple("http", host, port))
+                }
+                if (ngrokHost.isNotEmpty()) {
+                    add(Triple("https", ngrokHost, 443))
+                }
+                for ((host, port) in localBackendHostPorts.filter { it.first == "10.0.2.2" }) {
+                    add(Triple("http", host, port))
+                }
             }
         }
 
