@@ -2305,13 +2305,13 @@ fun StreakDetailsDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
-                    val days = listOf("Day 1", "Day 2", "Day 3", "Day 4", "Today")
+                    val days = listOf("Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6", "Day 7")
                     days.forEachIndexed { index, day ->
-                        val isAchieved = index < streakDays.coerceAtMost(5)
+                        val isAchieved = index < streakDays.coerceAtMost(7)
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Box(
                                 modifier = Modifier
-                                    .size(36.dp)
+                                    .size(30.dp)
                                     .clip(CircleShape)
                                     .background(if (isAchieved) Color(0xFFA855F7) else AppTheme.colors.elevatedSurface)
                                     .border(1.dp, if (isAchieved) Color(0xFFA855F7) else AppTheme.colors.border, CircleShape),
