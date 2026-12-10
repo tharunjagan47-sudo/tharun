@@ -128,7 +128,50 @@ data class ExportRecordsData(
     val activityLogs: List<Map<String, Any>> = emptyList(),
 
     @SerializedName("export_text")
-    val exportText: String? = null
+    val exportText: String? = null,
+
+    @SerializedName("ml_insights")
+    val mlInsights: MlReportInsights? = null
+)
+
+data class MlReportInsights(
+    @SerializedName("algorithm")
+    val algorithm: String = "Native Random Forest Ensemble (100 Trees)",
+
+    @SerializedName("risk_level")
+    val riskLevel: String = "",
+
+    @SerializedName("risk_confidence_pct")
+    val riskConfidencePct: Double = 0.0,
+
+    @SerializedName("predicted_7d_avg_glucose")
+    val predicted7dAvgGlucose: Double = 0.0,
+
+    @SerializedName("predicted_7d_ehba1c")
+    val predicted7dEhba1c: Double = 0.0,
+
+    @SerializedName("key_drivers")
+    val keyDrivers: List<String> = emptyList(),
+
+    @SerializedName("activity_insights")
+    val activityInsights: MlActivityInsights? = null,
+
+    @SerializedName("clinical_assessment_note")
+    val clinicalAssessmentNote: String = ""
+)
+
+data class MlActivityInsights(
+    @SerializedName("glucose")
+    val glucose: List<String> = emptyList(),
+
+    @SerializedName("medication")
+    val medication: List<String> = emptyList(),
+
+    @SerializedName("diet")
+    val diet: List<String> = emptyList(),
+
+    @SerializedName("activity")
+    val activity: List<String> = emptyList()
 )
 
 data class ExportPatientProfile(

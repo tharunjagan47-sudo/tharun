@@ -573,37 +573,128 @@ object ClinicalReportGenerator {
         }
 
         // =====================================================================
-        // 8. CLINICAL ASSESSMENT & PHYSICIAN SIGN-OFF BLOCK
+        // 8. CLINICAL ASSESSMENT & ML INSIGHTS BLOCK
         // =====================================================================
-        ensureSpace(112f)
+        val ml = data.mlInsights
+        val statusMsg = ml?.riskLevel?.ifBlank { null }
+            ?: summary.careStatus.ifBlank { "Patient self-monitoring records compiled for clinical consultation." }
+        val mlNote = ml?.clinicalAssessmentNote?.ifBlank { null }
+        val drivers = ml?.keyDrivers.orEmpty()
+        val actInsights = ml?.activityInsights
+        val domainLines = buildList {
+            if (!actInsights?.glucose.isNullOrEmpty()) {
+                add("Blood Glucose:")
+                actInsights?.glucose?.forEach { add("  • $it") }
+            }
+            if (!actInsights?.medication.isNullOrEmpty()) {
+                add("Medication:")
+                actInsights?.medication?.forEach { add("  • $it") }
+            }
+            if (!actInsights?.diet.isNullOrEmpty()) {
+                add("Diet & Carbs:")
+                actInsights?.diet?.forEach { add("  • $it") }
+            }
+            if (!actInsights?.activity.isNullOrEmpty()) {
+                add("Physical Activity:")
+                actInsights?.activity?.forEach { add("  • $it") }
+            }
+        }
+
+        val contentWidth = (PAGE_WIDTH - MARGIN_X * 2 - 24f).toInt()
+        val notePaint = TextPaint(textPaint).apply {
+            color = COLOR_TEXT_DARK
+            textSize = 8.5f
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
+        }
+        val noteLayout = mlNote?.let {
+            StaticLayout.Builder.obtain(it, 0, it.length, notePaint, contentWidth)
+                .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+                .setLineSpacing(2f, 1f)
+                .build()
+        }
+        val combinedBullets = (domainLines + drivers.map { "• $it" }).distinct()
+        val driversText = if (combinedBullets.isNotEmpty()) {
+            combinedBullets.joinToString("\n")
+        } else {
+            null
+        }
+        val driversLayout = driversText?.let {
+            StaticLayout.Builder.obtain(it, 0, it.length, notePaint, contentWidth)
+                .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+                .setLineSpacing(2f, 1f)
+                .build()
+        }
+
+        val boxHeight = 90f +
+            (if (ml != null) 18f else 0f) +
+            (noteLayout?.height?.toFloat()?.plus(8f) ?: 0f) +
+            (driversLayout?.height?.toFloat()?.plus(8f) ?: 0f)
+
+        ensureSpace(boxHeight + 16f)
         fillPaint.color = COLOR_BG_TINT
-        canvas.drawRoundRect(RectF(MARGIN_X, y, PAGE_WIDTH - MARGIN_X, y + 96f), 6f, 6f, fillPaint)
+        canvas.drawRoundRect(RectF(MARGIN_X, y, PAGE_WIDTH - MARGIN_X, y + boxHeight), 6f, 6f, fillPaint)
         strokePaint.color = COLOR_ACCENT
-        canvas.drawRoundRect(RectF(MARGIN_X, y, PAGE_WIDTH - MARGIN_X, y + 96f), 6f, 6f, strokePaint)
+        canvas.drawRoundRect(RectF(MARGIN_X, y, PAGE_WIDTH - MARGIN_X, y + boxHeight), 6f, 6f, strokePaint)
 
         textPaint.color = COLOR_PRIMARY
         textPaint.textSize = 9.5f
         textPaint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-        canvas.drawText("CLINICAL ASSESSMENT & CARE NOTES", MARGIN_X + 12f, y + 16f, textPaint)
+        canvas.drawText("CLINICAL ASSESSMENT & ML INSIGHTS", MARGIN_X + 12f, y + 16f, textPaint)
 
+        var curY = y + 32f
         textPaint.color = COLOR_TEXT_DARK
         textPaint.textSize = 9f
-        textPaint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
-        val statusMsg = summary.careStatus.ifBlank { "Patient self-monitoring records compiled for clinical consultation." }
-        canvas.drawText("Overall Status: $statusMsg", MARGIN_X + 12f, y + 32f, textPaint)
+        textPaint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+        val badgeText = if (ml != null) {
+            "Overall Status: $statusMsg (${ml.riskConfidencePct}% confidence)"
+        } else {
+            "Overall Status: $statusMsg"
+        }
+        canvas.drawText(badgeText, MARGIN_X + 12f, curY, textPaint)
+        curY += 15f
+
+        if (ml != null) {
+            textPaint.color = COLOR_PRIMARY
+            textPaint.textSize = 8.5f
+            textPaint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+            canvas.drawText(
+                "7-Day Forecast: ${ml.predicted7dAvgGlucose} mg/dL avg • Est. eHbA1c ${ml.predicted7dEhba1c}% (${ml.algorithm})",
+                MARGIN_X + 12f,
+                curY,
+                textPaint
+            )
+            curY += 14f
+        }
+
+        if (noteLayout != null) {
+            canvas.save()
+            canvas.translate(MARGIN_X + 12f, curY)
+            noteLayout.draw(canvas)
+            canvas.restore()
+            curY += noteLayout.height + 6f
+        }
+
+        if (driversLayout != null) {
+            canvas.save()
+            canvas.translate(MARGIN_X + 12f, curY)
+            driversLayout.draw(canvas)
+            canvas.restore()
+            curY += driversLayout.height + 6f
+        }
 
         textPaint.color = COLOR_TEXT_MUTED
         textPaint.textSize = 8.5f
+        textPaint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         canvas.drawText(
             "Physician Review Notes: ________________________________________________________",
             MARGIN_X + 12f,
-            y + 50f,
+            curY + 8f,
             textPaint
         )
         canvas.drawText(
             "Medical Disclaimer: Generated from patient-entered DiaWell telemetry. Verify with laboratory HbA1c prior to regimen adjustments.",
             MARGIN_X + 12f,
-            y + 66f,
+            curY + 24f,
             textPaint
         )
 
