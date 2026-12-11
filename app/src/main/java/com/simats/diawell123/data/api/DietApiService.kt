@@ -64,5 +64,21 @@ interface DietApiService {
     suspend fun getNutritionSummary(
         @Query("date") date: String? = null
     ): Response<NutritionSummaryResponse>
+
+    @GET("diet/pre_meal_simulate.php")
+    suspend fun simulatePreMealSpike(
+        @Query("user_id") userId: Int,
+        @Query("net_carbs_g") netCarbsG: Float,
+        @Query("protein_g") proteinG: Float,
+        @Query("fat_g") fatG: Float,
+        @Query("gi_tier") giTier: Int
+    ): Response<com.simats.diawell123.data.model.PreMealSimulationResponse>
+
+    @retrofit2.http.Multipart
+    @retrofit2.http.POST
+    suspend fun scanPreMealPlate(
+        @retrofit2.http.Url url: String,
+        @retrofit2.http.Part image: okhttp3.MultipartBody.Part
+    ): Response<com.simats.diawell123.data.model.PreMealVisionResponse>
 }
 
