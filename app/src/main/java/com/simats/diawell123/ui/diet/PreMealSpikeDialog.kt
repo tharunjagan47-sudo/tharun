@@ -74,7 +74,25 @@ fun PreMealSpikeDialog(
         scope.launch {
             try {
                 val bytes = withContext(Dispatchers.IO) {
-                    context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                    val raw = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                        ?: return@withContext null
+                    val bmp = android.graphics.BitmapFactory.decodeByteArray(raw, 0, raw.size)
+                        ?: return@withContext raw
+                    val maxDim = maxOf(bmp.width, bmp.height)
+                    val scaled = if (maxDim > 800 && bmp.width > 0 && bmp.height > 0) {
+                        val scale = 800f / maxDim.toFloat()
+                        android.graphics.Bitmap.createScaledBitmap(
+                            bmp,
+                            (bmp.width * scale).toInt().coerceAtLeast(1),
+                            (bmp.height * scale).toInt().coerceAtLeast(1),
+                            true
+                        )
+                    } else {
+                        bmp
+                    }
+                    val baos = java.io.ByteArrayOutputStream()
+                    scaled.compress(android.graphics.Bitmap.CompressFormat.JPEG, 80, baos)
+                    baos.toByteArray()
                 }
                 if (bytes == null) {
                     errorMsg = "Could not read selected image."
@@ -84,25 +102,21 @@ fun PreMealSpikeDialog(
 
                 val reqBody = bytes.toRequestBody("image/jpeg".toMediaTypeOrNull())
                 val part = MultipartBody.Part.createFormData("image", "plate.jpg", reqBody)
-                val baseHost = NetworkConstants.BASE_URL
-                    .substringBefore("/DiaWell_backend")
-                    .substringBefore("/diawell_backend")
-                val visionUrl = "$baseHost:8000/api/vision/pre-meal-scan"
+                val visionUrl = "${NetworkConstants.BASE_URL}diet/pre_meal_scan.php"
 
                 val visionResp = ApiClient.dietApiService.scanPreMealPlate(visionUrl, part)
-                val vision = if (visionResp.isSuccessful && visionResp.body() != null) {
-                    visionResp.body()!!
-                } else {
-                    PreMealVisionResponse(
-                        foodItems = "Scanned Meal",
-                        calories = 420f,
-                        netCarbsG = 48f,
-                        proteinG = 14f,
-                        fatG = 12f,
-                        giTier = 2,
-                        desiPlateSwap = "Reduce refined rice/roti by 25% and pair with curd or keerai poriyal."
-                    )
+                if (!visionResp.isSuccessful || visionResp.body() == null) {
+                    val rawErr = visionResp.errorBody()?.string() ?: ""
+                    val cleanErr = try {
+                        org.json.JSONObject(rawErr).optString("detail").ifBlank { rawErr }
+                    } catch (_: Exception) {
+                        rawErr
+                    }.take(180).ifBlank { "HTTP ${visionResp.code()}" }
+                    errorMsg = "Vision scan failed: $cleanErr"
+                    isLoading = false
+                    return@launch
                 }
+                val vision = visionResp.body()!!
                 visionResult = vision
 
                 val simResp = ApiClient.dietApiService.simulatePreMealSpike(

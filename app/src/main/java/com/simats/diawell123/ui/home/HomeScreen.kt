@@ -792,65 +792,6 @@ fun HomeScreen(
 
                 Spacer(modifier = Modifier.height(20.dp))
 
-                var showPreMealSpikeDialog by remember { mutableStateOf(false) }
-
-                // Pre-Meal Spike Check Quick-Action Card
-                ElementPopUpContainer(delayMillis = 240) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(20.dp))
-                            .background(Color(0xFF7C3AED).copy(alpha = 0.10f))
-                            .border(1.dp, Color(0xFF7C3AED).copy(alpha = 0.35f), RoundedCornerShape(20.dp))
-                            .clickable { showPreMealSpikeDialog = true }
-                            .padding(horizontal = 16.dp, vertical = 14.dp),
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Restaurant,
-                                    contentDescription = null,
-                                    tint = Color(0xFF7C3AED),
-                                    modifier = Modifier.size(24.dp),
-                                )
-                                Spacer(modifier = Modifier.width(12.dp))
-                                Column {
-                                    Text(
-                                        text = "Pre-Meal Spike Check",
-                                        fontSize = 15.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = AppTheme.colors.textPrimary,
-                                    )
-                                    Text(
-                                        text = "Scan plate before eating",
-                                        fontSize = 12.sp,
-                                        color = AppTheme.colors.textSecondary,
-                                    )
-                                }
-                            }
-                            Text(
-                                text = "Check ›",
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFF7C3AED),
-                            )
-                        }
-                    }
-                }
-
-                if (showPreMealSpikeDialog) {
-                    com.simats.diawell123.ui.diet.PreMealSpikeDialog(
-                        onDismiss = { showPreMealSpikeDialog = false },
-                        onMealLogged = { viewModel.loadDashboard(isPullToRefresh = true) },
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(16.dp))
-
                 // 4. Activity Quick-Access Card (Matching Today's Routine Size)
                 ElementPopUpContainer(delayMillis = 280) {
                     FloatingBubbleContainer(phaseOffsetMs = 700) {

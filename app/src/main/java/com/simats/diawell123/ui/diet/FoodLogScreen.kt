@@ -524,66 +524,6 @@ fun FoodLogScreen(
                             )
                         }
                         }
-
-                        var preMealSimResult by remember { mutableStateOf<PreMealSimulationResult?>(null) }
-                        var isSimulatingSpike by remember { mutableStateOf(false) }
-                        val simScope = rememberCoroutineScope()
-
-                        Spacer(modifier = Modifier.height(10.dp))
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(42.dp)
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(Color(0xFF7C3AED).copy(alpha = 0.12f))
-                                .border(1.dp, Color(0xFF7C3AED).copy(alpha = 0.45f), RoundedCornerShape(12.dp))
-                                .clickable(enabled = !isSimulatingSpike) {
-                                    isSimulatingSpike = true
-                                    simScope.launch {
-                                        try {
-                                            val calVal = caloriesText.toFloatOrNull() ?: 350f
-                                            val carbsVal = (calVal * 0.12f).coerceIn(10f, 120f)
-                                            val resp = ApiClient.dietApiService.simulatePreMealSpike(
-                                                userId = 1,
-                                                netCarbsG = carbsVal,
-                                                proteinG = 12f,
-                                                fatG = 8f,
-                                                giTier = 2
-                                            )
-                                            if (resp.isSuccessful) {
-                                                preMealSimResult = resp.body()?.data?.simulation
-                                            }
-                                        } catch (_: Exception) {
-                                        } finally {
-                                            isSimulatingSpike = false
-                                        }
-                                    }
-                                },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = if (isSimulatingSpike) "Simulating Spike..." else "Pre-Meal Spike Check",
-                                fontSize = 12.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFF7C3AED)
-                            )
-                        }
-
-                        preMealSimResult?.let { sim ->
-                            Spacer(modifier = Modifier.height(12.dp))
-                            PreMealSpikeCard(
-                                vision = PreMealVisionResponse(
-                                    foodItems = foodName.ifBlank { "Planned Meal" },
-                                    calories = caloriesText.toFloatOrNull() ?: 350f,
-                                    netCarbsG = ((caloriesText.toFloatOrNull() ?: 350f) * 0.12f).coerceIn(10f, 120f),
-                                    proteinG = 12f,
-                                ),
-                                simulation = sim,
-                                onLogThisMeal = {
-                                    preMealSimResult = null
-                                }
-                            )
-                        }
                     }
                 }
             }

@@ -740,6 +740,138 @@ fun MealNutritionBreakdownSheet(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
+                var preMealSim by remember {
+                    mutableStateOf<com.simats.diawell123.data.model.PreMealSimulationResult?>(null)
+                }
+                LaunchedEffect(totalCarbs, totalProtein, totalFat, totalFiber) {
+                    if (totalCarbs > 0f) {
+                        try {
+                            val netCarbs = (totalCarbs - totalFiber).coerceAtLeast(1f)
+                            val giTier = if (netCarbs > 55f) 3 else if (netCarbs > 30f) 2 else 1
+                            val resp = com.simats.diawell123.data.api.ApiClient.dietApiService.simulatePreMealSpike(
+                                userId = 1,
+                                netCarbsG = netCarbs,
+                                proteinG = totalProtein,
+                                fatG = totalFat,
+                                giTier = giTier,
+                            )
+                            if (resp.isSuccessful) {
+                                preMealSim = resp.body()?.data?.simulation
+                            }
+                        } catch (_: Exception) {
+                        }
+                    }
+                }
+
+                preMealSim?.let { sim ->
+                    val riskTier = sim.riskTier ?: "Moderate Spike"
+                    val badgeColor = when (riskTier) {
+                        "Controlled" -> Color(0xFF10B981)
+                        "High Spike Alert" -> Color(0xFFE11D48)
+                        else -> Color(0xFFF59E0B)
+                    }
+                    val pairingTip = when {
+                        totalCarbs > 55f -> "Smart Pairing: Add 1 cup of curd/raita or a bowl of keerai/vegetable poriyal, and reduce rice/roti by 25% to blunt the spike."
+                        totalProtein < 12f -> "Smart Pairing: Pair this meal with boiled eggs, paneer, or sprouts to add protein and slow glucose absorption."
+                        else -> "Smart Pairing: Well-balanced plate! Add a small cucumber/tomato salad for extra fiber."
+                    }
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(AppTheme.colors.cardBackground)
+                            .border(1.5.dp, Color(0xFF7C3AED).copy(alpha = 0.45f), RoundedCornerShape(18.dp))
+                            .padding(16.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "Pre-Meal Spike & Walk-Balance",
+                                fontSize = 15.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = AppTheme.colors.textPrimary
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(badgeColor.copy(alpha = 0.16f))
+                                    .padding(horizontal = 10.dp, vertical = 4.dp)
+                            ) {
+                                Text(
+                                    text = riskTier,
+                                    fontSize = 11.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = badgeColor
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(Color(0xFFE11D48).copy(alpha = 0.10f))
+                                    .padding(12.dp)
+                            ) {
+                                Text("Eat As-Is Peak", fontSize = 11.5.sp, color = AppTheme.colors.textSecondary)
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    "${sim.projectedPeakAsIs ?: 0f} mg/dL",
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = Color(0xFFE11D48)
+                                )
+                            }
+                            Column(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(Color(0xFF10B981).copy(alpha = 0.10f))
+                                    .padding(12.dp)
+                            ) {
+                                Text("After ${sim.requiredWalkMins ?: 0}m Walk", fontSize = 11.5.sp, color = AppTheme.colors.textSecondary)
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    "${sim.projectedPeakAfterWalk ?: 0f} mg/dL",
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = Color(0xFF10B981)
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            text = sim.walkBalanceAdvice ?: "",
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = AppTheme.colors.textPrimary
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(Color(0xFFF59E0B).copy(alpha = 0.12f))
+                                .padding(10.dp)
+                        ) {
+                            Text(
+                                text = pairingTip,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = AppTheme.colors.textPrimary
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+
                 // 4. Total Calories Hero Card
                 Box(
                     modifier = Modifier
