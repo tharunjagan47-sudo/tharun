@@ -3,6 +3,9 @@ package com.simats.diawell123.data.model
 import com.google.gson.annotations.SerializedName
 
 data class PreMealVisionResponse(
+    @SerializedName("is_food")
+    val isFood: Boolean? = null,
+
     @SerializedName("food_items")
     val foodItems: String? = null,
 

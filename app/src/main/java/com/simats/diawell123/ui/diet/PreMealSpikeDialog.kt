@@ -61,26 +61,46 @@ fun PreMealSpikeDialog(
     val scope = rememberCoroutineScope()
 
     var isLoading by remember { mutableStateOf(false) }
+    var loadingStatus by remember { mutableStateOf("Scanning plate nutrients...") }
+    var isNotFood by remember { mutableStateOf(false) }
     var errorMsg by remember { mutableStateOf<String?>(null) }
     var visionResult by remember { mutableStateOf<PreMealVisionResponse?>(null) }
     var simResult by remember { mutableStateOf<PreMealSimulationResult?>(null) }
+
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        try {
+            ApiClient.dietApiService.warmupPreMealVision("${NetworkConstants.BASE_URL}diet/pre_meal_warmup.php")
+        } catch (_: Exception) {
+        }
+    }
 
     val imagePicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
         isLoading = true
+        loadingStatus = "Scanning plate nutrients..."
+        isNotFood = false
         errorMsg = null
+        visionResult = null
+        simResult = null
         scope.launch {
             try {
                 val bytes = withContext(Dispatchers.IO) {
                     val raw = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
                         ?: return@withContext null
-                    val bmp = android.graphics.BitmapFactory.decodeByteArray(raw, 0, raw.size)
+                    val opts = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    android.graphics.BitmapFactory.decodeByteArray(raw, 0, raw.size, opts)
+                    var sample = 1
+                    while (opts.outWidth / sample > 960 || opts.outHeight / sample > 960) {
+                        sample *= 2
+                    }
+                    val decodeOpts = android.graphics.BitmapFactory.Options().apply { inSampleSize = sample }
+                    val bmp = android.graphics.BitmapFactory.decodeByteArray(raw, 0, raw.size, decodeOpts)
                         ?: return@withContext raw
                     val maxDim = maxOf(bmp.width, bmp.height)
-                    val scaled = if (maxDim > 800 && bmp.width > 0 && bmp.height > 0) {
-                        val scale = 800f / maxDim.toFloat()
+                    val scaled = if (maxDim > 480 && bmp.width > 0 && bmp.height > 0) {
+                        val scale = 480f / maxDim.toFloat()
                         android.graphics.Bitmap.createScaledBitmap(
                             bmp,
                             (bmp.width * scale).toInt().coerceAtLeast(1),
@@ -91,7 +111,7 @@ fun PreMealSpikeDialog(
                         bmp
                     }
                     val baos = java.io.ByteArrayOutputStream()
-                    scaled.compress(android.graphics.Bitmap.CompressFormat.JPEG, 80, baos)
+                    scaled.compress(android.graphics.Bitmap.CompressFormat.JPEG, 72, baos)
                     baos.toByteArray()
                 }
                 if (bytes == null) {
@@ -105,6 +125,11 @@ fun PreMealSpikeDialog(
                 val visionUrl = "${NetworkConstants.BASE_URL}diet/pre_meal_scan.php"
 
                 val visionResp = ApiClient.dietApiService.scanPreMealPlate(visionUrl, part)
+                if (visionResp.code() == 422) {
+                    isNotFood = true
+                    isLoading = false
+                    return@launch
+                }
                 if (!visionResp.isSuccessful || visionResp.body() == null) {
                     val rawErr = visionResp.errorBody()?.string() ?: ""
                     val cleanErr = try {
@@ -117,8 +142,14 @@ fun PreMealSpikeDialog(
                     return@launch
                 }
                 val vision = visionResp.body()!!
+                if (vision.isFood == false) {
+                    isNotFood = true
+                    isLoading = false
+                    return@launch
+                }
                 visionResult = vision
 
+                loadingStatus = "Calculating 90-min spike & walk balance..."
                 val simResp = ApiClient.dietApiService.simulatePreMealSpike(
                     userId = 1,
                     netCarbsG = vision.netCarbsG ?: 40f,
@@ -126,7 +157,9 @@ fun PreMealSpikeDialog(
                     fatG = vision.fatG ?: 10f,
                     giTier = vision.giTier ?: 2,
                 )
-                if (simResp.isSuccessful) {
+                if (simResp.code() == 422) {
+                    isNotFood = true
+                } else if (simResp.isSuccessful) {
                     simResult = simResp.body()?.data?.simulation
                 } else {
                     errorMsg = "Simulation failed (${simResp.code()})"
@@ -200,10 +233,52 @@ fun PreMealSpikeDialog(
 
             if (isLoading) {
                 Spacer(modifier = Modifier.height(16.dp))
-                CircularProgressIndicator(
-                    modifier = Modifier.align(Alignment.CenterHorizontally),
-                    color = Color(0xFF7C3AED),
-                )
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    CircularProgressIndicator(color = Color(0xFF7C3AED))
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = loadingStatus,
+                        fontSize = 12.sp,
+                        color = AppTheme.colors.textSecondary,
+                    )
+                }
+            }
+
+            if (isNotFood) {
+                Spacer(modifier = Modifier.height(14.dp))
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Color(0xFFF59E0B).copy(alpha = 0.12f))
+                        .border(1.dp, Color(0xFFF59E0B).copy(alpha = 0.45f), RoundedCornerShape(16.dp))
+                        .padding(14.dp),
+                ) {
+                    Text(
+                        text = "Food Not Found / Unspecified",
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFFD97706),
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "No edible food or drink was detected in this photo. Please capture or pick a clear meal photo.",
+                        fontSize = 12.sp,
+                        color = AppTheme.colors.textPrimary,
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Button(
+                        onClick = { imagePicker.launch("image/*") },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD97706)),
+                    ) {
+                        Text("Try Another Photo", fontWeight = FontWeight.Bold, color = Color.White)
+                    }
+                }
             }
 
             errorMsg?.let { err ->

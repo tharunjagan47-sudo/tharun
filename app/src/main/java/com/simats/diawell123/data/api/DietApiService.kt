@@ -80,5 +80,10 @@ interface DietApiService {
         @retrofit2.http.Url url: String,
         @retrofit2.http.Part image: okhttp3.MultipartBody.Part
     ): Response<com.simats.diawell123.data.model.PreMealVisionResponse>
+
+    @retrofit2.http.POST
+    suspend fun warmupPreMealVision(
+        @retrofit2.http.Url url: String
+    ): Response<okhttp3.ResponseBody>
 }
 
