@@ -744,12 +744,19 @@ fun MealNutritionBreakdownSheet(
                     mutableStateOf<com.simats.diawell123.data.model.PreMealSimulationResult?>(null)
                 }
                 LaunchedEffect(totalCarbs, totalProtein, totalFat, totalFiber) {
-                    if (totalCarbs > 0f) {
+                    if (totalCarbs > 0f || totalProtein > 0f || totalFat > 0f) {
                         try {
-                            val netCarbs = (totalCarbs - totalFiber).coerceAtLeast(1f)
-                            val giTier = if (netCarbs > 55f) 3 else if (netCarbs > 30f) 2 else 1
+                            val activeUserId = runCatching {
+                                com.simats.diawell123.data.local.SessionManager.getInstance().getUserId()
+                            }.getOrNull() ?: 1
+                            val netCarbs = (totalCarbs - totalFiber).coerceAtLeast(0f)
+                            val giTier = when {
+                                netCarbs > 55f -> 3
+                                netCarbs > 25f -> 2
+                                else -> 1
+                            }
                             val resp = com.simats.diawell123.data.api.ApiClient.dietApiService.simulatePreMealSpike(
-                                userId = 1,
+                                userId = activeUserId,
                                 netCarbsG = netCarbs,
                                 proteinG = totalProtein,
                                 fatG = totalFat,
