@@ -31,7 +31,10 @@ data class PreMealVisionResponse(
     val giTier: Int? = null,
 
     @SerializedName("desi_plate_swap")
-    val desiPlateSwap: String? = null
+    val desiPlateSwap: String? = null,
+
+    @SerializedName("simulation_data")
+    val simulationData: PreMealSimulationData? = null
 )
 
 data class PreMealSimulationResponse(
