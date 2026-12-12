@@ -99,8 +99,8 @@ fun PreMealSpikeDialog(
                     val bmp = android.graphics.BitmapFactory.decodeByteArray(raw, 0, raw.size, decodeOpts)
                         ?: return@withContext raw
                     val maxDim = maxOf(bmp.width, bmp.height)
-                    val scaled = if (maxDim > 480 && bmp.width > 0 && bmp.height > 0) {
-                        val scale = 480f / maxDim.toFloat()
+                    val scaled = if (maxDim > 384 && bmp.width > 0 && bmp.height > 0) {
+                        val scale = 384f / maxDim.toFloat()
                         android.graphics.Bitmap.createScaledBitmap(
                             bmp,
                             (bmp.width * scale).toInt().coerceAtLeast(1),
@@ -149,20 +149,28 @@ fun PreMealSpikeDialog(
                 }
                 visionResult = vision
 
-                loadingStatus = "Calculating 90-min spike & walk balance..."
-                val simResp = ApiClient.dietApiService.simulatePreMealSpike(
-                    userId = 1,
-                    netCarbsG = vision.netCarbsG ?: 40f,
-                    proteinG = vision.proteinG ?: 12f,
-                    fatG = vision.fatG ?: 10f,
-                    giTier = vision.giTier ?: 2,
-                )
-                if (simResp.code() == 422) {
-                    isNotFood = true
-                } else if (simResp.isSuccessful) {
-                    simResult = simResp.body()?.data?.simulation
+                val inlineSim = vision.simulationData?.simulation
+                if (inlineSim != null) {
+                    simResult = inlineSim
                 } else {
-                    errorMsg = "Simulation failed (${simResp.code()})"
+                    loadingStatus = "Calculating 90-min spike & walk balance..."
+                    val activeUserId = runCatching {
+                        com.simats.diawell123.data.local.SessionManager.getInstance().getUserId()
+                    }.getOrNull() ?: 1
+                    val simResp = ApiClient.dietApiService.simulatePreMealSpike(
+                        userId = activeUserId,
+                        netCarbsG = vision.netCarbsG ?: 40f,
+                        proteinG = vision.proteinG ?: 12f,
+                        fatG = vision.fatG ?: 10f,
+                        giTier = vision.giTier ?: 2,
+                    )
+                    if (simResp.code() == 422) {
+                        isNotFood = true
+                    } else if (simResp.isSuccessful) {
+                        simResult = simResp.body()?.data?.simulation
+                    } else {
+                        errorMsg = "Simulation failed (${simResp.code()})"
+                    }
                 }
             } catch (e: Exception) {
                 errorMsg = e.message ?: "Error running pre-meal check"
