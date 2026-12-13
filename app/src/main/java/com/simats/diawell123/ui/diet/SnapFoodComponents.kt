@@ -449,6 +449,8 @@ fun MealNutritionBreakdownSheet(
     var servingCount by remember(analysis) { mutableIntStateOf(1) }
     var dishTitle by remember(analysis) { mutableStateOf(analysis.detectedDishName) }
     var dishIcon by remember(analysis) { mutableStateOf(analysis.icon) }
+    var showDishEditor by remember(analysis) { mutableStateOf(analysis.needsUserSelection) }
+    var dishSearchQuery by remember(analysis) { mutableStateOf("") }
     var activeGlycemicScore by remember(analysis) { mutableFloatStateOf(analysis.glycemicScore) }
     var activeGlycemicExplanation by remember(analysis) { mutableStateOf(analysis.glycemicHealthExplanation) }
     var baseCalories by remember(analysis) { mutableIntStateOf(analysis.baseCalories) }
@@ -644,28 +646,151 @@ fun MealNutritionBreakdownSheet(
                         )
                     }
 
-                    val badgeColor = if (analysis.analyzedByAi) Color(0xFF10B981) else Color(0xFFF59E0B)
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(badgeColor.copy(alpha = 0.15f))
-                            .border(1.dp, badgeColor.copy(alpha = 0.3f), RoundedCornerShape(10.dp))
-                            .padding(horizontal = 10.dp, vertical = 6.dp)
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                imageVector = Icons.Rounded.AutoAwesome,
-                                contentDescription = null,
-                                tint = badgeColor,
-                                modifier = Modifier.size(13.dp)
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(Color(0xFFA855F7).copy(alpha = 0.14f))
+                                .border(1.dp, Color(0xFFA855F7).copy(alpha = 0.35f), RoundedCornerShape(10.dp))
+                                .clickable { showDishEditor = !showDishEditor }
+                                .padding(horizontal = 8.dp, vertical = 6.dp)
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Edit,
+                                    contentDescription = "Edit Dish",
+                                    tint = Color(0xFFA855F7),
+                                    modifier = Modifier.size(12.dp)
+                                )
+                                Spacer(modifier = Modifier.width(3.dp))
+                                Text(
+                                    text = if (showDishEditor) "Close" else "Edit",
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color(0xFFA855F7)
+                                )
+                            }
+                        }
+
+                        val badgeColor = if (analysis.analyzedByAi) Color(0xFF10B981) else Color(0xFFF59E0B)
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(badgeColor.copy(alpha = 0.15f))
+                                .border(1.dp, badgeColor.copy(alpha = 0.3f), RoundedCornerShape(10.dp))
+                                .padding(horizontal = 10.dp, vertical = 6.dp)
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = Icons.Rounded.AutoAwesome,
+                                    contentDescription = null,
+                                    tint = badgeColor,
+                                    modifier = Modifier.size(13.dp)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(
+                                    text = if (analysis.analyzedByAi) "Qwen AI" else "Select / Offline",
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = badgeColor
+                                )
+                            }
+                        }
+                    }
+                }
+
+                AnimatedVisibility(visible = showDishEditor) {
+                    val allDishes = remember { SnapFoodAnalyzer.getSuggestedDishes() }
+                    val filteredDishes = remember(dishSearchQuery, allDishes) {
+                        val q = dishSearchQuery.trim()
+                        if (q.isBlank()) allDishes.take(10)
+                        else allDishes.filter { it.contains(q, ignoreCase = true) }.take(8)
+                    }
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 10.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(if (isDark) Color(0xFF1B1430) else Color(0xFFF5F3FF))
+                            .border(1.dp, Color(0xFFA855F7).copy(alpha = 0.35f), RoundedCornerShape(14.dp))
+                            .padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        val applyCustomDish: (String) -> Unit = { chosen ->
+                            val clean = chosen.trim()
+                            if (clean.isNotEmpty()) {
+                                val updated = SnapFoodAnalyzer.createAnalysisFromCustomName(clean, userGlucose)
+                                dishTitle = updated.detectedDishName
+                                dishIcon = updated.icon
+                                selectedMealSlot = updated.mealSlot
+                                baseCalories = updated.baseCalories
+                                baseCarbs = updated.baseCarbs
+                                baseProtein = updated.baseProtein
+                                baseFat = updated.baseFat
+                                baseFiber = updated.baseFiber
+                                activeGlycemicScore = updated.glycemicScore
+                                activeGlycemicExplanation = updated.glycemicHealthExplanation
+                                subItems.clear()
+                                subItems.addAll(updated.subItems)
+                                showDishEditor = false
+                            }
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            OutlinedTextField(
+                                value = dishSearchQuery,
+                                onValueChange = { dishSearchQuery = it },
+                                modifier = Modifier.weight(1f),
+                                singleLine = true,
+                                placeholder = {
+                                    Text("Type exact dish (e.g., Biryani, Egg, Apple)", fontSize = 12.sp)
+                                },
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    focusedBorderColor = Color(0xFFA855F7),
+                                    unfocusedBorderColor = AppTheme.colors.border
+                                )
                             )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = if (analysis.analyzedByAi) "Qwen AI" else "Offline Est.",
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = badgeColor
-                            )
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(Color(0xFFA855F7))
+                                    .clickable { applyCustomDish(dishSearchQuery) }
+                                    .padding(horizontal = 14.dp, vertical = 14.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text("Apply", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            filteredDishes.forEach { candidate ->
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(16.dp))
+                                        .background(if (isDark) Color(0xFF281D45) else Color.White)
+                                        .border(1.dp, AppTheme.colors.border, RoundedCornerShape(16.dp))
+                                        .clickable { applyCustomDish(candidate) }
+                                        .padding(horizontal = 10.dp, vertical = 6.dp)
+                                ) {
+                                    Text(
+                                        text = candidate,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        color = AppTheme.colors.textPrimary,
+                                        maxLines = 1
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -743,7 +868,7 @@ fun MealNutritionBreakdownSheet(
                 var preMealSim by remember {
                     mutableStateOf<com.simats.diawell123.data.model.PreMealSimulationResult?>(null)
                 }
-                LaunchedEffect(totalCarbs, totalProtein, totalFat, totalFiber) {
+                LaunchedEffect(dishTitle, totalCarbs, totalProtein, totalFat, totalFiber) {
                     if (totalCarbs > 0f || totalProtein > 0f || totalFat > 0f) {
                         try {
                             val activeUserId = runCatching {
