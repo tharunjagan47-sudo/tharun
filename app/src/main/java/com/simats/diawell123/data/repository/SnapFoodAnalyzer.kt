@@ -48,7 +48,7 @@ object SnapFoodAnalyzer {
     private val httpClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
             .connectTimeout(2500, TimeUnit.MILLISECONDS)
-            .readTimeout(95, TimeUnit.SECONDS)
+            .readTimeout(180, TimeUnit.SECONDS)
             .writeTimeout(45, TimeUnit.SECONDS)
             .build()
     }
@@ -83,7 +83,7 @@ object SnapFoodAnalyzer {
             }
             add("http://127.0.0.1:8080/diawell_backend/ai/analyze_food.php")
             add("http://127.0.0.1/diawell_backend/ai/analyze_food.php")
-            add("http://172.23.176.99/diawell_backend/ai/analyze_food.php")
+            add("http://127.0.0.1:8080/diawell_backend/diawell_backend/ai/analyze_food.php")
             add("http://10.0.2.2/diawell_backend/ai/analyze_food.php")
             add(ngrokUrl)
         }
@@ -527,8 +527,8 @@ object SnapFoodAnalyzer {
                     .build()
 
                 clientForUrl(endpoint).newCall(request).execute().use { response ->
-                    if (response.isSuccessful) {
-                        val bodyString = response.body?.string() ?: return@use
+                    val bodyString = response.body?.string() ?: ""
+                    if (response.isSuccessful && bodyString.isNotBlank()) {
                         val rootJson = JSONObject(bodyString)
                         if (rootJson.optBoolean("success", false)) {
                             lastWorkingPhpEndpoint = endpoint
@@ -539,6 +539,21 @@ object SnapFoodAnalyzer {
                             }
                         } else {
                             Log.w(TAG, "PHP Vision non-success ($endpoint): $bodyString")
+                        }
+                    } else if (response.code == 422 && bodyString.isNotBlank()) {
+                        val errJson = runCatching { JSONObject(bodyString) }.getOrNull()
+                        if (errJson?.optBoolean("is_food", true) == false ||
+                            errJson?.optString("status") == "not_food"
+                        ) {
+                            lastWorkingPhpEndpoint = endpoint
+                            return createNotFoodAnalysis(
+                                bitmap = bitmap,
+                                imageUri = imageUri,
+                                message = errJson.optString(
+                                    "message",
+                                    "No edible food detected clearly in this photo. Please photograph an actual meal, fruit, snack, or drink."
+                                )
+                            )
                         }
                     } else {
                         Log.w(TAG, "PHP Vision HTTP ${response.code} on $endpoint")
@@ -551,6 +566,27 @@ object SnapFoodAnalyzer {
         return null
     }
 
+    private fun resolveInstalledOllamaVisionModel(baseUrl: String): String {
+        val preferred = listOf("qwen2.5vl:3b", "qwen2.5vl", "qwen3-vl", "llama3.2-vision", "minicpm-v", "moondream", "llava")
+        return try {
+            val req = Request.Builder().url("$baseUrl/api/tags").get().build()
+            httpClient.newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) return "qwen2.5vl:3b"
+                val modelsArr = JSONObject(resp.body?.string() ?: "{}").optJSONArray("models") ?: return "qwen2.5vl:3b"
+                val names = (0 until modelsArr.length()).mapNotNull { i ->
+                    modelsArr.optJSONObject(i)?.optString("name")?.takeIf { it.isNotBlank() }
+                }
+                for (prefix in preferred) {
+                    val found = names.firstOrNull { it.startsWith(prefix, ignoreCase = true) }
+                    if (found != null) return found
+                }
+                "qwen2.5vl:3b"
+            }
+        } catch (_: Throwable) {
+            "qwen2.5vl:3b"
+        }
+    }
+
     /**
      * Fallback to direct Ollama vision inference on port 11434.
      */
@@ -561,45 +597,50 @@ object SnapFoodAnalyzer {
     ): SnapFoodAnalysis? {
         val base64Image = encodeBitmapToBase64(bitmap) ?: return null
 
-        val prompt = "Look closely at this food photo and identify the exact dish variety shown (for example: Masala Dosa with Sambar & Chutney, 2 Steamed Idlis with Vada & Sambar, Chicken Biryani, 2 Chapatis with Dal & Sabzi, Punjabi Samosa, Pizza, Burger, Caesar Salad). " +
-            "Be specific, never say just 'Indian Breakfast' or 'Food'. " +
-            "Count pieces if visible and distinguish carefully by shape and texture: Idli (round white steamed cakes) vs Vada (donut-shaped fritter) vs Dosa (thin crisp crepe) vs Uttapam (thick pancake) vs Chapati/Roti (soft round wheat flatbread) vs Naan (oval tandoor bread) vs Parotta (flaky layered) vs Poori (puffed fried bread). " +
-            "Estimate realistic calories and macros for the exact serving shown where calories is close to (protein_g*4 + carbs_g*4 + fat_g*9). " +
-            "Reply ONLY with JSON using these exact keys: " +
-            "dish_name (specific name of the dish), " +
-            "visible_items (comma-separated list of distinct visible foods with portions, e.g. '2 Idlis, 1 bowl Sambar, Coconut Chutney'), " +
+        val prompt = "Examine this image objectively and identify ONLY the actual food or beverage clearly visible. " +
+            "Do NOT assume a regional cuisine or guess unseen side dishes. Be specific (e.g., '2 Scrambled Eggs & Whole Wheat Toast', 'Apple & Banana Slices', 'Chicken Biryani with Raita', 'Masala Dosa with Sambar', 'Steamed White Idlis with Chutney', 'Pepperoni Pizza Slice', 'Grilled Chicken Salad', 'Iced Coffee'). Never output vague labels like 'Food', 'Meal', or 'Dish'. " +
+            "Count pieces accurately and estimate realistic total calories and macros matching the visible portion (where calories ~ protein_g*4 + carbs_g*4 + fat_g*9). " +
+            "If the image shows no edible food or drink (person, room, screen, object, empty plate), set is_food=false, dish_name='Not Found', and numbers=0. " +
+            "Reply ONLY strict JSON with exact keys: " +
+            "is_food (boolean), " +
+            "dish_name (specific visible dish name), " +
+            "visible_items (comma-separated list of distinct visible items with portions), " +
             "meal_type (Breakfast, Lunch, Snack, or Dinner), " +
-            "calories (integer kcal), protein_g (integer), carbs_g (integer), fat_g (integer), fiber_g (integer), " +
-            "health_score (integer 1 to 10 for diabetes), " +
-            "health_reason (one short sentence for a diabetic patient)."
+            "calories (integer), protein_g (integer), carbs_g (integer), fat_g (integer), fiber_g (integer), " +
+            "health_score (integer 1-10 for diabetes), " +
+            "health_reason (one concise diabetic tip)."
 
-        val jsonPayload = JSONObject().apply {
-            put("model", "qwen2.5vl:3b")
-            put("prompt", prompt)
-            put("images", JSONArray().apply { put(base64Image) })
-            put("stream", false)
-            put("format", "json")
-            put("keep_alive", "30m")
-            put("options", JSONObject().apply {
-                put("temperature", 0.1)
-                put("repeat_penalty", 1.15)
-                put("num_predict", 240)
-                put("num_ctx", 1536)
-            })
-        }
-        val requestBody = jsonPayload.toString().toRequestBody("application/json".toMediaType())
-
-        val ollamaUrls = listOf(
-            "$ollamaBaseUrl/api/generate",
-            "http://127.0.0.1:11434/api/generate",
-            "http://172.23.176.99:11434/api/generate",
-            "http://10.0.2.2:11434/api/generate"
+        val ollamaBases = listOf(
+            ollamaBaseUrl,
+            "http://127.0.0.1:11434",
+            "http://10.0.2.2:11434"
         ).distinct()
 
-        for (url in ollamaUrls) {
+        for (base in ollamaBases) {
             try {
+                val modelName = resolveInstalledOllamaVisionModel(base)
+                val jsonPayload = JSONObject().apply {
+                    put("model", modelName)
+                    put("messages", JSONArray().apply {
+                        put(JSONObject().apply {
+                            put("role", "user")
+                            put("content", prompt)
+                            put("images", JSONArray().apply { put(base64Image) })
+                        })
+                    })
+                    put("stream", false)
+                    put("format", "json")
+                    put("keep_alive", "30m")
+                    put("options", JSONObject().apply {
+                        put("temperature", 0.0)
+                        put("repeat_penalty", 1.1)
+                        put("num_predict", 220)
+                        put("num_ctx", 2048)
+                    })
+                }
+                val requestBody = jsonPayload.toString().toRequestBody("application/json".toMediaType())
                 val request = Request.Builder()
-                    .url(url)
+                    .url("$base/api/chat")
                     .post(requestBody)
                     .build()
 
@@ -607,11 +648,19 @@ object SnapFoodAnalyzer {
                     if (response.isSuccessful) {
                         val bodyString = response.body?.string() ?: return@use
                         val rootJson = JSONObject(bodyString)
-                        val rawOutput = rootJson.optString("response", "")
+                        val rawOutput = rootJson.optJSONObject("message")?.optString("content")
+                            ?: rootJson.optString("response", "")
                         if (rawOutput.isNotBlank()) {
                             val cleanJsonStr = rawOutput.trim()
                                 .removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
                             val parsed = JSONObject(cleanJsonStr)
+                            if (parsed.has("is_food") && !parsed.optBoolean("is_food", true)) {
+                                return createNotFoodAnalysis(
+                                    bitmap = bitmap,
+                                    imageUri = imageUri,
+                                    message = "No edible food detected clearly in this photo. Please photograph an actual meal, fruit, snack, or drink."
+                                )
+                            }
                             val analysis = parseVisionJsonResponse(parsed, bitmap, imageUri, userGlucose)
                             if (analysis != null) {
                                 return analysis
@@ -628,14 +677,14 @@ object SnapFoodAnalyzer {
 
     private suspend fun encodeBitmapToBase64(bitmap: Bitmap): String? = withContext(Dispatchers.Default) {
         try {
-            val maxDim = 640
+            val maxDim = 448
             val scale = (maxDim.toFloat() / maxOf(bitmap.width, bitmap.height)).coerceAtMost(1.0f)
             val scaledBmp = if (scale < 1.0f) {
-                Bitmap.createScaledBitmap(bitmap, (bitmap.width * scale).toInt(), (bitmap.height * scale).toInt(), true)
+                Bitmap.createScaledBitmap(bitmap, (bitmap.width * scale).toInt().coerceAtLeast(1), (bitmap.height * scale).toInt().coerceAtLeast(1), true)
             } else bitmap
 
             val stream = ByteArrayOutputStream()
-            scaledBmp.compress(Bitmap.CompressFormat.JPEG, 85, stream)
+            scaledBmp.compress(Bitmap.CompressFormat.JPEG, 82, stream)
             val b64 = Base64.encodeToString(stream.toByteArray(), Base64.NO_WRAP)
             if (scaledBmp != bitmap) scaledBmp.recycle()
             b64
@@ -675,7 +724,7 @@ object SnapFoodAnalyzer {
         var protein = extractFloat(dataObj, "protein_g", 0f).coerceAtLeast(0f)
         var fat = extractFloat(dataObj, "fat_g", 0f).coerceAtLeast(0f)
         var fiber = extractFloat(dataObj, "fiber_g", 0f).coerceAtLeast(0f)
-        if (calories <= 50 || (carbs == 0f && protein == 0f && fat == 0f)) {
+        if (calories <= 5 && carbs == 0f && protein == 0f && fat == 0f) {
             val matchedTemplate = templateBreakdowns.firstOrNull {
                 it.detectedDishName.contains(dishName, ignoreCase = true) ||
                     dishName.split(" ", ",", "&", "+").any { tok ->
@@ -907,151 +956,116 @@ object SnapFoodAnalyzer {
      * 2. High-precision HSV Color & Texture analysis (sauce red, cheese yellow, leafy green, dark brown)
      * 3. Diurnal contextual heuristics (Breakfast / Lunch / Snack / Dinner)
      */
-    private suspend fun classifyFoodLocally(bitmap: Bitmap, userGlucose: Float?): SnapFoodAnalysis {
-        // Step 1: Run Google ML Kit on-device computer vision
-        val mlLabels = labelImageWithMlKit(bitmap)
-
-        // Check ML Kit labels against templates
-        for (label in mlLabels) {
-            when {
-                label.contains("pizza") || label.contains("fast food") -> {
-                    val match = templateBreakdowns.firstOrNull { it.detectedDishName.contains("Pizza", ignoreCase = true) }
-                    if (match != null) return match.copy(glycemicHealthExplanation = personalizeExplanation(match.glycemicHealthExplanation, userGlucose), needsUserSelection = false)
-                }
-                label.contains("coffee") || label.contains("espresso") || label.contains("cappuccino") -> {
-                    val match = templateBreakdowns.firstOrNull { it.detectedDishName.contains("Coffee", ignoreCase = true) }
-                    if (match != null) return match.copy(glycemicHealthExplanation = personalizeExplanation(match.glycemicHealthExplanation, userGlucose), needsUserSelection = false)
-                }
-                label.contains("tea") -> {
-                    val match = templateBreakdowns.firstOrNull { it.detectedDishName.contains("Tea", ignoreCase = true) }
-                        ?: templateBreakdowns.firstOrNull { it.detectedDishName.contains("Chai", ignoreCase = true) }
-                    if (match != null) return match.copy(glycemicHealthExplanation = personalizeExplanation(match.glycemicHealthExplanation, userGlucose), needsUserSelection = false)
-                }
-                label.contains("salad") -> {
-                    val match = templateBreakdowns.firstOrNull { it.detectedDishName.contains("Salad", ignoreCase = true) }
-                    if (match != null) return match.copy(glycemicHealthExplanation = personalizeExplanation(match.glycemicHealthExplanation, userGlucose), needsUserSelection = false)
-                }
-                label.contains("soup") || label.contains("broth") || label.contains("stew") -> {
-                    val match = templateBreakdowns.firstOrNull { it.detectedDishName.contains("Rasam", ignoreCase = true) }
-                        ?: templateBreakdowns.firstOrNull { it.detectedDishName.contains("Sambar", ignoreCase = true) }
-                    if (match != null) return match.copy(glycemicHealthExplanation = personalizeExplanation(match.glycemicHealthExplanation, userGlucose), needsUserSelection = false)
-                }
-                label.contains("rice") || label.contains("grain") || label.contains("biryani") || label.contains("pilaf") -> {
-                    val match = templateBreakdowns.firstOrNull { it.detectedDishName.contains("Rice", ignoreCase = true) }
-                    if (match != null) return match.copy(glycemicHealthExplanation = personalizeExplanation(match.glycemicHealthExplanation, userGlucose), needsUserSelection = false)
-                }
-                label.contains("pancake") || label.contains("crepe") || label.contains("waffle") -> {
-                    val match = templateBreakdowns.firstOrNull { it.detectedDishName.contains("Dosa", ignoreCase = true) }
-                    if (match != null) return match.copy(glycemicHealthExplanation = personalizeExplanation(match.glycemicHealthExplanation, userGlucose), needsUserSelection = false)
-                }
-                label.contains("bread") || label.contains("flatbread") || label.contains("roti") || label.contains("naan") -> {
-                    val match = templateBreakdowns.firstOrNull { it.detectedDishName.contains("Chapati", ignoreCase = true) }
-                        ?: templateBreakdowns.firstOrNull { it.detectedDishName.contains("Dosa", ignoreCase = true) }
-                    if (match != null) return match.copy(glycemicHealthExplanation = personalizeExplanation(match.glycemicHealthExplanation, userGlucose), needsUserSelection = false)
-                }
-                label.contains("meat") || label.contains("chicken") || label.contains("fish") || label.contains("seafood") -> {
-                    val match = templateBreakdowns.firstOrNull { it.detectedDishName.contains("Grilled", ignoreCase = true) }
-                    if (match != null) return match.copy(glycemicHealthExplanation = personalizeExplanation(match.glycemicHealthExplanation, userGlucose), needsUserSelection = false)
-                }
-                label.contains("dessert") || label.contains("cake") || label.contains("pastry") || label.contains("ice cream") -> {
-                    val match = templateBreakdowns.firstOrNull { it.detectedDishName.contains("Pudding", ignoreCase = true) }
-                        ?: templateBreakdowns.firstOrNull { it.detectedDishName.contains("Khichdi", ignoreCase = true) }
-                    if (match != null) return match.copy(glycemicHealthExplanation = personalizeExplanation(match.glycemicHealthExplanation, userGlucose), needsUserSelection = false)
-                }
-            }
-        }
-
-        // Step 2: Multi-feature color & texture analysis if ML Kit labels are generic ("Food", "Dish", etc.)
-        val sampleSize = 64
-        val scaled = try {
-            Bitmap.createScaledBitmap(bitmap, sampleSize, sampleSize, false)
-        } catch (_: Throwable) {
-            bitmap
-        }
-
-        var redCount = 0
-        var greenCount = 0
-        var yellowGoldenCount = 0
-        var whiteIvoryCount = 0
-        var darkBrownCount = 0
-        val totalPixels = (scaled.width * scaled.height).coerceAtLeast(1)
-
-        val hsv = FloatArray(3)
-        for (y in 0 until scaled.height) {
-            for (x in 0 until scaled.width) {
-                val pixel = scaled.getPixel(x, y)
-                val r = (pixel shr 16) and 0xFF
-                val g = (pixel shr 8) and 0xFF
-                val b = pixel and 0xFF
-
-                android.graphics.Color.RGBToHSV(r, g, b, hsv)
-                val hue = hsv[0]
-                val sat = hsv[1]
-                val value = hsv[2]
-
-                when {
-                    (hue in 0f..25f || hue in 345f..360f) && sat > 0.32f && value > 0.35f -> redCount++
-                    hue in 65f..160f && sat > 0.22f && value > 0.22f -> greenCount++
-                    hue in 26f..64f && sat > 0.28f && value > 0.38f -> yellowGoldenCount++
-                    sat < 0.20f && value > 0.68f -> whiteIvoryCount++
-                    value < 0.30f || (hue in 15f..40f && sat > 0.30f && value < 0.45f) -> darkBrownCount++
-                }
-            }
-        }
-        if (scaled != bitmap) {
-            scaled.recycle()
-        }
-
-        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-        val defaultSlot = when (hour) {
-            in 5..11 -> "Breakfast"
-            in 12..15 -> "Lunch"
-            in 16..18 -> "Snack"
-            else -> "Dinner"
-        }
-
-        val chosenTemplate = when {
-            redCount > totalPixels * 0.10f && yellowGoldenCount > totalPixels * 0.08f -> {
-                when (defaultSlot) {
-                    "Breakfast" -> templateBreakdowns.firstOrNull { it.detectedDishName.contains("Dosa", ignoreCase = true) }
-                    "Dinner" -> templateBreakdowns.firstOrNull { it.detectedDishName.contains("Chapati", ignoreCase = true) }
-                    else -> templateBreakdowns.firstOrNull { it.detectedDishName.contains("Brown Rice", ignoreCase = true) }
-                }
-            }
-            greenCount > totalPixels * 0.16f -> {
-                templateBreakdowns.firstOrNull { it.detectedDishName.contains("Salad", ignoreCase = true) }
-                    ?: templateBreakdowns.firstOrNull { it.detectedDishName.contains("Keerai", ignoreCase = true) }
-            }
-            whiteIvoryCount > totalPixels * 0.24f -> {
-                if (defaultSlot == "Breakfast") {
-                    templateBreakdowns.firstOrNull { it.detectedDishName.contains("Steamed Idli", ignoreCase = true) }
-                } else {
-                    templateBreakdowns.firstOrNull { it.detectedDishName.contains("Brown Rice", ignoreCase = true) }
-                }
-            }
-            yellowGoldenCount > totalPixels * 0.18f -> {
-                when (defaultSlot) {
-                    "Breakfast" -> templateBreakdowns.firstOrNull { it.detectedDishName.contains("Dosa", ignoreCase = true) }
-                    "Dinner" -> templateBreakdowns.firstOrNull { it.detectedDishName.contains("Chapati", ignoreCase = true) }
-                    else -> templateBreakdowns.firstOrNull { it.detectedDishName.contains("Brown Rice", ignoreCase = true) }
-                }
-            }
-            darkBrownCount > totalPixels * 0.18f -> {
-                if (defaultSlot == "Snack") {
-                    templateBreakdowns.firstOrNull { it.detectedDishName.contains("Chai", ignoreCase = true) }
-                        ?: templateBreakdowns.firstOrNull { it.detectedDishName.contains("Tea", ignoreCase = true) }
-                } else {
-                    templateBreakdowns.firstOrNull { it.detectedDishName.contains("Grilled", ignoreCase = true) }
-                }
-            }
-            else -> null
-        } ?: templateBreakdowns.firstOrNull { it.mealSlot.equals(defaultSlot, ignoreCase = true) }
-          ?: templateBreakdowns.first()
-
-        return chosenTemplate.copy(
-            glycemicHealthExplanation = personalizeExplanation(chosenTemplate.glycemicHealthExplanation, userGlucose),
-            needsUserSelection = false
+    private fun createNotFoodAnalysis(
+        bitmap: Bitmap?,
+        imageUri: Uri?,
+        message: String
+    ): SnapFoodAnalysis {
+        return SnapFoodAnalysis(
+            detectedDishName = "No Edible Food Detected",
+            mealSlot = "Snack",
+            baseCalories = 0,
+            baseCarbs = 0f,
+            baseProtein = 0f,
+            baseFat = 0f,
+            baseFiber = 0f,
+            glycemicScore = 5.0f,
+            glycemicHealthExplanation = message,
+            subItems = emptyList(),
+            imageBitmap = bitmap,
+            imageUri = imageUri,
+            icon = "⚠️",
+            needsUserSelection = true,
+            analyzedByAi = false
         )
+    }
+
+    /**
+     * Offline fallback using specific ML Kit object labels matched against the food dataset.
+     * Avoids forcing arbitrary South Indian HSV/time-of-day templates when Vision AI is unreachable.
+     */
+    private suspend fun classifyFoodLocally(bitmap: Bitmap, userGlucose: Float?): SnapFoodAnalysis {
+        val genericNoise = setOf(
+            "food", "dish", "cuisine", "ingredient", "meal", "tableware",
+            "plate", "bowl", "recipe", "produce", "fast food", "natural foods",
+            "staple food", "comfort food", "finger food", "side dish", "garnish"
+        )
+        val mlLabels = labelImageWithMlKit(bitmap).filter { it !in genericNoise }
+
+        val keywordAliases = mapOf(
+            "espresso" to "coffee",
+            "cappuccino" to "coffee",
+            "latte" to "coffee",
+            "chai" to "tea",
+            "broth" to "rasam",
+            "stew" to "sambar",
+            "pilaf" to "biryani",
+            "crepe" to "dosa",
+            "pancake" to "dosa",
+            "flatbread" to "chapati",
+            "roti" to "chapati",
+            "curd" to "buttermilk",
+            "yogurt" to "buttermilk",
+            "oatmeal" to "oats"
+        )
+
+        for (rawLabel in mlLabels) {
+            val queryTerm = keywordAliases.entries.firstOrNull { rawLabel.contains(it.key) }?.value ?: rawLabel
+
+            val datasetMatch = AiFoodRecommendationEngine.foodDataset.firstOrNull { item ->
+                item.name.contains(queryTerm, ignoreCase = true) ||
+                    queryTerm.split(" ").any { tok -> tok.length >= 4 && item.name.contains(tok, ignoreCase = true) }
+            }
+            if (datasetMatch != null) {
+                return createAnalysisForFoodItem(datasetMatch, userGlucose).copy(
+                    needsUserSelection = false,
+                    analyzedByAi = false
+                )
+            }
+
+            val templateMatch = templateBreakdowns.firstOrNull { tmpl ->
+                tmpl.detectedDishName.contains(queryTerm, ignoreCase = true) ||
+                    queryTerm.split(" ").any { tok -> tok.length >= 4 && tmpl.detectedDishName.contains(tok, ignoreCase = true) }
+            }
+            if (templateMatch != null) {
+                return templateMatch.copy(
+                    glycemicHealthExplanation = personalizeExplanation(templateMatch.glycemicHealthExplanation, userGlucose),
+                    needsUserSelection = false,
+                    analyzedByAi = false
+                )
+            }
+
+            if (rawLabel.length >= 3) {
+                val niceName = rawLabel.replaceFirstChar { it.uppercaseChar() }
+                return SnapFoodAnalysis(
+                    detectedDishName = niceName,
+                    mealSlot = when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
+                        in 5..11 -> "Breakfast"
+                        in 12..15 -> "Lunch"
+                        in 16..18 -> "Snack"
+                        else -> "Dinner"
+                    },
+                    baseCalories = 180,
+                    baseCarbs = 24f,
+                    baseProtein = 6f,
+                    baseFat = 5f,
+                    baseFiber = 4f,
+                    glycemicScore = 7.8f,
+                    glycemicHealthExplanation = personalizeExplanation(
+                        "Estimated offline from visual tag '$niceName'. Tap 'Change Dish' to refine macros if needed.",
+                        userGlucose
+                    ),
+                    subItems = listOf(
+                        SnapFoodSubItem(name = niceName, portion = "1 serving", calories = 180, carbsG = 24f, proteinG = 6f, fatG = 5f, fiberG = 4f)
+                    ),
+                    icon = chooseFoodIcon(niceName),
+                    needsUserSelection = true,
+                    analyzedByAi = false
+                )
+            }
+        }
+
+        return getDefaultMealForCurrentTime(userGlucose)
     }
 
     private fun getDefaultMealForCurrentTime(userGlucose: Float?): SnapFoodAnalysis {
@@ -1062,11 +1076,23 @@ object SnapFoodAnalyzer {
             in 16..18 -> "Snack"
             else -> "Dinner"
         }
-        val template = templateBreakdowns.firstOrNull { it.mealSlot.equals(defaultSlot, ignoreCase = true) }
-            ?: templateBreakdowns.first()
-        return template.copy(
-            glycemicHealthExplanation = personalizeExplanation(template.glycemicHealthExplanation, userGlucose),
-            needsUserSelection = false
+        return SnapFoodAnalysis(
+            detectedDishName = "Vision AI Offline — Select Dish",
+            mealSlot = defaultSlot,
+            baseCalories = 0,
+            baseCarbs = 0f,
+            baseProtein = 0f,
+            baseFat = 0f,
+            baseFiber = 0f,
+            glycemicScore = 5.0f,
+            glycemicHealthExplanation = personalizeExplanation(
+                "Could not identify dish automatically (Vision server unreachable). Search or select your dish below instead of showing a static guess.",
+                userGlucose
+            ),
+            subItems = emptyList(),
+            icon = "🍽️",
+            needsUserSelection = true,
+            analyzedByAi = false
         )
     }
 
