@@ -96,11 +96,31 @@ fun PreMealSpikeDialog(
                         sample *= 2
                     }
                     val decodeOpts = android.graphics.BitmapFactory.Options().apply { inSampleSize = sample }
-                    val bmp = android.graphics.BitmapFactory.decodeByteArray(raw, 0, raw.size, decodeOpts)
+                    val rawBmp = android.graphics.BitmapFactory.decodeByteArray(raw, 0, raw.size, decodeOpts)
                         ?: return@withContext raw
+                    val rotation = try {
+                        val exif = androidx.exifinterface.media.ExifInterface(java.io.ByteArrayInputStream(raw))
+                        when (exif.getAttributeInt(
+                            androidx.exifinterface.media.ExifInterface.TAG_ORIENTATION,
+                            androidx.exifinterface.media.ExifInterface.ORIENTATION_NORMAL
+                        )) {
+                            androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_90 -> 90f
+                            androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_180 -> 180f
+                            androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_270 -> 270f
+                            else -> 0f
+                        }
+                    } catch (_: Throwable) {
+                        0f
+                    }
+                    val bmp = if (rotation != 0f) {
+                        val m = android.graphics.Matrix().apply { postRotate(rotation) }
+                        android.graphics.Bitmap.createBitmap(rawBmp, 0, 0, rawBmp.width, rawBmp.height, m, true)
+                    } else {
+                        rawBmp
+                    }
                     val maxDim = maxOf(bmp.width, bmp.height)
-                    val scaled = if (maxDim > 384 && bmp.width > 0 && bmp.height > 0) {
-                        val scale = 384f / maxDim.toFloat()
+                    val scaled = if (maxDim > 448 && bmp.width > 0 && bmp.height > 0) {
+                        val scale = 448f / maxDim.toFloat()
                         android.graphics.Bitmap.createScaledBitmap(
                             bmp,
                             (bmp.width * scale).toInt().coerceAtLeast(1),
@@ -111,7 +131,7 @@ fun PreMealSpikeDialog(
                         bmp
                     }
                     val baos = java.io.ByteArrayOutputStream()
-                    scaled.compress(android.graphics.Bitmap.CompressFormat.JPEG, 72, baos)
+                    scaled.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, baos)
                     baos.toByteArray()
                 }
                 if (bytes == null) {
