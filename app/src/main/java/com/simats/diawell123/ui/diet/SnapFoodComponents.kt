@@ -440,7 +440,8 @@ fun MealNutritionBreakdownSheet(
         fat: Float,
         fiber: Float,
         subItemsSummary: String
-    ) -> Unit
+    ) -> Unit,
+    onStartWalkClick: () -> Unit = {}
 ) {
     val isDark = AppTheme.colors.isDark
     val context = LocalContext.current
@@ -985,6 +986,47 @@ fun MealNutritionBreakdownSheet(
                             fontWeight = FontWeight.SemiBold,
                             color = AppTheme.colors.textPrimary
                         )
+                        if ((sim.requiredWalkMins ?: 0) > 0) {
+                            Spacer(modifier = Modifier.height(10.dp))
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(Color(0xFF7C3AED))
+                                    .clickable {
+                                        if (dishTitle.isNotBlank() && totalCalories > 0) {
+                                            val summary = if (subItems.isNotEmpty()) {
+                                                subItems.joinToString(", ") { "${it.name} (${it.calories * servingCount} kcal)" }
+                                            } else {
+                                                dishTitle.trim()
+                                            }
+                                            onLogMeal(
+                                                dishTitle.trim(),
+                                                selectedMealSlot.lowercase(),
+                                                servingCount,
+                                                totalCalories,
+                                                totalCarbs,
+                                                totalProtein,
+                                                totalFat,
+                                                totalFiber,
+                                                summary
+                                            )
+                                        }
+                                        com.simats.diawell123.data.model.WalkPresetBridge.autoStartWalkMins =
+                                            sim.requiredWalkMins
+                                        onStartWalkClick()
+                                    }
+                                    .padding(vertical = 10.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = "Start ${sim.requiredWalkMins} min Walk",
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White
+                                )
+                            }
+                        }
                         Spacer(modifier = Modifier.height(10.dp))
                         Box(
                             modifier = Modifier

@@ -96,6 +96,7 @@ fun DailyDietPlanScreen(
     onSettingsTabClick: () -> Unit = {},
     initialOpenSnapFood: Boolean = false,
     onSnapFoodConsumed: () -> Unit = {},
+    onStartWalkClick: () -> Unit = {},
 ) {
     val uiState by viewModel.dailyDietState.collectAsState()
     val aiState by viewModel.aiRecommendationsState.collectAsState()
@@ -631,6 +632,10 @@ fun DailyDietPlanScreen(
                 analysis = analysis,
                 userGlucose = aiState.activeGlucose,
                 onDismiss = { activeSnapFoodAnalysis = null },
+                onStartWalkClick = {
+                    activeSnapFoodAnalysis = null
+                    onStartWalkClick()
+                },
                 onLogMeal = { dishName, mealType, servings, calories, carbs, protein, fat, fiber, subSummary ->
                     viewModel.logSnapFoodMeal(
                         dishName = dishName,

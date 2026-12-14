@@ -704,6 +704,7 @@ class MainActivity : FragmentActivity() {
                         "daily_diet_plan" -> DailyDietPlanScreen(
                             viewModel = dietViewModel,
                             initialOpenSnapFood = launchSnapFoodInDiet,
+                            onStartWalkClick = { pushScreen("activity_tracking") },
                             onSnapFoodConsumed = { launchSnapFoodInDiet = false },
                             onBackClick = { popBackStack() },
                             onMealDetailsClick = { category, foodId, dishName ->

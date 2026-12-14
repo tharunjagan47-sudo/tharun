@@ -107,13 +107,21 @@ fun ActivityTrackingScreen(
     val trackingState by viewModel.trackingState.collectAsState()
     val context = LocalContext.current
 
-    LaunchedEffect(initialActivity) {
-        if (!initialActivity.isNullOrBlank()) {
+    val presetWalkMins = remember {
+        com.simats.diawell123.data.model.WalkPresetBridge.autoStartWalkMins?.also {
+            com.simats.diawell123.data.model.WalkPresetBridge.autoStartWalkMins = null
+        }
+    }
+
+    LaunchedEffect(initialActivity, presetWalkMins) {
+        if (presetWalkMins != null) {
+            viewModel.selectActivity("Walking")
+        } else if (!initialActivity.isNullOrBlank()) {
             viewModel.selectActivity(initialActivity)
         }
     }
 
-    var isTrackingActive by remember { mutableStateOf(false) }
+    var isTrackingActive by remember { mutableStateOf(presetWalkMins != null) }
     var elapsedSeconds by remember { mutableIntStateOf(0) }
     var liveSteps by remember { mutableIntStateOf(0) }
     var showCompletedBanner by remember { mutableStateOf(false) }
@@ -144,7 +152,7 @@ fun ActivityTrackingScreen(
     val isRunning = currentActivity.equals("Running", ignoreCase = true)
     val isCycling = currentActivity.equals("Cycling", ignoreCase = true)
 
-    val recommendedMins = activeRec?.durationMinutes ?: 30
+    val recommendedMins = presetWalkMins ?: activeRec?.durationMinutes ?: 30
     val targetDistanceKm = activeRec?.distanceKm ?: 2.5f
     val clinicalReason = activeRec?.reason
         ?: "Evidence-informed exercise activates muscle GLUT4 transporters to improve glycemic control."

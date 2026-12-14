@@ -93,3 +93,7 @@ data class PreMealSimulationResult(
     @SerializedName("walk_balance_advice")
     val walkBalanceAdvice: String? = null
 )
+
+object WalkPresetBridge {
+    var autoStartWalkMins: Int? = null
+}
