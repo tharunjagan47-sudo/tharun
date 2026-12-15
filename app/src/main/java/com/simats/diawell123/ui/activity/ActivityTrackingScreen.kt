@@ -121,8 +121,9 @@ fun ActivityTrackingScreen(
         }
     }
 
-    var isTrackingActive by remember { mutableStateOf(presetWalkMins != null) }
-    var elapsedSeconds by remember { mutableIntStateOf(0) }
+    val isTrackingActive by com.simats.diawell123.util.ActivityTimerManager.isRunning.collectAsState()
+    val elapsedSeconds by com.simats.diawell123.util.ActivityTimerManager.elapsedSeconds.collectAsState()
+    val activeGoalMins by com.simats.diawell123.util.ActivityTimerManager.goalMins.collectAsState()
     var liveSteps by remember { mutableIntStateOf(0) }
     var showCompletedBanner by remember { mutableStateOf(false) }
 
@@ -152,7 +153,7 @@ fun ActivityTrackingScreen(
     val isRunning = currentActivity.equals("Running", ignoreCase = true)
     val isCycling = currentActivity.equals("Cycling", ignoreCase = true)
 
-    val recommendedMins = presetWalkMins ?: activeRec?.durationMinutes ?: 30
+    val recommendedMins = presetWalkMins ?: (if (isTrackingActive || elapsedSeconds > 0) activeGoalMins else null) ?: activeRec?.durationMinutes ?: 30
     val targetDistanceKm = activeRec?.distanceKm ?: 2.5f
     val clinicalReason = activeRec?.reason
         ?: "Evidence-informed exercise activates muscle GLUT4 transporters to improve glycemic control."
@@ -249,10 +250,10 @@ fun ActivityTrackingScreen(
     }
 
     // Live Activity Timer Effect
-    LaunchedEffect(isTrackingActive) {
-        while (isTrackingActive) {
-            delay(1000L)
-            elapsedSeconds += 1
+    LaunchedEffect(presetWalkMins) {
+        com.simats.diawell123.util.ActivityTimerManager.restoreIfNeeded(context)
+        if (presetWalkMins != null) {
+            com.simats.diawell123.util.ActivityTimerManager.start(context, "Walking", presetWalkMins)
         }
     }
 
@@ -496,7 +497,7 @@ fun ActivityTrackingScreen(
                                 .clickable {
                                     if (!isTrackingActive) {
                                         viewModel.selectActivity(type)
-                                        elapsedSeconds = 0
+                                        com.simats.diawell123.util.ActivityTimerManager.stopAndReset(context)
                                         liveSteps = 0
                                     }
                                 }
@@ -793,14 +794,14 @@ fun ActivityTrackingScreen(
                     if (isTrackingActive) {
                         IosLiquidGlassButton(
                             text = "Pause Activity",
-                            onClick = { isTrackingActive = false },
+                            onClick = { com.simats.diawell123.util.ActivityTimerManager.pause(context) },
                             modifier = Modifier.weight(1f),
                         )
 
                         IosLiquidGlassButton(
                             text = if (trackingState.isLoggingWorkout) "Saving..." else "Complete",
                             onClick = {
-                                isTrackingActive = false
+                                com.simats.diawell123.util.ActivityTimerManager.stopAndReset(context)
                                 val actName = trackingState.selectedActivity
                                 val dur = maxOf(1, elapsedMins)
                                 val cal = caloriesBurned
@@ -837,7 +838,7 @@ fun ActivityTrackingScreen(
                     } else {
                         IosLiquidGlassButton(
                             text = if (elapsedSeconds > 0) "Resume Activity" else "Start ${trackingState.selectedActivity}",
-                            onClick = { isTrackingActive = true },
+                            onClick = { com.simats.diawell123.util.ActivityTimerManager.start(context, currentActivity, recommendedMins) },
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
