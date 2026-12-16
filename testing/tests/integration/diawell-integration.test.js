@@ -67,6 +67,14 @@ describe('Phase 9 — DiaWell Cross-Platform Integration Testing (30 Cases)', fu
     await dashboardPage.injectAuthenticatedSession(userId, qaName, qaEmail)
   })
 
+  afterEach(async function () {
+    if (this.currentTest && this.currentTest.state === 'failed' && driver) {
+      const txt = await driver.executeScript('return (document.body && document.body.innerText) || ""').catch(() => '')
+      const url = await driver.getCurrentUrl().catch(() => '')
+      console.error(`[DEBUG FAIL ${this.currentTest.title}] URL=${url} BODY_FULL=${txt.slice(250, 1200).replace(/\n/g, ' | ')}`)
+    }
+  })
+
   after(async function () {
     if (driver) {
       await driver.quit()
@@ -181,7 +189,8 @@ describe('Phase 9 — DiaWell Cross-Platform Integration Testing (30 Cases)', fu
     await dietReportsPage.openActivity()
     const submitBtn = await waitForVisible(driver, By.css('form button[type="submit"]'))
     await driver.executeScript('arguments[0].scrollIntoView({block:"center"});', submitBtn)
-    await submitBtn.click()
+    await driver.sleep(150)
+    await driver.executeScript('arguments[0].click();', submitBtn)
 
     await driver.wait(async () => {
       const txt = await dietReportsPage.getBodyText()
