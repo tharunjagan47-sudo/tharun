@@ -36,6 +36,8 @@ jobs:
       WEB_BASE_URL: http://127.0.0.1:5173
       HEADLESS: 'true'
       BROWSER: chrome
+      PYTHON_BIN: python
+      PHP_CLI_SERVER_WORKERS: 4
     steps:
       - uses: actions/checkout@v4
       - name: Checkout DiaWell_backend

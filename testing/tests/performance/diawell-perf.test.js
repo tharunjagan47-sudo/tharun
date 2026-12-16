@@ -1,5 +1,7 @@
 const fs = require('fs')
 const path = require('path')
+const http = require('http')
+const https = require('https')
 const zlib = require('zlib')
 const { execFileSync } = require('child_process')
 const autocannon = require('autocannon')
@@ -15,10 +17,115 @@ const PERF_HTML_OUT = path.resolve(__dirname, '../../reports/html/performance-re
 const PERF_XLSX_OUT = path.resolve(__dirname, '../../reports/excel/PERFORMANCE_REPORT.xlsx')
 const PERF_EVIDENCE_OUT = path.resolve(__dirname, '../../reports/evidence/PERF-metrics.json')
 
+function runConcurrentHttpFallback(opts) {
+  return new Promise((resolve) => {
+    const parsed = new URL(opts.url)
+    const lib = parsed.protocol === 'https:' ? https : http
+    const connections = Number(opts.connections || 1)
+    const durationMs = Number(opts.duration || 2) * 1000
+    const method = (opts.method || 'GET').toUpperCase()
+    const bodyStr = opts.body ? String(opts.body) : null
+    const headers = { ...(opts.headers || {}), connection: 'close' }
+    if (bodyStr && !headers['content-length']) {
+      headers['content-length'] = Buffer.byteLength(bodyStr)
+    }
+
+    const latencies = []
+    let totalBytes = 0
+    let count2xx = 0
+    let countNon2xx = 0
+    let count5xx = 0
+    let errors = 0
+    const startWall = Date.now()
+    const deadline = startWall + durationMs
+
+    function singleHit() {
+      return new Promise((done) => {
+        const t0 = process.hrtime.bigint()
+        const req = lib.request(
+          {
+            hostname: parsed.hostname,
+            port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+            path: parsed.pathname + parsed.search,
+            method,
+            headers,
+            timeout: 5000,
+          },
+          (res) => {
+            let bytes = 0
+            res.on('data', (chunk) => {
+              bytes += chunk.length
+            })
+            res.on('end', () => {
+              const ms = Number(process.hrtime.bigint() - t0) / 1e6
+              latencies.push(ms)
+              totalBytes += bytes
+              if (res.statusCode >= 200 && res.statusCode < 300) count2xx++
+              else {
+                countNon2xx++
+                if (res.statusCode >= 500) count5xx++
+              }
+              done()
+            })
+          },
+        )
+        req.on('timeout', () => {
+          errors++
+          req.destroy()
+          done()
+        })
+        req.on('error', () => {
+          errors++
+          done()
+        })
+        if (bodyStr) req.write(bodyStr)
+        req.end()
+      })
+    }
+
+    Promise.all(
+      Array.from({ length: connections }, async () => {
+        while (Date.now() < deadline) {
+          await singleHit()
+        }
+      }),
+    ).then(() => {
+      const elapsedSec = Math.max(0.1, (Date.now() - startWall) / 1000)
+      latencies.sort((a, b) => a - b)
+      const pick = (p) => (latencies.length ? latencies[Math.min(latencies.length - 1, Math.floor((latencies.length - 1) * p))] : 0)
+      const sum = latencies.reduce((a, b) => a + b, 0)
+      const total = latencies.length
+      resolve({
+        requests: { total, average: total / elapsedSec },
+        throughput: { average: totalBytes / elapsedSec },
+        latency: {
+          average: total ? sum / total : 0,
+          min: latencies[0] || 0,
+          max: latencies[latencies.length - 1] || 0,
+          p50: pick(0.5),
+          p90: pick(0.9),
+          p97_5: pick(0.95),
+          p99: pick(0.99),
+        },
+        '2xx': count2xx,
+        non2xx: countNon2xx,
+        '5xx': count5xx,
+        errors,
+      })
+    })
+  })
+}
+
 function runAutocannon(opts) {
   return new Promise((resolve, reject) => {
-    const inst = autocannon(opts, (err, result) => {
+    const inst = autocannon(opts, async (err, result) => {
       if (err) return reject(err)
+      // PHP built-in CLI server (`php -S`) returns `Connection: close` without `Content-Length`,
+      // causing autocannon's http-parser-js to report 0 completed requests on keep-alive/EOF.
+      if ((result?.requests?.total || 0) === 0 && (result?.errors || 0) === 0) {
+        const fb = await runConcurrentHttpFallback(opts)
+        return resolve(fb)
+      }
       resolve(result)
     })
     // Safety abort if excessive 5xx occurs mid-run
@@ -163,6 +270,7 @@ describe('Phase 13 — DiaWell Performance & Load Testing (16 Cases)', function 
     })
     const s = summarizeResult('PERF-004', 'POST diet/pre_meal_simulate.php', res)
     metrics.push(s)
+    expect(s.total_requests).to.be.greaterThan(0)
     expect(s.error_pct).to.equal(0)
     expect(s.p95_ms).to.be.lessThan(300)
   })
@@ -255,6 +363,7 @@ describe('Phase 13 — DiaWell Performance & Load Testing (16 Cases)', function 
     })
     const s = summarizeResult('PERF-015', '10-conn burst pre_meal_simulate.php', res)
     metrics.push(s)
+    expect(s.total_requests).to.be.greaterThan(0)
     expect(s.error_pct).to.equal(0)
     expect(s.p95_ms).to.be.lessThan(800)
   })
