@@ -18,7 +18,7 @@ class DietAndReportsPage extends BasePage {
   }
 
   async openWeeklyReport() {
-    await this.open('/app/reports/weekly')
+    await this.open('/app/reports')
   }
 
   async openExportReport() {

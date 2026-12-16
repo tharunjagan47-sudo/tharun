@@ -264,10 +264,11 @@ async function runAll() {
     `<?xml version="1.0" encoding="UTF-8"?>\n<testsuites tests="${totals.totalUniqueCases}" failures="${totals.failed}" skipped="${totals.blocked + totals.skipped}">\n${junitSuites}\n</testsuites>\n`,
   )
 
-  // Always run Excel & HTML reporting even if some tests fail
-  console.log('\n[test:all] Generating Excel & HTML reports...')
+  // Always run Excel, per-repo Excel, & HTML reporting even if some tests fail
+  console.log('\n[test:all] Generating Consolidated & Per-Repo Excel/HTML reports...')
   spawnSync('node', ['scripts/generate-html-summary.js'], { cwd: ROOT, stdio: 'inherit' })
   spawnSync('node', ['scripts/generate-excel-report.js'], { cwd: ROOT, stdio: 'inherit' })
+  spawnSync('node', ['scripts/generate-repo-reports.js'], { cwd: ROOT, stdio: 'inherit' })
 
   // Restore clean seeded test DB state after run
   await seedTestDb()

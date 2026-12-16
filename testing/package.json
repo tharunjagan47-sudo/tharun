@@ -30,8 +30,9 @@
     "test:regression": "node scripts/run-all-tests.js",
     "test:all": "node scripts/run-all-tests.js",
     "test:failed": "node scripts/run-failed-tests.js",
-    "report": "node scripts/generate-html-summary.js && node scripts/generate-excel-report.js",
-    "report:excel": "node scripts/generate-excel-report.js",
+    "report": "node scripts/generate-html-summary.js && node scripts/generate-excel-report.js && node scripts/generate-repo-reports.js",
+    "report:excel": "node scripts/generate-excel-report.js && node scripts/generate-repo-reports.js",
+    "report:repos": "node scripts/generate-repo-reports.js",
     "report:html": "node scripts/generate-html-summary.js"
   },
   "dependencies": {

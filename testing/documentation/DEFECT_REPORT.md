@@ -1,6 +1,6 @@
 # DiaWell Defect Register & Triage Report
 
-Generated: 2026-12-16T04:11:50.550Z
+Generated: 2026-12-16T04:15:07.827Z
 
 | Defect ID | Related Cases | Module | Platform | Severity | Status | Title | Suspected Source |
 |---|---|---|---|---|---|---|---|
@@ -13,4 +13,3 @@ Generated: 2026-12-16T04:11:50.550Z
 | DEF-007 | AI-016 | Food Vision Service | Python FastAPI | High | Fixed & Verified | ai_service Python virtualenv missed Pillow package required by indian_food_vision.py | `DiaWell_backend/ai_service/requirements.txt` |
 | DEF-008 | SEC-025 (SEC-FND-01) | Authentication | Backend PHP | High | Open (Accepted Dev Limitation) | forgotpassword.php allows direct password overwrite without OTP verification token | `DiaWell_backend/auth/forgotpassword.php` |
 | DEF-009 | AND-001..AND-082 | Android Mobile UI | Android | Medium | Blocked (Environment) | Live Android Appium execution blocked by missing attached emulator/device | `testing/tests/android/diawell-android.test.js` |
-| DEF-AUTO-001 | PERF-016 | Performance | Cross-Platform | Medium | Open (Test Failure) | Automated assertion failure on Image resize utility compresses 2MB sample photo below 100KB in < 500ms | `Requires triage` |

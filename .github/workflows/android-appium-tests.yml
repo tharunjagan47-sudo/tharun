@@ -25,13 +25,23 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Compile Android Debug APK
-        run: ./gradlew assembleDebug
-      - name: Upload Debug APK Artifact
+      - name: Compile Android Debug APK & Run JVM Unit Tests
+        run: |
+          ./gradlew assembleDebug testDebugUnitTest
+      - name: Generate Android Excel Report
+        working-directory: testing
+        run: |
+          npm ci
+          node -e "const { runAndroidSuite } = require('./scripts/run-android-suite'); runAndroidSuite();"
+          node -e "const { generateAndroidRepoReport } = require('./scripts/generate-repo-reports'); generateAndroidRepoReport();"
+      - name: Upload Debug APK & Android Unit Report
         uses: actions/upload-artifact@v4
         with:
-          name: diawell-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: diawell-debug-apk-and-reports
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/test-results/testDebugUnitTest/
+            testing/reports/android/
 
   android-appium:
     needs: android-build
@@ -55,8 +65,8 @@ jobs:
           token: ${{ secrets.MULTI_REPO_TOKEN || github.token }}
       - uses: actions/download-artifact@v4
         with:
-          name: diawell-debug-apk
-          path: app/build/outputs/apk/debug
+          name: diawell-debug-apk-and-reports
+          path: .
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
