@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-16T04:43:04.013Z",
+  "generatedAt": "2026-12-16T04:52:46.134Z",
   "total": 252,
-  "passed": 249,
-  "failed": 3,
+  "passed": 251,
+  "failed": 1,
   "cases": [
     {
       "serial": 1,
@@ -11,7 +11,7 @@
       "platform": "Backend PHP",
       "title": "[API-001] POST auth/login.php succeeds for synthetic QA user",
       "status": "PASSED",
-      "durationMs": 67,
+      "durationMs": 80,
       "actual": "Verified cleanly"
     },
     {
@@ -21,7 +21,7 @@
       "platform": "Backend PHP",
       "title": "[API-002] POST auth/login.php rejects invalid password",
       "status": "PASSED",
-      "durationMs": 77,
+      "durationMs": 57,
       "actual": "Verified cleanly"
     },
     {
@@ -31,7 +31,7 @@
       "platform": "Backend PHP",
       "title": "[API-003] POST auth/login.php rejects missing email/password body",
       "status": "PASSED",
-      "durationMs": 27,
+      "durationMs": 28,
       "actual": "Verified cleanly"
     },
     {
@@ -41,7 +41,7 @@
       "platform": "Backend PHP",
       "title": "[API-004] POST auth/signup.php rejects duplicate email",
       "status": "PASSED",
-      "durationMs": 4,
+      "durationMs": 15,
       "actual": "Verified cleanly"
     },
     {
@@ -51,7 +51,7 @@
       "platform": "Backend PHP",
       "title": "[API-005] POST auth/signup.php rejects mismatched passwords",
       "status": "PASSED",
-      "durationMs": 26,
+      "durationMs": 15,
       "actual": "Verified cleanly"
     },
     {
@@ -61,7 +61,7 @@
       "platform": "Backend PHP",
       "title": "[API-006] POST auth/forgotpassword.php handles missing email cleanly",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 4,
       "actual": "Verified cleanly"
     },
     {
@@ -71,7 +71,7 @@
       "platform": "Backend PHP",
       "title": "[API-007] GET auth/myprofile.php returns profile JSON for valid user_id",
       "status": "PASSED",
-      "durationMs": 22,
+      "durationMs": 28,
       "actual": "Verified cleanly"
     },
     {
@@ -81,7 +81,7 @@
       "platform": "Backend PHP",
       "title": "[API-008] POST auth/patientdetails.php updates onboarding diabetes type & vitals",
       "status": "PASSED",
-      "durationMs": 11,
+      "durationMs": 52,
       "actual": "Verified cleanly"
     },
     {
@@ -91,7 +91,7 @@
       "platform": "Backend PHP",
       "title": "[API-009] POST profile/editprofile.php updates target glucose",
       "status": "PASSED",
-      "durationMs": 42,
+      "durationMs": 38,
       "actual": "Verified cleanly"
     },
     {
@@ -101,7 +101,7 @@
       "platform": "Backend PHP",
       "title": "[API-010] GET profile/getprofile.php returns 401 when user_id omitted",
       "status": "PASSED",
-      "durationMs": 18,
+      "durationMs": 15,
       "actual": "Verified cleanly"
     },
     {
@@ -111,7 +111,7 @@
       "platform": "Backend PHP",
       "title": "[API-011] POST profile/healthpreferences.php saves allergies & health focus",
       "status": "PASSED",
-      "durationMs": 23,
+      "durationMs": 12,
       "actual": "Verified cleanly"
     },
     {
@@ -121,7 +121,7 @@
       "platform": "Backend PHP",
       "title": "[API-012] POST profile/foodpreferences.php saves diet preferences",
       "status": "PASSED",
-      "durationMs": 30,
+      "durationMs": 13,
       "actual": "Verified cleanly"
     },
     {
@@ -131,7 +131,7 @@
       "platform": "Backend PHP",
       "title": "[API-013] POST auth/logout.php responds cleanly",
       "status": "PASSED",
-      "durationMs": 3,
+      "durationMs": 4,
       "actual": "Verified cleanly"
     },
     {
@@ -141,7 +141,7 @@
       "platform": "Backend PHP",
       "title": "[API-014] GET home/dashboard.php returns dashboard payload for synthetic user",
       "status": "PASSED",
-      "durationMs": 26,
+      "durationMs": 22,
       "actual": "Verified cleanly"
     },
     {
@@ -161,7 +161,7 @@
       "platform": "Backend PHP",
       "title": "[API-016] GET home/dashboard.php returns 404 for nonexistent user_id",
       "status": "PASSED",
-      "durationMs": 1141,
+      "durationMs": 16,
       "actual": "Verified cleanly"
     },
     {
@@ -171,7 +171,7 @@
       "platform": "Backend PHP",
       "title": "[API-017] GET home/dashboard.php includes weekly_progress X/7 Days metric",
       "status": "PASSED",
-      "durationMs": 18,
+      "durationMs": 7,
       "actual": "Verified cleanly"
     },
     {
@@ -181,7 +181,7 @@
       "platform": "Backend PHP",
       "title": "[API-018] GET home/dashboard.php returns valid JSON Content-Type",
       "status": "PASSED",
-      "durationMs": 30,
+      "durationMs": 5,
       "actual": "Verified cleanly"
     },
     {
@@ -201,7 +201,7 @@
       "platform": "Backend PHP",
       "title": "[API-020] POST glucose/log.php inserts post-meal spike reading (192 mg/dL)",
       "status": "PASSED",
-      "durationMs": 23,
+      "durationMs": 42,
       "actual": "Verified cleanly"
     },
     {
@@ -251,7 +251,7 @@
       "platform": "Backend PHP",
       "title": "[API-025] GET glucose/history.php denies unauthenticated call",
       "status": "PASSED",
-      "durationMs": 4,
+      "durationMs": 16,
       "actual": "Verified cleanly"
     },
     {
@@ -261,7 +261,7 @@
       "platform": "Backend PHP",
       "title": "[API-026] POST diet/log.php inserts synthetic meal with carbs/protein/fat",
       "status": "PASSED",
-      "durationMs": 35,
+      "durationMs": 12,
       "actual": "Verified cleanly"
     },
     {
@@ -271,7 +271,7 @@
       "platform": "Backend PHP",
       "title": "[API-027] POST diet/log.php rejects empty food_name",
       "status": "PASSED",
-      "durationMs": 24,
+      "durationMs": 19,
       "actual": "Verified cleanly"
     },
     {
@@ -281,7 +281,7 @@
       "platform": "Backend PHP",
       "title": "[API-028] GET diet/summary.php returns daily calorie & carb totals",
       "status": "PASSED",
-      "durationMs": 17,
+      "durationMs": 6,
       "actual": "Verified cleanly"
     },
     {
@@ -291,7 +291,7 @@
       "platform": "Backend PHP",
       "title": "[API-029] GET diet/explore.php returns searchable food catalog",
       "status": "PASSED",
-      "durationMs": 176,
+      "durationMs": 191,
       "actual": "Verified cleanly"
     },
     {
@@ -301,7 +301,7 @@
       "platform": "Backend PHP",
       "title": "[API-030] GET diet/details.php responds without 500 error",
       "status": "PASSED",
-      "durationMs": 188,
+      "durationMs": 190,
       "actual": "Verified cleanly"
     },
     {
@@ -311,7 +311,7 @@
       "platform": "Backend PHP",
       "title": "[API-031] DELETE diet/log.php deletes synthetic meal log cleanly",
       "status": "PASSED",
-      "durationMs": 187,
+      "durationMs": 31,
       "actual": "Verified cleanly"
     },
     {
@@ -321,7 +321,7 @@
       "platform": "Backend PHP",
       "title": "[API-032] GET ai/food_recommendations.php scores Indian CSV dishes for user",
       "status": "PASSED",
-      "durationMs": 250,
+      "durationMs": 262,
       "actual": "Verified cleanly"
     },
     {
@@ -331,7 +331,7 @@
       "platform": "Backend PHP",
       "title": "[API-033] GET ai/food_recommendations.php triggers hypo guidance for glucose=62",
       "status": "PASSED",
-      "durationMs": 248,
+      "durationMs": 262,
       "actual": "Verified cleanly"
     },
     {
@@ -341,7 +341,7 @@
       "platform": "Backend PHP",
       "title": "[API-034] GET ai/food_recommendations.php supports low-carb filter override",
       "status": "PASSED",
-      "durationMs": 251,
+      "durationMs": 246,
       "actual": "Verified cleanly"
     },
     {
@@ -351,7 +351,7 @@
       "platform": "Backend PHP",
       "title": "[API-035] GET ai/food_recommendations.php rejects unauthenticated request with 401",
       "status": "PASSED",
-      "durationMs": 23,
+      "durationMs": 22,
       "actual": "Verified cleanly"
     },
     {
@@ -361,7 +361,7 @@
       "platform": "Backend PHP",
       "title": "[API-036] POST diet/pre_meal_warmup.php responds 200 JSON",
       "status": "PASSED",
-      "durationMs": 7637,
+      "durationMs": 10044,
       "actual": "Verified cleanly"
     },
     {
@@ -371,7 +371,7 @@
       "platform": "Backend PHP",
       "title": "[API-037] POST diet/pre_meal_scan.php returns 400 when image missing",
       "status": "PASSED",
-      "durationMs": 30,
+      "durationMs": 32,
       "actual": "Verified cleanly"
     },
     {
@@ -381,7 +381,7 @@
       "platform": "Backend PHP",
       "title": "[API-038] GET diet/pre_meal_scan.php returns 405 Method Not Allowed",
       "status": "PASSED",
-      "durationMs": 31,
+      "durationMs": 27,
       "actual": "Verified cleanly"
     },
     {
@@ -391,7 +391,7 @@
       "platform": "Backend PHP",
       "title": "[API-039] POST diet/pre_meal_simulate.php returns RF prediction & walk_curve",
       "status": "PASSED",
-      "durationMs": 29,
+      "durationMs": 48,
       "actual": "Verified cleanly"
     },
     {
@@ -401,7 +401,7 @@
       "platform": "Backend PHP",
       "title": "[API-040] POST diet/pre_meal_simulate.php exposes simulation baseline & walk curve",
       "status": "PASSED",
-      "durationMs": 50,
+      "durationMs": 47,
       "actual": "Verified cleanly"
     },
     {
@@ -411,7 +411,7 @@
       "platform": "Backend PHP",
       "title": "[API-041] POST diet/pre_meal_simulate.php rejects is_food=false with 422",
       "status": "PASSED",
-      "durationMs": 47,
+      "durationMs": 44,
       "actual": "Verified cleanly"
     },
     {
@@ -431,7 +431,7 @@
       "platform": "Backend PHP",
       "title": "[API-043] POST diet/pre_meal_simulate.php rejects all-zero macros with 400",
       "status": "PASSED",
-      "durationMs": 46,
+      "durationMs": 48,
       "actual": "Verified cleanly"
     },
     {
@@ -441,7 +441,7 @@
       "platform": "Backend PHP",
       "title": "[API-044] PreMealSpikePredictor advises 0 walk mins for very low-carb meal",
       "status": "PASSED",
-      "durationMs": 47,
+      "durationMs": 48,
       "actual": "Verified cleanly"
     },
     {
@@ -451,7 +451,7 @@
       "platform": "Backend PHP",
       "title": "[API-045] PreMealSpikePredictor flags needs_portion_swap_also on extreme carb meal",
       "status": "PASSED",
-      "durationMs": 45,
+      "durationMs": 46,
       "actual": "Verified cleanly"
     },
     {
@@ -461,7 +461,7 @@
       "platform": "Backend PHP",
       "title": "[API-046] OPTIONS diet/pre_meal_simulate.php returns CORS 200",
       "status": "PASSED",
-      "durationMs": 3,
+      "durationMs": 2,
       "actual": "Verified cleanly"
     },
     {
@@ -481,7 +481,7 @@
       "platform": "Backend PHP",
       "title": "[API-048] POST meds/add.php creates medication schedule",
       "status": "PASSED",
-      "durationMs": 41,
+      "durationMs": 52,
       "actual": "Verified cleanly"
     },
     {
@@ -491,7 +491,7 @@
       "platform": "Backend PHP",
       "title": "[API-049] GET meds/list.php lists scheduled medications",
       "status": "PASSED",
-      "durationMs": 31,
+      "durationMs": 21,
       "actual": "Verified cleanly"
     },
     {
@@ -501,7 +501,7 @@
       "platform": "Backend PHP",
       "title": "[API-050] POST meds/update_status.php marks dose Taken",
       "status": "PASSED",
-      "durationMs": 31,
+      "durationMs": 32,
       "actual": "Verified cleanly"
     },
     {
@@ -511,7 +511,7 @@
       "platform": "Backend PHP",
       "title": "[API-051] GET meds/search.php searches medication catalog",
       "status": "PASSED",
-      "durationMs": 30,
+      "durationMs": 85,
       "actual": "Verified cleanly"
     },
     {
@@ -521,7 +521,7 @@
       "platform": "Backend PHP",
       "title": "[API-052] POST/DELETE meds/delete.php removes test medication",
       "status": "PASSED",
-      "durationMs": 26,
+      "durationMs": 19,
       "actual": "Verified cleanly"
     },
     {
@@ -531,7 +531,7 @@
       "platform": "Backend PHP",
       "title": "[API-053] GET meds/list.php requires user_id (401)",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 16,
       "actual": "Verified cleanly"
     },
     {
@@ -541,7 +541,7 @@
       "platform": "Backend PHP",
       "title": "[API-054] POST activity/log.php logs 25-min Walking session",
       "status": "PASSED",
-      "durationMs": 12,
+      "durationMs": 21,
       "actual": "Verified cleanly"
     },
     {
@@ -551,7 +551,7 @@
       "platform": "Backend PHP",
       "title": "[API-055] GET activity/history.php returns logged workouts",
       "status": "PASSED",
-      "durationMs": 19,
+      "durationMs": 25,
       "actual": "Verified cleanly"
     },
     {
@@ -561,7 +561,7 @@
       "platform": "Backend PHP",
       "title": "[API-056] GET activity/recommendations.php returns exercise advice",
       "status": "PASSED",
-      "durationMs": 139,
+      "durationMs": 140,
       "actual": "Verified cleanly"
     },
     {
@@ -571,7 +571,7 @@
       "platform": "Backend PHP",
       "title": "[API-057] GET activity/history.php denies unauthenticated access (401)",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 16,
       "actual": "Verified cleanly"
     },
     {
@@ -581,7 +581,7 @@
       "platform": "Backend PHP",
       "title": "[API-058] GET reports/weekly.php returns Monday-Sunday window & chart_data",
       "status": "PASSED",
-      "durationMs": 54,
+      "durationMs": 57,
       "actual": "Verified cleanly"
     },
     {
@@ -591,7 +591,7 @@
       "platform": "Backend PHP",
       "title": "[API-059] GET reports/weekly.php includes Native RF ml_insights",
       "status": "PASSED",
-      "durationMs": 64,
+      "durationMs": 59,
       "actual": "Verified cleanly"
     },
     {
@@ -601,7 +601,7 @@
       "platform": "Backend PHP",
       "title": "[API-060] POST reports/weekly.php rejected with HTTP 405",
       "status": "PASSED",
-      "durationMs": 62,
+      "durationMs": 59,
       "actual": "Verified cleanly"
     },
     {
@@ -611,7 +611,7 @@
       "platform": "Backend PHP",
       "title": "[API-061] GET reports/export_patient_report.php returns full clinical payload",
       "status": "PASSED",
-      "durationMs": 62,
+      "durationMs": 68,
       "actual": "Verified cleanly"
     },
     {
@@ -621,7 +621,7 @@
       "platform": "Backend PHP",
       "title": "[API-062] GET reports/export_patient_report.php supports 7-day range",
       "status": "PASSED",
-      "durationMs": 62,
+      "durationMs": 58,
       "actual": "Verified cleanly"
     },
     {
@@ -631,7 +631,7 @@
       "platform": "Backend PHP",
       "title": "[API-063] GET reports/export_patient_report.php supports 90-day range",
       "status": "PASSED",
-      "durationMs": 61,
+      "durationMs": 68,
       "actual": "Verified cleanly"
     },
     {
@@ -641,7 +641,7 @@
       "platform": "Backend PHP",
       "title": "[API-064] GET reports/export_patient_report.php CSV download succeeds",
       "status": "PASSED",
-      "durationMs": 63,
+      "durationMs": 62,
       "actual": "Verified cleanly"
     },
     {
@@ -651,7 +651,7 @@
       "platform": "Backend PHP",
       "title": "[API-065] Native PHP RandomForestPredictor executes cleanly via CLI in < 500ms",
       "status": "PASSED",
-      "durationMs": 88,
+      "durationMs": 104,
       "actual": "Verified cleanly"
     },
     {
@@ -661,7 +661,7 @@
       "platform": "Backend PHP",
       "title": "[API-066] GET notifications/list.php returns alerts array",
       "status": "PASSED",
-      "durationMs": 29,
+      "durationMs": 24,
       "actual": "Verified cleanly"
     },
     {
@@ -691,7 +691,7 @@
       "platform": "Backend PHP",
       "title": "[API-069] POST settings/change_password.php rejects wrong current password",
       "status": "PASSED",
-      "durationMs": 14,
+      "durationMs": 30,
       "actual": "Verified cleanly"
     },
     {
@@ -711,7 +711,7 @@
       "platform": "Backend PHP",
       "title": "[API-071] GET settings/export_records.php responds without 500",
       "status": "PASSED",
-      "durationMs": 61,
+      "durationMs": 72,
       "actual": "Verified cleanly"
     },
     {
@@ -721,7 +721,7 @@
       "platform": "Backend PHP",
       "title": "[API-072] Endpoints reject malformed requests cleanly without raw PHP fatal HTML",
       "status": "PASSED",
-      "durationMs": 40,
+      "durationMs": 44,
       "actual": "Verified cleanly"
     },
     {
@@ -751,7 +751,7 @@
       "platform": "MariaDB",
       "title": "[DB-003] users table enforces PK on id, UNIQUE on email, NOT NULL & column defaults",
       "status": "PASSED",
-      "durationMs": 4,
+      "durationMs": 5,
       "actual": "Verified cleanly"
     },
     {
@@ -781,7 +781,7 @@
       "platform": "MariaDB",
       "title": "[DB-006] medications table stores name, dose, reminder_time, status & defaults",
       "status": "PASSED",
-      "durationMs": 4,
+      "durationMs": 3,
       "actual": "Verified cleanly"
     },
     {
@@ -791,7 +791,7 @@
       "platform": "MariaDB",
       "title": "[DB-007] activity_logs table stores activity_type, duration_mins, calories_kcal & defaults",
       "status": "PASSED",
-      "durationMs": 3,
+      "durationMs": 2,
       "actual": "Verified cleanly"
     },
     {
@@ -801,7 +801,7 @@
       "platform": "MariaDB",
       "title": "[DB-008] health_preferences & food_preferences enforce unique user_id & inspect FK constraints",
       "status": "PASSED",
-      "durationMs": 3,
+      "durationMs": 2,
       "actual": "Verified cleanly"
     },
     {
@@ -811,7 +811,7 @@
       "platform": "MariaDB",
       "title": "[DB-009] notifications & notification_preferences tables exist with defaults cleanly",
       "status": "PASSED",
-      "durationMs": 6,
+      "durationMs": 5,
       "actual": "Verified cleanly"
     },
     {
@@ -841,7 +841,7 @@
       "platform": "MariaDB",
       "title": "[DB-012] Insert, verify DECIMAL(5,2) + timestamp, and delete glucose reading",
       "status": "PASSED",
-      "durationMs": 27,
+      "durationMs": 14,
       "actual": "Verified cleanly"
     },
     {
@@ -851,7 +851,7 @@
       "platform": "MariaDB",
       "title": "[DB-013] Insert and read synthetic food log with accurate macro precision",
       "status": "PASSED",
-      "durationMs": 13,
+      "durationMs": 29,
       "actual": "Verified cleanly"
     },
     {
@@ -871,7 +871,7 @@
       "platform": "MariaDB",
       "title": "[DB-015] Insert and aggregate minutes & record counts in diawell_test.activity_logs",
       "status": "PASSED",
-      "durationMs": 24,
+      "durationMs": 31,
       "actual": "Verified cleanly"
     },
     {
@@ -881,7 +881,7 @@
       "platform": "MariaDB",
       "title": "[DB-016] SQL UNION weekly progress query counts distinct days Mon-Sun accurately",
       "status": "PASSED",
-      "durationMs": 42,
+      "durationMs": 41,
       "actual": "Verified cleanly"
     },
     {
@@ -891,7 +891,7 @@
       "platform": "MariaDB",
       "title": "[DB-017] SQL UNION avoids double-counting a day with both glucose & food logs",
       "status": "PASSED",
-      "durationMs": 24,
+      "durationMs": 29,
       "actual": "Verified cleanly"
     },
     {
@@ -901,7 +901,7 @@
       "platform": "MariaDB",
       "title": "[DB-018] Latest 4-hour baseline_glucose query orders DESC by date, time, id",
       "status": "PASSED",
-      "durationMs": 27,
+      "durationMs": 28,
       "actual": "Verified cleanly"
     },
     {
@@ -911,7 +911,7 @@
       "platform": "MariaDB",
       "title": "[DB-019] ADAG eHbA1c SQL computation matches (avg + 46.7) / 28.7",
       "status": "PASSED",
-      "durationMs": 13,
+      "durationMs": 14,
       "actual": "Verified cleanly"
     },
     {
@@ -921,7 +921,7 @@
       "platform": "MariaDB",
       "title": "[DB-020] BMI SQL computation matches weight_kg / (height_cm / 100)^2",
       "status": "PASSED",
-      "durationMs": 0,
+      "durationMs": 1,
       "actual": "Verified cleanly"
     },
     {
@@ -931,7 +931,7 @@
       "platform": "MariaDB",
       "title": "[DB-021] Seed script clones schema cleanly without copying production PII",
       "status": "PASSED",
-      "durationMs": 841,
+      "durationMs": 874,
       "actual": "Verified cleanly"
     },
     {
@@ -941,7 +941,7 @@
       "platform": "MariaDB",
       "title": "[DB-022] Cleanup script truncates all 12 tables in diawell_test cleanly",
       "status": "PASSED",
-      "durationMs": 1582,
+      "durationMs": 1675,
       "actual": "Verified cleanly"
     },
     {
@@ -951,7 +951,7 @@
       "platform": "MariaDB",
       "title": "[DB-023] Re-seeding diawell_test is idempotent across repeated runs",
       "status": "PASSED",
-      "durationMs": 1628,
+      "durationMs": 1720,
       "actual": "Verified cleanly"
     },
     {
@@ -961,7 +961,7 @@
       "platform": "MariaDB",
       "title": "[DB-024] UTF-8 / utf8mb4 stores Tamil dish names and emojis cleanly",
       "status": "PASSED",
-      "durationMs": 9,
+      "durationMs": 17,
       "actual": "Verified cleanly"
     },
     {
@@ -971,7 +971,7 @@
       "platform": "MariaDB",
       "title": "[DB-025] Date range filter BETWEEN excludes out-of-window logs & persists across fresh connection",
       "status": "PASSED",
-      "durationMs": 35,
+      "durationMs": 37,
       "actual": "Verified cleanly"
     },
     {
@@ -981,7 +981,7 @@
       "platform": "MariaDB",
       "title": "[DB-026] Zero orphaned user preferences exist & LEFT JOIN preserves relational consistency",
       "status": "PASSED",
-      "durationMs": 1586,
+      "durationMs": 1847,
       "actual": "Verified cleanly"
     },
     {
@@ -991,7 +991,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-001] Android login profile matches Web profile for same synthetic user",
       "status": "PASSED",
-      "durationMs": 250,
+      "durationMs": 231,
       "actual": "Verified cleanly"
     },
     {
@@ -1001,7 +1001,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-002] Glucose logged via API appears on Web Glucose History & API History",
       "status": "PASSED",
-      "durationMs": 647,
+      "durationMs": 678,
       "actual": "Verified cleanly"
     },
     {
@@ -1011,7 +1011,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-003] Food logged via API appears in Web FoodLogPage and Dashboard Nutrition card",
       "status": "PASSED",
-      "durationMs": 1692,
+      "durationMs": 1392,
       "actual": "Verified cleanly"
     },
     {
@@ -1021,7 +1021,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-004] Meal logged in Snap-Food shape updates Dashboard total calories immediately",
       "status": "PASSED",
-      "durationMs": 56,
+      "durationMs": 59,
       "actual": "Verified cleanly"
     },
     {
@@ -1031,7 +1031,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-005] Med status updated to Taken updates adherence % in Weekly Report across API & Web",
       "status": "PASSED",
-      "durationMs": 923,
+      "durationMs": 733,
       "actual": "Verified cleanly"
     },
     {
@@ -1040,9 +1040,9 @@
       "suite": "integration",
       "platform": "Cross-Platform",
       "title": "[INT-006] Workout logged on Web ActivityPage increments Workouts KPI in Dashboard & API",
-      "status": "FAILED",
-      "durationMs": 18696,
-      "actual": "TimeoutError: Wait timed out after 18070ms"
+      "status": "PASSED",
+      "durationMs": 1048,
+      "actual": "Verified cleanly"
     },
     {
       "serial": 7,
@@ -1051,7 +1051,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-007] Weekly Report API Mon-Sun range matches Android WeeklyReportData & Web WeeklyReportPage",
       "status": "PASSED",
-      "durationMs": 188,
+      "durationMs": 191,
       "actual": "Verified cleanly"
     },
     {
@@ -1061,7 +1061,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-008] Export report JSON ml_insights matches Android ClinicalReportGenerator PDF contract",
       "status": "PASSED",
-      "durationMs": 57,
+      "durationMs": 66,
       "actual": "Verified cleanly"
     },
     {
@@ -1070,9 +1070,9 @@
       "suite": "integration",
       "platform": "Cross-Platform",
       "title": "[INT-009] Export report JSON ml_insights renders on Web ExportRecordsPage 4-card grid",
-      "status": "FAILED",
-      "durationMs": 18256,
-      "actual": "TimeoutError: Wait timed out after 18131ms"
+      "status": "PASSED",
+      "durationMs": 565,
+      "actual": "Verified cleanly"
     },
     {
       "serial": 10,
@@ -1081,7 +1081,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-010] Pre-Meal Simulator baseline_glucose pulls latest 4h reading logged via glucose/log.php",
       "status": "PASSED",
-      "durationMs": 77,
+      "durationMs": 49,
       "actual": "Verified cleanly"
     },
     {
@@ -1091,7 +1091,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-011] Pre-Meal Simulator med_taken equals 1 when today dose is marked Taken",
       "status": "PASSED",
-      "durationMs": 53,
+      "durationMs": 48,
       "actual": "Verified cleanly"
     },
     {
@@ -1101,7 +1101,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-012] Pre-Meal Simulator bmi pulls updated height/weight from profile/editprofile.php",
       "status": "PASSED",
-      "durationMs": 76,
+      "durationMs": 79,
       "actual": "Verified cleanly"
     },
     {
@@ -1111,7 +1111,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-013] Web & Android Snap Food + Pre-Meal Simulate use identical macro payload schema",
       "status": "PASSED",
-      "durationMs": 29,
+      "durationMs": 46,
       "actual": "Verified cleanly"
     },
     {
@@ -1121,7 +1121,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-014] Web Start Walk button URL params synchronize with ActivityPage timer & duration",
       "status": "PASSED",
-      "durationMs": 1801,
+      "durationMs": 1769,
       "actual": "Verified cleanly"
     },
     {
@@ -1131,7 +1131,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-015] Target glucose change updates profile & Weekly/Export reports consistently",
       "status": "PASSED",
-      "durationMs": 96,
+      "durationMs": 105,
       "actual": "Verified cleanly"
     },
     {
@@ -1141,7 +1141,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-016] Allergy added in Food Preferences filters matching items in ai/food_recommendations.php",
       "status": "PASSED",
-      "durationMs": 281,
+      "durationMs": 276,
       "actual": "Verified cleanly"
     },
     {
@@ -1151,7 +1151,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-017] Low-carb preference returns recommendations cleanly for both Web & Android clients",
       "status": "PASSED",
-      "durationMs": 250,
+      "durationMs": 246,
       "actual": "Verified cleanly"
     },
     {
@@ -1161,7 +1161,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-018] Hypo reading (<70) triggers Hypo guidance across Diet AI & Dashboard",
       "status": "PASSED",
-      "durationMs": 248,
+      "durationMs": 249,
       "actual": "Verified cleanly"
     },
     {
@@ -1171,7 +1171,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-019] Notification endpoints & Web NotificationsPage synchronize cleanly",
       "status": "PASSED",
-      "durationMs": 161,
+      "durationMs": 156,
       "actual": "Verified cleanly"
     },
     {
@@ -1181,7 +1181,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-020] FCM token saved via API succeeds and integrates with notification subsystem",
       "status": "PASSED",
-      "durationMs": 24,
+      "durationMs": 9,
       "actual": "Verified cleanly"
     },
     {
@@ -1191,7 +1191,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-021] 7/30/90 day report filters respond cleanly across summary & telemetry tables",
       "status": "PASSED",
-      "durationMs": 192,
+      "durationMs": 182,
       "actual": "Verified cleanly"
     },
     {
@@ -1211,7 +1211,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-023] Pre-meal simulator walk_curve decreases monotonically from 0 to 60 mins",
       "status": "PASSED",
-      "durationMs": 43,
+      "durationMs": 31,
       "actual": "Verified cleanly"
     },
     {
@@ -1221,7 +1221,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-024] Pre-meal heavy carb meal flags needs_portion_swap_also & combo walk peak",
       "status": "PASSED",
-      "durationMs": 60,
+      "durationMs": 30,
       "actual": "Verified cleanly"
     },
     {
@@ -1231,7 +1231,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-025] Dashboard weekly_progress streak includes logged glucose + food activity",
       "status": "PASSED",
-      "durationMs": 27,
+      "durationMs": 24,
       "actual": "Verified cleanly"
     },
     {
@@ -1241,7 +1241,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-026] RandomForestPredictor produces identical output for identical 9-feature input",
       "status": "PASSED",
-      "durationMs": 186,
+      "durationMs": 211,
       "actual": "Verified cleanly"
     },
     {
@@ -1251,7 +1251,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-027] PreMealSpikePredictor produces identical output for identical 8-feature input",
       "status": "PASSED",
-      "durationMs": 147,
+      "durationMs": 155,
       "actual": "Verified cleanly"
     },
     {
@@ -1261,7 +1261,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-028] Web ExportRecordsPage client fallback matches PHP RF risk tier classification rules",
       "status": "PASSED",
-      "durationMs": 1,
+      "durationMs": 2,
       "actual": "Verified cleanly"
     },
     {
@@ -1281,7 +1281,7 @@
       "platform": "Cross-Platform",
       "title": "[INT-030] Account deletion removes telemetry access consistently across API endpoints",
       "status": "PASSED",
-      "durationMs": 177,
+      "durationMs": 157,
       "actual": "Verified cleanly"
     },
     {
@@ -1291,7 +1291,7 @@
       "platform": "Full Stack",
       "title": "[VAL-001] Glucose below minimum clinical limit (20 mg/dL) rejected cleanly with 400",
       "status": "PASSED",
-      "durationMs": 22,
+      "durationMs": 27,
       "actual": "Verified cleanly"
     },
     {
@@ -1301,7 +1301,7 @@
       "platform": "Full Stack",
       "title": "[VAL-002] Glucose low threshold boundary 69 mg/dL classified Low (Hypo)",
       "status": "PASSED",
-      "durationMs": 106,
+      "durationMs": 102,
       "actual": "Verified cleanly"
     },
     {
@@ -1311,7 +1311,7 @@
       "platform": "Full Stack",
       "title": "[VAL-003] Glucose low-normal boundary 70 mg/dL classified In Target",
       "status": "PASSED",
-      "durationMs": 89,
+      "durationMs": 104,
       "actual": "Verified cleanly"
     },
     {
@@ -1321,7 +1321,7 @@
       "platform": "Full Stack",
       "title": "[VAL-004] Glucose upper-normal boundary 130 mg/dL classified In Target",
       "status": "PASSED",
-      "durationMs": 93,
+      "durationMs": 88,
       "actual": "Verified cleanly"
     },
     {
@@ -1331,7 +1331,7 @@
       "platform": "Full Stack",
       "title": "[VAL-005] Glucose fasting target edge (140 In Target vs 141 Elevated)",
       "status": "PASSED",
-      "durationMs": 185,
+      "durationMs": 181,
       "actual": "Verified cleanly"
     },
     {
@@ -1341,7 +1341,7 @@
       "platform": "Full Stack",
       "title": "[VAL-006] Glucose elevated upper boundary 180 mg/dL classified Elevated",
       "status": "PASSED",
-      "durationMs": 110,
+      "durationMs": 108,
       "actual": "Verified cleanly"
     },
     {
@@ -1351,7 +1351,7 @@
       "platform": "Full Stack",
       "title": "[VAL-007] Glucose high spike boundary 181 mg/dL classified High",
       "status": "PASSED",
-      "durationMs": 108,
+      "durationMs": 128,
       "actual": "Verified cleanly"
     },
     {
@@ -1361,7 +1361,7 @@
       "platform": "Full Stack",
       "title": "[VAL-008] Glucose extreme upper input (999 mg/dL) rejected cleanly with 400",
       "status": "PASSED",
-      "durationMs": 4,
+      "durationMs": 5,
       "actual": "Verified cleanly"
     },
     {
@@ -1371,7 +1371,7 @@
       "platform": "Full Stack",
       "title": "[VAL-009] Negative glucose (-10 mg/dL) rejected with validation error",
       "status": "PASSED",
-      "durationMs": 17,
+      "durationMs": 28,
       "actual": "Verified cleanly"
     },
     {
@@ -1381,7 +1381,7 @@
       "platform": "Full Stack",
       "title": "[VAL-010] Zero glucose (0 mg/dL) rejected cleanly",
       "status": "PASSED",
-      "durationMs": 3,
+      "durationMs": 14,
       "actual": "Verified cleanly"
     },
     {
@@ -1391,7 +1391,7 @@
       "platform": "Full Stack",
       "title": "[VAL-011] Non-numeric glucose string (\"abc\") rejected with 400 error",
       "status": "PASSED",
-      "durationMs": 4,
+      "durationMs": 15,
       "actual": "Verified cleanly"
     },
     {
@@ -1401,7 +1401,7 @@
       "platform": "Full Stack",
       "title": "[VAL-012] Pre-meal net_carbs_g = 0 with zero protein/fat rejected cleanly",
       "status": "PASSED",
-      "durationMs": 48,
+      "durationMs": 45,
       "actual": "Verified cleanly"
     },
     {
@@ -1411,7 +1411,7 @@
       "platform": "Full Stack",
       "title": "[VAL-013] Pre-meal net_carbs_g = 0.1g minimum accepted with protein by Random Forest",
       "status": "PASSED",
-      "durationMs": 46,
+      "durationMs": 43,
       "actual": "Verified cleanly"
     },
     {
@@ -1421,7 +1421,7 @@
       "platform": "Full Stack",
       "title": "[VAL-014] Pre-meal net_carbs_g = 300g upper carb boundary handled without NaN",
       "status": "PASSED",
-      "durationMs": 45,
+      "durationMs": 47,
       "actual": "Verified cleanly"
     },
     {
@@ -1431,7 +1431,7 @@
       "platform": "Full Stack",
       "title": "[VAL-015] Pre-meal gi_tier clamped strictly within [1, 3] for out-of-range 0 or 9",
       "status": "PASSED",
-      "durationMs": 100,
+      "durationMs": 84,
       "actual": "Verified cleanly"
     },
     {
@@ -1441,7 +1441,7 @@
       "platform": "Full Stack",
       "title": "[VAL-016] Pre-meal negative protein_g or fat_g clamped >= 0 without server crash",
       "status": "PASSED",
-      "durationMs": 34,
+      "durationMs": 55,
       "actual": "Verified cleanly"
     },
     {
@@ -1451,7 +1451,7 @@
       "platform": "Full Stack",
       "title": "[VAL-017] Image resize boundary: 4000x3000px image scaled cleanly <= 640px (640x480)",
       "status": "PASSED",
-      "durationMs": 2,
+      "durationMs": 1,
       "actual": "Verified cleanly"
     },
     {
@@ -1471,7 +1471,7 @@
       "platform": "Full Stack",
       "title": "[VAL-019] Workout duration boundary: 1 minute accepted",
       "status": "PASSED",
-      "durationMs": 30,
+      "durationMs": 25,
       "actual": "Verified cleanly"
     },
     {
@@ -1481,7 +1481,7 @@
       "platform": "Full Stack",
       "title": "[VAL-020] Workout duration boundary: 0 minutes rejected with 400",
       "status": "PASSED",
-      "durationMs": 4,
+      "durationMs": 25,
       "actual": "Verified cleanly"
     },
     {
@@ -1491,7 +1491,7 @@
       "platform": "Full Stack",
       "title": "[VAL-021] Workout duration negative (-5 mins) rejected with 400",
       "status": "PASSED",
-      "durationMs": 22,
+      "durationMs": 30,
       "actual": "Verified cleanly"
     },
     {
@@ -1511,7 +1511,7 @@
       "platform": "Full Stack",
       "title": "[VAL-023] Weight_kg = 0 falls back safely to 65.0 in PreMealSpikePredictor",
       "status": "PASSED",
-      "durationMs": 73,
+      "durationMs": 84,
       "actual": "Verified cleanly"
     },
     {
@@ -1521,7 +1521,7 @@
       "platform": "Full Stack",
       "title": "[VAL-024] Empty / whitespace email string on Login returns 400 validation message",
       "status": "PASSED",
-      "durationMs": 26,
+      "durationMs": 15,
       "actual": "Verified cleanly"
     },
     {
@@ -1541,7 +1541,7 @@
       "platform": "Full Stack",
       "title": "[VAL-026] Short password (<8 chars) rejected on SignUp",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 16,
       "actual": "Verified cleanly"
     },
     {
@@ -1551,7 +1551,7 @@
       "platform": "Full Stack",
       "title": "[VAL-027] Maximum length notes (1000 chars) + Tamil Unicode stored safely",
       "status": "PASSED",
-      "durationMs": 31,
+      "durationMs": 27,
       "actual": "Verified cleanly"
     },
     {
@@ -1560,9 +1560,9 @@
       "suite": "validation",
       "platform": "Full Stack",
       "title": "[VAL-028] XSS script payload in food_name escaped safely on Web ExportRecordsPage",
-      "status": "FAILED",
-      "durationMs": 19813,
-      "actual": "TimeoutError: Wait timed out after 18118ms"
+      "status": "PASSED",
+      "durationMs": 2266,
+      "actual": "Verified cleanly"
     },
     {
       "serial": 29,
@@ -1571,7 +1571,7 @@
       "platform": "Full Stack",
       "title": "[VAL-029] Quotes & commas in glucose notes escaped properly in RFC-4180 CSV export",
       "status": "PASSED",
-      "durationMs": 106,
+      "durationMs": 123,
       "actual": "Verified cleanly"
     },
     {
@@ -1581,7 +1581,7 @@
       "platform": "Full Stack",
       "title": "[VAL-030] Invalid date format in weekly.php end_date falls back safely without 500",
       "status": "PASSED",
-      "durationMs": 52,
+      "durationMs": 63,
       "actual": "Verified cleanly"
     },
     {
@@ -1591,7 +1591,7 @@
       "platform": "Full Stack",
       "title": "[VAL-031] Non-integer user_id (\"abc\") rejected cleanly with 401/400",
       "status": "PASSED",
-      "durationMs": 25,
+      "durationMs": 8,
       "actual": "Verified cleanly"
     },
     {
@@ -1601,7 +1601,7 @@
       "platform": "Full Stack",
       "title": "[VAL-032] Empty/tiny multipart image upload rejected cleanly with HTTP 400",
       "status": "PASSED",
-      "durationMs": 30,
+      "durationMs": 40,
       "actual": "Verified cleanly"
     },
     {
@@ -1611,7 +1611,7 @@
       "platform": "Auth",
       "title": "[AUTH-001] Unauthenticated GET home/dashboard.php denied with 401",
       "status": "PASSED",
-      "durationMs": 6,
+      "durationMs": 14,
       "actual": "Verified cleanly"
     },
     {
@@ -1621,7 +1621,7 @@
       "platform": "Auth",
       "title": "[AUTH-002] Unauthenticated GET reports/weekly.php denied with 401",
       "status": "PASSED",
-      "durationMs": 55,
+      "durationMs": 49,
       "actual": "Verified cleanly"
     },
     {
@@ -1631,7 +1631,7 @@
       "platform": "Auth",
       "title": "[AUTH-003] Unauthenticated GET reports/export_patient_report.php denied with 401",
       "status": "PASSED",
-      "durationMs": 44,
+      "durationMs": 70,
       "actual": "Verified cleanly"
     },
     {
@@ -1641,7 +1641,7 @@
       "platform": "Auth",
       "title": "[AUTH-004] Unauthenticated POST glucose/log.php denied with 401",
       "status": "PASSED",
-      "durationMs": 22,
+      "durationMs": 18,
       "actual": "Verified cleanly"
     },
     {
@@ -1651,7 +1651,7 @@
       "platform": "Auth",
       "title": "[AUTH-005] Unauthenticated POST diet/log.php denied with 401",
       "status": "PASSED",
-      "durationMs": 31,
+      "durationMs": 5,
       "actual": "Verified cleanly"
     },
     {
@@ -1661,7 +1661,7 @@
       "platform": "Auth",
       "title": "[AUTH-006] Unauthenticated POST diet/pre_meal_simulate.php denied with 401",
       "status": "PASSED",
-      "durationMs": 40,
+      "durationMs": 64,
       "actual": "Verified cleanly"
     },
     {
@@ -1681,7 +1681,7 @@
       "platform": "Auth",
       "title": "[AUTH-008] Unauthenticated POST activity/log.php denied with 401",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 15,
       "actual": "Verified cleanly"
     },
     {
@@ -1691,7 +1691,7 @@
       "platform": "Auth",
       "title": "[AUTH-009] Unauthenticated GET/POST ai/food_recommendations.php denied with 401",
       "status": "PASSED",
-      "durationMs": 47,
+      "durationMs": 30,
       "actual": "Verified cleanly"
     },
     {
@@ -1701,7 +1701,7 @@
       "platform": "Auth",
       "title": "[AUTH-010] Unauthenticated GET profile/getprofile.php denied with 401",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 16,
       "actual": "Verified cleanly"
     },
     {
@@ -1711,7 +1711,7 @@
       "platform": "Auth",
       "title": "[AUTH-011] Unauthenticated POST profile/editprofile.php denied with 401",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 16,
       "actual": "Verified cleanly"
     },
     {
@@ -1731,7 +1731,7 @@
       "platform": "Auth",
       "title": "[AUTH-013] Unauthenticated POST settings/delete_account.php denied with 401",
       "status": "PASSED",
-      "durationMs": 14,
+      "durationMs": 4,
       "actual": "Verified cleanly"
     },
     {
@@ -1741,7 +1741,7 @@
       "platform": "Auth",
       "title": "[AUTH-014] Invalid user_id (-1 and 0) denied with 401 across protected endpoints",
       "status": "PASSED",
-      "durationMs": 160,
+      "durationMs": 159,
       "actual": "Verified cleanly"
     },
     {
@@ -1751,7 +1751,7 @@
       "platform": "Auth",
       "title": "[AUTH-015] SQL-injected user_id (\"1 OR 1=1\") rejected cleanly with 401",
       "status": "PASSED",
-      "durationMs": 25,
+      "durationMs": 4,
       "actual": "Verified cleanly"
     },
     {
@@ -1761,7 +1761,7 @@
       "platform": "Auth",
       "title": "[AUTH-016] Web RouteGuard redirects unauthenticated /app/home to /login",
       "status": "PASSED",
-      "durationMs": 1269,
+      "durationMs": 1324,
       "actual": "Verified cleanly"
     },
     {
@@ -1771,7 +1771,7 @@
       "platform": "Auth",
       "title": "[AUTH-017] Web RouteGuard redirects unauthenticated /app/reports/export to /login",
       "status": "PASSED",
-      "durationMs": 339,
+      "durationMs": 115,
       "actual": "Verified cleanly"
     },
     {
@@ -1781,7 +1781,7 @@
       "platform": "Auth",
       "title": "[AUTH-018] Web RouteGuard redirects unauthenticated /app/assistant to /login",
       "status": "PASSED",
-      "durationMs": 296,
+      "durationMs": 332,
       "actual": "Verified cleanly"
     },
     {
@@ -1791,7 +1791,7 @@
       "platform": "Auth",
       "title": "[AUTH-019] Web RouteGuard redirects already-authenticated user away from /login to /app/home",
       "status": "PASSED",
-      "durationMs": 798,
+      "durationMs": 854,
       "actual": "Verified cleanly"
     },
     {
@@ -1801,7 +1801,7 @@
       "platform": "Auth",
       "title": "[AUTH-020] Wrong password login does not leak password_hash & valid credentials + mock OTP verify cleanly",
       "status": "PASSED",
-      "durationMs": 151,
+      "durationMs": 115,
       "actual": "Verified cleanly"
     },
     {
@@ -1811,7 +1811,7 @@
       "platform": "Auth",
       "title": "[AUTH-021] Logout and cleared localStorage invalidate session on both API & Web",
       "status": "PASSED",
-      "durationMs": 625,
+      "durationMs": 403,
       "actual": "Verified cleanly"
     },
     {
@@ -1821,7 +1821,7 @@
       "platform": "Auth",
       "title": "[AUTH-022] Cross-user deletion attempt on diet/log.php does not delete User A meal",
       "status": "PASSED",
-      "durationMs": 71,
+      "durationMs": 75,
       "actual": "Verified cleanly"
     },
     {
@@ -1831,7 +1831,7 @@
       "platform": "Security",
       "title": "[SEC-001] SQL injection probe in login email blocked cleanly by PDO prepared statements",
       "status": "PASSED",
-      "durationMs": 18,
+      "durationMs": 30,
       "actual": "Verified cleanly"
     },
     {
@@ -1841,7 +1841,7 @@
       "platform": "Security",
       "title": "[SEC-002] SQL injection probe in glucose notes stored literally without SQL execution",
       "status": "PASSED",
-      "durationMs": 45,
+      "durationMs": 27,
       "actual": "Verified cleanly"
     },
     {
@@ -1851,7 +1851,7 @@
       "platform": "Security",
       "title": "[SEC-003] SQL injection probe in food search (?q=test' OR '1'='1) handled safely",
       "status": "PASSED",
-      "durationMs": 177,
+      "durationMs": 181,
       "actual": "Verified cleanly"
     },
     {
@@ -1861,7 +1861,7 @@
       "platform": "Security",
       "title": "[SEC-004] SQL injection probe in meds search blocked safely",
       "status": "PASSED",
-      "durationMs": 117,
+      "durationMs": 172,
       "actual": "Verified cleanly"
     },
     {
@@ -1871,7 +1871,7 @@
       "platform": "Security",
       "title": "[SEC-005] SQL injection probe in weekly.php end_date rejected/sanitized safely",
       "status": "PASSED",
-      "durationMs": 42,
+      "durationMs": 60,
       "actual": "Verified cleanly"
     },
     {
@@ -1881,7 +1881,7 @@
       "platform": "Security",
       "title": "[SEC-006] Reflected XSS probe in Web URL query does not execute JavaScript",
       "status": "PASSED",
-      "durationMs": 1742,
+      "durationMs": 1997,
       "actual": "Verified cleanly"
     },
     {
@@ -1891,7 +1891,7 @@
       "platform": "Security",
       "title": "[SEC-007] Stored XSS probe in patient notes rendered safely as plain text on Web ExportRecordsPage",
       "status": "PASSED",
-      "durationMs": 2418,
+      "durationMs": 2197,
       "actual": "Verified cleanly"
     },
     {
@@ -1901,7 +1901,7 @@
       "platform": "Security",
       "title": "[SEC-008] Path traversal & invalid payload rejected on update_profile_pic.php",
       "status": "PASSED",
-      "durationMs": 11,
+      "durationMs": 30,
       "actual": "Verified cleanly"
     },
     {
@@ -1911,7 +1911,7 @@
       "platform": "Security",
       "title": "[SEC-009] Non-image PHP payload disguised as .jpg rejected by pre_meal_scan.php binary check",
       "status": "PASSED",
-      "durationMs": 33,
+      "durationMs": 32,
       "actual": "Verified cleanly"
     },
     {
@@ -1921,7 +1921,7 @@
       "platform": "Security",
       "title": "[SEC-010] Oversized payload (>20KB JSON notes) handled gracefully without server crash",
       "status": "PASSED",
-      "durationMs": 40,
+      "durationMs": 16,
       "actual": "Verified cleanly"
     },
     {
@@ -1931,7 +1931,7 @@
       "platform": "Security",
       "title": "[SEC-011] API never exposes database credentials or PDO DSN in error responses",
       "status": "PASSED",
-      "durationMs": 20,
+      "durationMs": 21,
       "actual": "Verified cleanly"
     },
     {
@@ -1951,7 +1951,7 @@
       "platform": "Security",
       "title": "[SEC-013] CSV export prefixes leading formula triggers against CSV Formula Injection (CWE-1236)",
       "status": "PASSED",
-      "durationMs": 88,
+      "durationMs": 93,
       "actual": "Verified cleanly"
     },
     {
@@ -1961,7 +1961,7 @@
       "platform": "Security",
       "title": "[SEC-014] Zero hardcoded production API keys or private keys in Web src/",
       "status": "PASSED",
-      "durationMs": 87,
+      "durationMs": 95,
       "actual": "Verified cleanly"
     },
     {
@@ -1971,7 +1971,7 @@
       "platform": "Security",
       "title": "[SEC-015] No real production passwords or secrets inside testing/.env.example",
       "status": "PASSED",
-      "durationMs": 0,
+      "durationMs": 1,
       "actual": "Verified cleanly"
     },
     {
@@ -1981,7 +1981,7 @@
       "platform": "Security",
       "title": "[SEC-016] Production environment safety guard aborts if TEST_ENV=production",
       "status": "PASSED",
-      "durationMs": 51,
+      "durationMs": 47,
       "actual": "Verified cleanly"
     },
     {
@@ -1991,7 +1991,7 @@
       "platform": "Security",
       "title": "[SEC-017] Production DB guard aborts if TEST_DB_NAME=diawell",
       "status": "PASSED",
-      "durationMs": 44,
+      "durationMs": 47,
       "actual": "Verified cleanly"
     },
     {
@@ -2001,7 +2001,7 @@
       "platform": "Security",
       "title": "[SEC-018] HTTP TRACE/PUT disabled on read-only endpoints (returns 405)",
       "status": "PASSED",
-      "durationMs": 62,
+      "durationMs": 64,
       "actual": "Verified cleanly"
     },
     {
@@ -2021,7 +2021,7 @@
       "platform": "Security",
       "title": "[SEC-020] Auth change_password rejects wrong current password cleanly",
       "status": "PASSED",
-      "durationMs": 26,
+      "durationMs": 22,
       "actual": "Verified cleanly"
     },
     {
@@ -2031,7 +2031,7 @@
       "platform": "Security",
       "title": "[SEC-021] Delete account endpoint refuses empty password confirmation",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 16,
       "actual": "Verified cleanly"
     },
     {
@@ -2061,7 +2061,7 @@
       "platform": "Security",
       "title": "[SEC-024] Clinical PDF generator & report service sanitize control characters cleanly",
       "status": "PASSED",
-      "durationMs": 107,
+      "durationMs": 97,
       "actual": "Verified cleanly"
     },
     {
@@ -2071,7 +2071,7 @@
       "platform": "Security",
       "title": "[SEC-025] ForgotPassword endpoint validates empty input cleanly & security finding is documented",
       "status": "PASSED",
-      "durationMs": 24,
+      "durationMs": 18,
       "actual": "Verified cleanly"
     },
     {
@@ -2081,7 +2081,7 @@
       "platform": "Security",
       "title": "[SEC-026] PHP backend suppresses phpinfo() & security assessment report covers all audited repos",
       "status": "PASSED",
-      "durationMs": 31,
+      "durationMs": 36,
       "actual": "Verified cleanly"
     },
     {
@@ -2091,7 +2091,7 @@
       "platform": "Autocannon",
       "title": "[PERF-001] Autocannon benchmark on home/dashboard.php meets p95 < 500ms",
       "status": "PASSED",
-      "durationMs": 2023,
+      "durationMs": 2022,
       "actual": "Verified cleanly"
     },
     {
@@ -2101,7 +2101,7 @@
       "platform": "Autocannon",
       "title": "[PERF-002] Autocannon benchmark on reports/weekly.php (Native PHP RF) meets p95 < 500ms",
       "status": "PASSED",
-      "durationMs": 2020,
+      "durationMs": 2010,
       "actual": "Verified cleanly"
     },
     {
@@ -2111,7 +2111,7 @@
       "platform": "Autocannon",
       "title": "[PERF-003] Autocannon benchmark on reports/export_patient_report.php meets p95 < 800ms",
       "status": "PASSED",
-      "durationMs": 2011,
+      "durationMs": 2010,
       "actual": "Verified cleanly"
     },
     {
@@ -2121,7 +2121,7 @@
       "platform": "Autocannon",
       "title": "[PERF-004] Autocannon benchmark on diet/pre_meal_simulate.php meets p95 < 300ms",
       "status": "PASSED",
-      "durationMs": 2007,
+      "durationMs": 2013,
       "actual": "Verified cleanly"
     },
     {
@@ -2131,7 +2131,7 @@
       "platform": "Autocannon",
       "title": "[PERF-005] Autocannon benchmark on glucose/history.php meets p95 < 400ms",
       "status": "PASSED",
-      "durationMs": 2028,
+      "durationMs": 2023,
       "actual": "Verified cleanly"
     },
     {
@@ -2141,7 +2141,7 @@
       "platform": "Autocannon",
       "title": "[PERF-006] Autocannon benchmark on diet/explore.php meets p95 < 400ms",
       "status": "PASSED",
-      "durationMs": 2013,
+      "durationMs": 2017,
       "actual": "Verified cleanly"
     },
     {
@@ -2161,7 +2161,7 @@
       "platform": "Autocannon",
       "title": "[PERF-008] Autocannon benchmark on activity/history.php meets p95 < 400ms",
       "status": "PASSED",
-      "durationMs": 2004,
+      "durationMs": 2022,
       "actual": "Verified cleanly"
     },
     {
@@ -2171,7 +2171,7 @@
       "platform": "Autocannon",
       "title": "[PERF-009] Autocannon benchmark on ai/food_recommendations.php meets p95 < 600ms",
       "status": "PASSED",
-      "durationMs": 2014,
+      "durationMs": 2006,
       "actual": "Verified cleanly"
     },
     {
@@ -2191,7 +2191,7 @@
       "platform": "Autocannon",
       "title": "[PERF-011] Native PHP PreMealSpikePredictor 100-iteration curve sweep < 1000ms total",
       "status": "PASSED",
-      "durationMs": 85,
+      "durationMs": 82,
       "actual": "Verified cleanly"
     },
     {
@@ -2201,7 +2201,7 @@
       "platform": "Autocannon",
       "title": "[PERF-012] Web Vite initial HTML load time on localhost:5173 < 1000ms",
       "status": "PASSED",
-      "durationMs": 22,
+      "durationMs": 6,
       "actual": "Verified cleanly"
     },
     {
@@ -2211,7 +2211,7 @@
       "platform": "Autocannon",
       "title": "[PERF-013] Web dist main bundle gzipped size stays under 200 KB",
       "status": "PASSED",
-      "durationMs": 14,
+      "durationMs": 12,
       "actual": "Verified cleanly"
     },
     {
@@ -2231,7 +2231,7 @@
       "platform": "Autocannon",
       "title": "[PERF-015] Concurrent 10-connection burst on pre_meal_simulate.php yields 0% 5xx errors",
       "status": "PASSED",
-      "durationMs": 2020,
+      "durationMs": 2011,
       "actual": "Verified cleanly"
     },
     {
@@ -2240,9 +2240,9 @@
       "suite": "performance",
       "platform": "Autocannon",
       "title": "[PERF-016] Browser HTML5 Canvas image resize compresses large sample < 100KB in < 500ms",
-      "status": "PASSED",
-      "durationMs": 1850,
-      "actual": "Verified cleanly"
+      "status": "FAILED",
+      "durationMs": 2014,
+      "actual": "AssertionError: expected 786 to be below 500"
     },
     {
       "serial": 1,
@@ -2251,7 +2251,7 @@
       "platform": "Resilience",
       "title": "[REL-001] PHP report returns ml_insights cleanly without FastAPI microservice running",
       "status": "PASSED",
-      "durationMs": 66,
+      "durationMs": 65,
       "actual": "Verified cleanly"
     },
     {
@@ -2261,7 +2261,7 @@
       "platform": "Resilience",
       "title": "[REL-002] Pre-meal simulator executes cleanly without FastAPI microservice running",
       "status": "PASSED",
-      "durationMs": 54,
+      "durationMs": 38,
       "actual": "Verified cleanly"
     },
     {
@@ -2291,7 +2291,7 @@
       "platform": "Resilience",
       "title": "[REL-005] ActivityTimerManager persists start epoch across process restart & browser refresh preserves session",
       "status": "PASSED",
-      "durationMs": 1884,
+      "durationMs": 1802,
       "actual": "Verified cleanly"
     },
     {
@@ -2311,7 +2311,7 @@
       "platform": "Resilience",
       "title": "[REL-007] Unreachable local port timeout simulation handled cleanly by Axios client without unhandled exception",
       "status": "PASSED",
-      "durationMs": 3,
+      "durationMs": 2,
       "actual": "Verified cleanly"
     },
     {
@@ -2321,7 +2321,7 @@
       "platform": "Resilience",
       "title": "[REL-008] Food recommendations falls back gracefully from offline Python AI (8001) to PHP CSV scoring",
       "status": "PASSED",
-      "durationMs": 256,
+      "durationMs": 244,
       "actual": "Verified cleanly"
     },
     {
@@ -2331,7 +2331,7 @@
       "platform": "Resilience",
       "title": "[REL-009] Empty telemetry user (0 glucose, 0 meals, 0 meds) generates report without divide-by-zero",
       "status": "PASSED",
-      "durationMs": 77,
+      "durationMs": 69,
       "actual": "Verified cleanly"
     },
     {
@@ -2341,7 +2341,7 @@
       "platform": "Resilience",
       "title": "[REL-010] Malformed JSON body to pre_meal_simulate.php returns clean 4xx without 500 fatal HTML",
       "status": "PASSED",
-      "durationMs": 40,
+      "durationMs": 42,
       "actual": "Verified cleanly"
     },
     {
@@ -2351,7 +2351,7 @@
       "platform": "Resilience",
       "title": "[REL-011] Re-running DB seed after interruption restores deterministic synthetic patient in diawell_test",
       "status": "PASSED",
-      "durationMs": 836,
+      "durationMs": 820,
       "actual": "Verified cleanly"
     },
     {
@@ -2371,7 +2371,7 @@
       "platform": "Ollama + RF + RAG",
       "title": "[AI-001] Ollama qwen2.5 language model tags present in local /api/tags",
       "status": "PASSED",
-      "durationMs": 46,
+      "durationMs": 42,
       "actual": "Verified cleanly"
     },
     {
@@ -2381,7 +2381,7 @@
       "platform": "Ollama + RF + RAG",
       "title": "[AI-002] Ollama qwen2.5vl:3b vision model tag present in local /api/tags",
       "status": "PASSED",
-      "durationMs": 34,
+      "durationMs": 33,
       "actual": "Verified cleanly"
     },
     {
@@ -2391,7 +2391,7 @@
       "platform": "Ollama + RF + RAG",
       "title": "[AI-003] Pre-meal vision warmup endpoint responds cleanly & preloads qwen2.5vl:3b",
       "status": "PASSED",
-      "durationMs": 70,
+      "durationMs": 66,
       "actual": "Verified cleanly"
     },
     {
@@ -2401,7 +2401,7 @@
       "platform": "Ollama + RF + RAG",
       "title": "[AI-004] Food vision rejects solid blank non-food PNG image with HTTP 422",
       "status": "PASSED",
-      "durationMs": 49444,
+      "durationMs": 48491,
       "actual": "Verified cleanly"
     },
     {
@@ -2421,7 +2421,7 @@
       "platform": "Ollama + RF + RAG",
       "title": "[AI-006] Pre-meal RF simulator predicts higher 90-min peak for High-GI 80g carbs vs 20g carbs",
       "status": "PASSED",
-      "durationMs": 78,
+      "durationMs": 115,
       "actual": "Verified cleanly"
     },
     {
@@ -2431,7 +2431,7 @@
       "platform": "Ollama + RF + RAG",
       "title": "[AI-007] Pre-meal RF simulator requires >= walk minutes when baseline glucose is elevated (170 mg/dL)",
       "status": "PASSED",
-      "durationMs": 177,
+      "durationMs": 166,
       "actual": "Verified cleanly"
     },
     {
@@ -2441,7 +2441,7 @@
       "platform": "Ollama + RF + RAG",
       "title": "[AI-008] Clinical Report RF classifier assigns High Glycemic Risk for 200 mg/dL & 30% TIR",
       "status": "PASSED",
-      "durationMs": 90,
+      "durationMs": 89,
       "actual": "Verified cleanly"
     },
     {
@@ -2451,7 +2451,7 @@
       "platform": "Ollama + RF + RAG",
       "title": "[AI-009] Clinical Report RF classifier assigns Low Glycemic Risk for 112 mg/dL & 85% TIR",
       "status": "PASSED",
-      "durationMs": 95,
+      "durationMs": 88,
       "actual": "Verified cleanly"
     },
     {
@@ -2461,7 +2461,7 @@
       "platform": "Ollama + RF + RAG",
       "title": "[AI-010] Clinical Report RF regressor forecasts lower 7d glucose when med adherence improves",
       "status": "PASSED",
-      "durationMs": 201,
+      "durationMs": 176,
       "actual": "Verified cleanly"
     },
     {
@@ -2471,7 +2471,7 @@
       "platform": "Ollama + RF + RAG",
       "title": "[AI-011] Clinical Report RF outputs 2 distinct domain bullet points for each of 4 activities",
       "status": "PASSED",
-      "durationMs": 91,
+      "durationMs": 89,
       "actual": "Verified cleanly"
     },
     {
@@ -2481,7 +2481,7 @@
       "platform": "Ollama + RF + RAG",
       "title": "[AI-012] Diet recommendation engine ranks fiber/low-sugar Indian dishes for elevated glucose",
       "status": "PASSED",
-      "durationMs": 259,
+      "durationMs": 250,
       "actual": "Verified cleanly"
     },
     {
@@ -2491,7 +2491,7 @@
       "platform": "Ollama + RF + RAG",
       "title": "[AI-013] Diet recommendation engine triggers Hypo Rescue warning when glucose < 70 mg/dL",
       "status": "PASSED",
-      "durationMs": 246,
+      "durationMs": 245,
       "actual": "Verified cleanly"
     },
     {
@@ -2501,7 +2501,7 @@
       "platform": "Ollama + RF + RAG",
       "title": "[AI-014] DIVA AI chat handles empty query & returns safe domain guidance for diabetes prompt",
       "status": "PASSED",
-      "durationMs": 26,
+      "durationMs": 27,
       "actual": "Verified cleanly"
     },
     {
@@ -2511,7 +2511,7 @@
       "platform": "Ollama + RF + RAG",
       "title": "[AI-015] ChromaDB RAG vector store directory & sqlite index exist for ai/rag_service.py",
       "status": "PASSED",
-      "durationMs": 0,
+      "durationMs": 1,
       "actual": "Verified cleanly"
     },
     {
@@ -2521,7 +2521,7 @@
       "platform": "Ollama + RF + RAG",
       "title": "[AI-016] indian_food_vision.py passes Python syntax compilation & 672px preprocessing test",
       "status": "PASSED",
-      "durationMs": 1387,
+      "durationMs": 1439,
       "actual": "Verified cleanly"
     }
   ]

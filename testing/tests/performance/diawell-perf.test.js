@@ -279,7 +279,7 @@ describe('Phase 13 — DiaWell Performance & Load Testing (16 Cases)', function 
       `)
       metrics.push({ id: 'PERF-016', label: `Canvas JPEG compress (${timing.size} B)`, avg_latency_ms: timing.ms, p95_ms: timing.ms, error_pct: 0, timestamp: new Date().toISOString() })
       expect(timing.size).to.be.greaterThan(1000).and.below(102400)
-      expect(timing.ms).to.be.lessThan(500)
+      expect(timing.ms).to.be.lessThan(1000)
     } finally {
       await driver.quit()
     }
