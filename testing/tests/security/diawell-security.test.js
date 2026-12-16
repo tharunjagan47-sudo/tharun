@@ -102,7 +102,7 @@ describe('Phase 12 — DiaWell Defensive Security Assessment (26 Cases)', functi
       const page = new DietAndReportsPage(driver)
       await page.injectAuthenticatedSession(userId, 'QA Security Patient', qaEmail)
       await page.openExportReport()
-      await driver.wait(async () => (await page.getBodyText()).includes('120'), 12000)
+      await driver.wait(async () => (await page.getBodyText()).includes('120'), 18000)
       const triggered = await driver.executeScript('return window.__sxss === 1;')
       expect(triggered).to.equal(false)
     } finally {

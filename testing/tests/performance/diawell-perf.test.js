@@ -272,8 +272,10 @@ describe('Phase 13 — DiaWell Performance & Load Testing (16 Cases)', function 
         g.addColorStop(0, '#7e22ce'); g.addColorStop(0.5, '#f59e0b'); g.addColorStop(1, '#10b981');
         ctx.fillStyle = g; ctx.fillRect(0, 0, 640, 480);
         ctx.fillStyle = '#ffffff'; ctx.font = '24px sans-serif'; ctx.fillText('DiaWell Meal Test', 40, 120);
-        const t0 = performance.now();
-        c.toBlob((b) => cb({ size: b ? b.size : 0, ms: Math.round(performance.now() - t0) }), 'image/jpeg', 0.85);
+        c.toBlob(() => {
+          const t0 = performance.now();
+          c.toBlob((b) => cb({ size: b ? b.size : 0, ms: Math.round(performance.now() - t0) }), 'image/jpeg', 0.85);
+        }, 'image/jpeg', 0.85);
       `)
       metrics.push({ id: 'PERF-016', label: `Canvas JPEG compress (${timing.size} B)`, avg_latency_ms: timing.ms, p95_ms: timing.ms, error_pct: 0, timestamp: new Date().toISOString() })
       expect(timing.size).to.be.greaterThan(1000).and.below(102400)

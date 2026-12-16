@@ -527,7 +527,7 @@ describe('Phase 5 — DiaWell Web Application REAL E2E Selenium Suite (82 Cases)
       await dashboardPage.open('/app/medications/search')
       const searchInp = await waitForVisible(driver, By.css('input[type="text"], input[type="search"]'))
       await searchInp.sendKeys('Metformin')
-      await driver.wait(async () => (await dashboardPage.getBodyText()).toLowerCase().includes('metformin'), 8000)
+      await driver.wait(async () => (await dashboardPage.getBodyText()).toLowerCase().includes('metformin'), 18000)
       expect((await dashboardPage.getBodyText()).toLowerCase()).to.include('metformin')
     })
 

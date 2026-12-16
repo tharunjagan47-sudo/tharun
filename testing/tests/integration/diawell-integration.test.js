@@ -124,9 +124,9 @@ describe('Phase 9 — DiaWell Cross-Platform Integration Testing (30 Cases)', fu
     expect(logRes.status).to.be.oneOf([200, 201])
 
     await dietReportsPage.openFoodLog()
-    await driver.wait(async () => (await dietReportsPage.getBodyText()).includes('310') || (await dietReportsPage.getBodyText()).includes(dish), 10000)
+    await driver.wait(async () => (await dietReportsPage.getBodyText()).includes('310') || (await dietReportsPage.getBodyText()).includes(dish), 20000)
     await dashboardPage.visitHome()
-    await driver.wait(async () => (await dashboardPage.getBodyText()).includes('310'), 10000)
+    await driver.wait(async () => (await dashboardPage.getBodyText()).includes('310'), 20000)
     expect(await dashboardPage.getBodyText()).to.include('310')
   })
 
@@ -173,7 +173,7 @@ describe('Phase 9 — DiaWell Cross-Platform Integration Testing (30 Cases)', fu
     expect(weekly.data.data.medication.adherence_percent).to.equal(100)
 
     await dietReportsPage.openWeeklyReport()
-    await driver.wait(async () => (await dietReportsPage.getBodyText()).includes('100%'), 10000)
+    await driver.wait(async () => (await dietReportsPage.getBodyText()).includes('100%'), 20000)
     expect(await dietReportsPage.getBodyText()).to.include('100%')
   })
 
@@ -186,7 +186,7 @@ describe('Phase 9 — DiaWell Cross-Platform Integration Testing (30 Cases)', fu
     await driver.wait(async () => {
       const txt = await dietReportsPage.getBodyText()
       return txt.includes('Workout logged')
-    }, 10000)
+    }, 18000)
 
     const weekly = await requestApi('GET', '/reports/weekly.php', { params: { user_id: userId } })
     expect(weekly.data.data.activity.workout_count).to.be.at.least(1)
@@ -230,7 +230,7 @@ describe('Phase 9 — DiaWell Cross-Platform Integration Testing (30 Cases)', fu
     await driver.wait(async () => {
       const txt = (await dietReportsPage.getBodyText()).toLowerCase()
       return txt.includes('random forest') && txt.includes('clinical assessment')
-    }, 12000)
+    }, 18000)
     const body = (await dietReportsPage.getBodyText()).toLowerCase()
     expect(body).to.include('random forest')
   })

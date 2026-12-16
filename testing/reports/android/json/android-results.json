@@ -1,0 +1,668 @@
+{
+  "suite": "Phase 6 — Android Application Testing",
+  "executedAt": "2026-12-16T04:37:26.391Z",
+  "status": "BLOCKED",
+  "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices).",
+  "totalCases": 82,
+  "passed": 0,
+  "failed": 0,
+  "blocked": 82,
+  "results": [
+    {
+      "id": "AND-001",
+      "module": "Auth",
+      "title": "SplashScreen checks saved session and routes appropriately",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-002",
+      "module": "Auth",
+      "title": "LoginScreen authenticates valid patient credentials via Retrofit",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-003",
+      "module": "Auth",
+      "title": "LoginScreen shows error Snackbar on wrong password",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-004",
+      "module": "Auth",
+      "title": "SignUpScreen registers new synthetic patient and starts onboarding",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-005",
+      "module": "Auth",
+      "title": "ForgotPasswordScreen dispatches reset code for valid email",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-006",
+      "module": "Auth",
+      "title": "AppLockScreen verifies biometric/PIN before revealing dashboard",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-007",
+      "module": "UI Theme",
+      "title": "DiaWellAmbientBackground renders smooth light/dark gradient without shimmer flicker",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-008",
+      "module": "Home",
+      "title": "HomeScreen displays personalized greeting and patient target badge",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-009",
+      "module": "Home",
+      "title": "Streak badge opens 7-day Streak Dialog (Day 1 through Day 7)",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-010",
+      "module": "Home",
+      "title": "Health Metrics grid shows Glucose, Nutrition, Meds, Weekly Report",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-011",
+      "module": "Home",
+      "title": "Weekly Report metric displays Mon-Sun logged days (X/7 Days)",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-012",
+      "module": "Home",
+      "title": "Today Routine card highlights completed vs pending daily items",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-013",
+      "module": "Home",
+      "title": "Pull-to-refresh reloads HomeViewModel from dashboard.php",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-014",
+      "module": "Home",
+      "title": "Bottom navigation bar switches Home, Diet, AI, Meds, Reports",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-015",
+      "module": "Glucose",
+      "title": "LogGlucoseScreen logs fasting mg/dL reading to backend",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-016",
+      "module": "Glucose",
+      "title": "LogGlucoseScreen logs pre-meal and post-meal glucose readings",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-017",
+      "module": "Glucose",
+      "title": "GlucoseHistoryScreen lists chronological readings with status color",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-018",
+      "module": "Glucose",
+      "title": "GlucoseHistoryScreen triggers alert tip when reading > 180 mg/dL",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-019",
+      "module": "Glucose",
+      "title": "GlucoseHistoryScreen triggers hypo guidance when reading < 70 mg/dL",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-020",
+      "module": "Diet",
+      "title": "DailyDietPlanScreen loads AI food recommendations from backend",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-021",
+      "module": "Diet",
+      "title": "Diet filter chips switch between Diabetic Balanced and Low Carb",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-022",
+      "module": "Diet",
+      "title": "SnapFoodCameraOverlay captures plate photo and invokes analyzer",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-023",
+      "module": "Diet",
+      "title": "Pre-Meal image resizer compresses photo below Ollama token limit",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-024",
+      "module": "Diet",
+      "title": "MealNutritionBreakdownSheet renders Pre-Meal Spike card above Calories card",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-025",
+      "module": "Diet",
+      "title": "Pre-Meal Spike card shows Eat As-Is Peak vs After Walk Peak",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-026",
+      "module": "Diet",
+      "title": "Pre-Meal Spike card displays Risk Tier badge (Controlled/Moderate/High)",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-027",
+      "module": "Diet",
+      "title": "Pre-Meal Spike card renders Smart Pairing suggestion box",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-028",
+      "module": "Diet",
+      "title": "Pre-Meal Spike card shows Start X min Walk button when walk > 0",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-029",
+      "module": "Diet",
+      "title": "Clicking Start X min Walk auto-logs meal & opens ActivityTrackingScreen",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-030",
+      "module": "Diet",
+      "title": "PreMealSpikeDialog warms up model and shows Food Not Found on 422",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-031",
+      "module": "Diet",
+      "title": "Serving stepper recalculates calories, carbs, and spike projection",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-032",
+      "module": "Diet",
+      "title": "FoodLogScreen Add Food dialog adds manual meal entry cleanly",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-033",
+      "module": "Diet",
+      "title": "ExploreFoodScreen searches Indian nutrition items and opens details",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-034",
+      "module": "Diet",
+      "title": "FoodDetailsScreen logs selected item to active meal category",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-035",
+      "module": "Meds",
+      "title": "MedicationsScreen displays scheduled doses grouped by status",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-036",
+      "module": "Meds",
+      "title": "SetMedicationReminderScreen creates medication + AlarmManager schedule",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-037",
+      "module": "Meds",
+      "title": "Tapping Taken updates med status via meds/update_status.php",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-038",
+      "module": "Meds",
+      "title": "Tapping Skipped marks dose Skipped in database",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-039",
+      "module": "Meds",
+      "title": "MedAlarmActivity wakes screen with Snooze and Taken actions",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-040",
+      "module": "Meds",
+      "title": "Deleting a medication removes it cleanly from the list",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-041",
+      "module": "Activity",
+      "title": "ActivityTrackingScreen initializes Goal from WalkPresetBridge preset",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-042",
+      "module": "Activity",
+      "title": "ActivityTrackingScreen starts timer automatically from Snap Food",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-043",
+      "module": "Activity",
+      "title": "ActivityTimerManager continues ticking when user leaves screen",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-044",
+      "module": "Activity",
+      "title": "ActivityTimerManager survives full app kill via SharedPreferences",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-045",
+      "module": "Activity",
+      "title": "Live notification displays Walking • Active (never Walking • Running)",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-046",
+      "module": "Activity",
+      "title": "Notification uses Android Chronometer to tick live every second",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-047",
+      "module": "Activity",
+      "title": "Pause button pauses both screen timer and notification chronometer",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-048",
+      "module": "Activity",
+      "title": "Stop/Complete logs workout to activity/log.php and clears notification",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-049",
+      "module": "Activity",
+      "title": "Step sensor counter increments liveSteps on accelerometer step",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-050",
+      "module": "Activity",
+      "title": "CyclingScreen tracks cycling speed/calories independently",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-051",
+      "module": "Activity",
+      "title": "ActivityHistoryScreen lists logged workouts with MET and kcal",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-052",
+      "module": "Reports",
+      "title": "WeeklyReportScreen top bar and calendar bar align evenly",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-053",
+      "module": "Reports",
+      "title": "WeeklyReportScreen displays Monday-Sunday week label from API",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-054",
+      "module": "Reports",
+      "title": "WeeklyReportScreen PDF icon opens Clinical Export preview",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-055",
+      "module": "Reports",
+      "title": "ClinicalReportGenerator generates multi-page A4 PdfDocument",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-056",
+      "module": "Reports",
+      "title": "Generated PDF renders Patient Identification & BMI accurately",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-057",
+      "module": "Reports",
+      "title": "Generated PDF renders 4 KPI summary boxes on page 1",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-058",
+      "module": "Reports",
+      "title": "Generated PDF renders 4 log tables across paginated pages",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-059",
+      "module": "Reports",
+      "title": "Generated PDF renders Clinical Assessment & ML Insights with 4 domains",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-060",
+      "module": "Reports",
+      "title": "Generated PDF excludes Signed by DIVA text line",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-061",
+      "module": "Reports",
+      "title": "PdfRenderer generates crisp bitmap preview in-app",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-062",
+      "module": "Reports",
+      "title": "Save PDF writes file to Downloads via MediaStore",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-063",
+      "module": "Reports",
+      "title": "Share PDF launches FileProvider system share sheet cleanly",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-064",
+      "module": "Reports",
+      "title": "Print PDF launches Android PrintManager PrintDocumentAdapter",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-065",
+      "module": "AI Chat",
+      "title": "AiChatbotScreen opens streaming SSE connection to DIVA AI",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-066",
+      "module": "AI Chat",
+      "title": "SiriVoiceOverlay recognizes voice command and logs reading hands-free",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-067",
+      "module": "AI Chat",
+      "title": "Suggested quick chips send prefilled diabetes care prompts",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-068",
+      "module": "Profile",
+      "title": "PatientProfileScreen loads vitals, diabetes type, and target range",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-069",
+      "module": "Profile",
+      "title": "HealthPreferencesScreen updates allergies and dietary preference",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-070",
+      "module": "Profile",
+      "title": "Profile picture upload sends multipart image to update_profile_pic.php",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-071",
+      "module": "Settings",
+      "title": "NotificationsScreen lists alerts and marks all read",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-072",
+      "module": "Settings",
+      "title": "FirebaseMessagingService stores device token via save_fcm_token.php",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-073",
+      "module": "Settings",
+      "title": "LogoutConfirmationDialog clears token/prefs and returns to Login",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-074",
+      "module": "Onboarding",
+      "title": "FoodOnboardingScreen animates smoothly without background shimmer flicker",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-075",
+      "module": "Onboarding",
+      "title": "MedicationOnboardingScreen persists onboarding flags",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-076",
+      "module": "Onboarding",
+      "title": "ProgressOnboardingScreen completes onboarding to HomeScreen",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-077",
+      "module": "Resilience",
+      "title": "Nullable Gson fields prevent crash when ml_insights is null",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-078",
+      "module": "Resilience",
+      "title": "Network timeout displays friendly retry banner instead of crash",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-079",
+      "module": "Resilience",
+      "title": "Rotating screen keeps ViewModel StateFlow state intact",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-080",
+      "module": "Resilience",
+      "title": "Cold start app restore restores active workout timer accurately",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-081",
+      "module": "Resilience",
+      "title": "Dark/Light theme switch updates AppTheme.colors across all cards",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    },
+    {
+      "id": "AND-082",
+      "module": "Resilience",
+      "title": "Offline PDF export fallback generates 4-domain insights safely",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "reason": "BLOCKED: No physical Android device or emulator attached (`adb devices` returned 0 devices)."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "executedAt": "2026-12-16T04:37:26.360Z",
+  "exitCode": 0,
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "AND-UNIT-001",
+      "name": "deepSubScreenBackStackUnwindsInOrder",
+      "classname": "BackStackNavigatorTest",
+      "durationMs": 24,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-002",
+      "name": "sanitizeStackDropsSplashAndLogoutDialogAcrossRotation",
+      "classname": "BackStackNavigatorTest",
+      "durationMs": 8,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-003",
+      "name": "secondaryTabBackNavigatesToHomeBeforeExiting",
+      "classname": "BackStackNavigatorTest",
+      "durationMs": 0,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-004",
+      "name": "popUpToClearsIntermediateScreensOnCompletion",
+      "classname": "BackStackNavigatorTest",
+      "durationMs": 0,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-005",
+      "name": "homeRootAllowsSystemExitWithoutOverlays",
+      "classname": "BackStackNavigatorTest",
+      "durationMs": 1,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-006",
+      "name": "test_detect_hypoglycemia_alert",
+      "classname": "ChatViewModelTest",
+      "durationMs": 31,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-007",
+      "name": "test_chat_response_deserialization_fallback_message",
+      "classname": "ChatViewModelTest",
+      "durationMs": 10,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-008",
+      "name": "test_chat_response_deserialization_fastapi",
+      "classname": "ChatViewModelTest",
+      "durationMs": 0,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-009",
+      "name": "test_extract_high_fibre_metric_highlight",
+      "classname": "ChatViewModelTest",
+      "durationMs": 3,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-010",
+      "name": "test_chat_request_serialization",
+      "classname": "ChatViewModelTest",
+      "durationMs": 8,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-011",
+      "name": "test_detect_ketone_alert",
+      "classname": "ChatViewModelTest",
+      "durationMs": 1,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-012",
+      "name": "test_chat_response_clean_response_empty",
+      "classname": "ChatViewModelTest",
+      "durationMs": 0,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-013",
+      "name": "test_extract_low_fibre_metric_no_highlight",
+      "classname": "ChatViewModelTest",
+      "durationMs": 0,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-014",
+      "name": "test_detect_hyperglycemia_alert",
+      "classname": "ChatViewModelTest",
+      "durationMs": 1,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-015",
+      "name": "test_network_constants_defaults",
+      "classname": "ChatViewModelTest",
+      "durationMs": 4,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-016",
+      "name": "test_extract_met_activity_metric",
+      "classname": "ChatViewModelTest",
+      "durationMs": 1,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-017",
+      "name": "test_detect_contraindicated_alert",
+      "classname": "ChatViewModelTest",
+      "durationMs": 0,
+      "status": "PASSED"
+    },
+    {
+      "id": "AND-UNIT-018",
+      "name": "addition_isCorrect",
+      "classname": "ExampleUnitTest",
+      "durationMs": 0,
+      "status": "PASSED"
+    }
+  ]
+}

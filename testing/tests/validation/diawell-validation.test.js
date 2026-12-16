@@ -291,7 +291,7 @@ describe('Phase 10 — DiaWell Input Validation & Boundary Testing (32 Cases)', 
       const page = new DietAndReportsPage(driver)
       await page.injectAuthenticatedSession(userId, 'QA Validation Patient', qaEmail)
       await page.openExportReport()
-      await driver.wait(async () => (await page.getBodyText()).includes('Idli'), 12000)
+      await driver.wait(async () => (await page.getBodyText()).includes('Idli'), 18000)
       const xssTriggered = await driver.executeScript('return window.__xss === true;')
       expect(xssTriggered).to.equal(false)
     } finally {

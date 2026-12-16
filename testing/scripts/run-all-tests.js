@@ -78,6 +78,7 @@ async function runAll() {
       { cwd: ROOT, stdio: 'inherit', shell: true },
     )
     const wallMs = Date.now() - t0
+    await new Promise((r) => setTimeout(r, 2000))
     const jsonPath = path.join(SUITES_DIR, `${s.key}.json`)
     let passed = 0
     let failed = 0
