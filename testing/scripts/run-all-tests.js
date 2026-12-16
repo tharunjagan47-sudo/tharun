@@ -1,6 +1,7 @@
 const fs = require('fs')
+const http = require('http')
 const path = require('path')
-const { spawnSync } = require('child_process')
+const { spawn, spawnSync } = require('child_process')
 const env = require('../config/env')
 const catalog = require('../test-data/test-cases-catalog.json')
 const { runAndroidSuite } = require('./run-android-suite')
@@ -48,12 +49,48 @@ function escapeXml(str) {
     .replace(/'/g, '&apos;')
 }
 
+function waitForLocalServer(url, timeoutMs = 20000) {
+  const start = Date.now()
+  return new Promise((resolve, reject) => {
+    const ping = () => {
+      http
+        .get(url, (res) => {
+          res.resume()
+          resolve()
+        })
+        .on('error', () => {
+          if (Date.now() - start > timeoutMs) reject(new Error(`Timeout waiting for ${url}`))
+          else setTimeout(ping, 400)
+        })
+    }
+    ping()
+  })
+}
+
 async function runAll() {
   env.assertSafeTestEnvironment()
   fs.mkdirSync(SUITES_DIR, { recursive: true })
   fs.mkdirSync(path.dirname(JUNIT_XML), { recursive: true })
   fs.mkdirSync(path.join(ROOT, 'reports', 'evidence'), { recursive: true })
 
+  let localViteProc = null
+  const suiteEnv = { ...process.env }
+  if (!env.IS_CI && fs.existsSync(path.join(env.WEB_DIR, 'node_modules/vite/bin/vite.js'))) {
+    console.log('[test:all] Launching isolated local Vite server (127.0.0.1:5179 -> local PHP backend, bypassing ngrok)...')
+    localViteProc = spawn(
+      process.execPath,
+      [path.join(env.WEB_DIR, 'node_modules/vite/bin/vite.js'), '--port', '5179', '--host', '127.0.0.1', '--strictPort', '--bypass-lock'],
+      {
+        cwd: env.WEB_DIR,
+        env: { ...suiteEnv, DEV_BACKEND_TARGET: env.API_BASE_URL, VITE_BACKEND_TARGET: env.API_BASE_URL },
+        stdio: 'ignore',
+      },
+    )
+    await waitForLocalServer('http://127.0.0.1:5179', 30000)
+    suiteEnv.WEB_BASE_URL = 'http://127.0.0.1:5179'
+  }
+
+  try {
   const startedAt = new Date().toISOString()
   console.log('[test:all] Seeding isolated test database `diawell_test`...')
   await seedTestDb()
@@ -75,7 +112,7 @@ async function runAll() {
         '--reporter-options',
         `reportDir=reports/json/suites,reportFilename=${s.key},json=true,html=false,overwrite=true,quiet=true`,
       ],
-      { cwd: ROOT, stdio: 'inherit', shell: true },
+      { cwd: ROOT, env: suiteEnv, stdio: 'inherit', shell: true },
     )
     const wallMs = Date.now() - t0
     await new Promise((r) => setTimeout(r, 2000))
@@ -276,6 +313,15 @@ async function runAll() {
 
   console.log(`\n[test:all] SUMMARY: Passed=${totals.passed}, Failed=${totals.failed}, Blocked=${totals.blocked}, Pass%=${totals.passPct}%`)
   return totals.failed > 0 ? 1 : 0
+  } finally {
+    if (localViteProc && localViteProc.pid) {
+      if (process.platform === 'win32') {
+        spawnSync('taskkill', ['/PID', String(localViteProc.pid), '/T', '/F'], { stdio: 'ignore' })
+      } else {
+        localViteProc.kill('SIGTERM')
+      }
+    }
+  }
 }
 
 if (require.main === module) {
