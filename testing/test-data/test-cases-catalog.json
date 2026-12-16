@@ -1,0 +1,3894 @@
+{
+  "generatedAt": "2026-12-16T03:20:23.160Z",
+  "total": 432,
+  "cases": [
+    {
+      "id": "WEB-001",
+      "prefix": "WEB",
+      "module": "Auth",
+      "title": "Login page renders email and password fields",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "Login inputs visible"
+    },
+    {
+      "id": "WEB-002",
+      "prefix": "WEB",
+      "module": "Auth",
+      "title": "Valid patient login navigates to /app/home",
+      "testType": "E2E",
+      "priority": "P0",
+      "expected": "Redirects to dashboard"
+    },
+    {
+      "id": "WEB-003",
+      "prefix": "WEB",
+      "module": "Auth",
+      "title": "Invalid login shows error alert without redirect",
+      "testType": "Negative",
+      "priority": "P0",
+      "expected": "Error banner displayed"
+    },
+    {
+      "id": "WEB-004",
+      "prefix": "WEB",
+      "module": "Auth",
+      "title": "SignUp page validates matching password fields",
+      "testType": "Validation",
+      "priority": "P1",
+      "expected": "Mismatch blocks submit"
+    },
+    {
+      "id": "WEB-005",
+      "prefix": "WEB",
+      "module": "Auth",
+      "title": "Forgot Password page submits email reset request",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Feedback message shown"
+    },
+    {
+      "id": "WEB-006",
+      "prefix": "WEB",
+      "module": "Auth",
+      "title": "Onboarding page loads diabetes type & baseline inputs",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Onboarding form renders"
+    },
+    {
+      "id": "WEB-007",
+      "prefix": "WEB",
+      "module": "Auth",
+      "title": "App Lock PIN page unlocks on valid 4-digit PIN",
+      "testType": "State Transition",
+      "priority": "P1",
+      "expected": "Session unlocks"
+    },
+    {
+      "id": "WEB-008",
+      "prefix": "WEB",
+      "module": "Auth",
+      "title": "Logout action clears session and redirects to Login",
+      "testType": "Regression",
+      "priority": "P0",
+      "expected": "LocalStorage cleared"
+    },
+    {
+      "id": "WEB-009",
+      "prefix": "WEB",
+      "module": "Navigation",
+      "title": "Desktop sidebar renders all primary clinical links",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "Sidebar links clickable"
+    },
+    {
+      "id": "WEB-010",
+      "prefix": "WEB",
+      "module": "Navigation",
+      "title": "Navbar Snap Food pill navigates to /app/diet",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Route changes to Diet"
+    },
+    {
+      "id": "WEB-011",
+      "prefix": "WEB",
+      "module": "Navigation",
+      "title": "Navbar Log Glucose pill navigates to /app/glucose/log",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Route changes to Log Glucose"
+    },
+    {
+      "id": "WEB-012",
+      "prefix": "WEB",
+      "module": "Navigation",
+      "title": "Theme toggle switches light and dark CSS tokens",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "data-theme toggles"
+    },
+    {
+      "id": "WEB-013",
+      "prefix": "WEB",
+      "module": "Navigation",
+      "title": "MobileBottomDock renders 5 tabs with center DIVA AI FAB",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Center purple FAB visible"
+    },
+    {
+      "id": "WEB-014",
+      "prefix": "WEB",
+      "module": "Navigation",
+      "title": "MobileBottomDock highlights active route tab accurately",
+      "testType": "Regression",
+      "priority": "P1",
+      "expected": "Active color applied"
+    },
+    {
+      "id": "WEB-015",
+      "prefix": "WEB",
+      "module": "Navigation",
+      "title": "MobileBottomDock hides smoothly when virtual keyboard opens",
+      "testType": "State Transition",
+      "priority": "P2",
+      "expected": "Nav translates down"
+    },
+    {
+      "id": "WEB-016",
+      "prefix": "WEB",
+      "module": "Navigation",
+      "title": "Route change triggers dw-page-enter transition animation",
+      "testType": "Non-Functional",
+      "priority": "P3",
+      "expected": "Page wrapper animates"
+    },
+    {
+      "id": "WEB-017",
+      "prefix": "WEB",
+      "module": "Dashboard",
+      "title": "Home KPI grid displays Glucose, Nutrition, Meds, Weekly",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "4 KPI cards rendered"
+    },
+    {
+      "id": "WEB-018",
+      "prefix": "WEB",
+      "module": "Dashboard",
+      "title": "Clicking Weekly Progress card shows Monday-Sunday range",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Week dates Mon-Sun shown"
+    },
+    {
+      "id": "WEB-019",
+      "prefix": "WEB",
+      "module": "Dashboard",
+      "title": "Streak badge opens Streak modal dialog",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Streak modal opens"
+    },
+    {
+      "id": "WEB-020",
+      "prefix": "WEB",
+      "module": "Dashboard",
+      "title": "Today Routine timeline shows meal/glucose/med status icons",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Timeline items displayed"
+    },
+    {
+      "id": "WEB-021",
+      "prefix": "WEB",
+      "module": "Dashboard",
+      "title": "Dashboard AI tip card displays personalized glucose guidance",
+      "testType": "Sanity",
+      "priority": "P2",
+      "expected": "Non-empty clinical tip"
+    },
+    {
+      "id": "WEB-022",
+      "prefix": "WEB",
+      "module": "Dashboard",
+      "title": "Quick-access Activity strip links to Walking/Running/Cycling",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "Navigates with preset"
+    },
+    {
+      "id": "WEB-023",
+      "prefix": "WEB",
+      "module": "Glucose",
+      "title": "Log Glucose form accepts fasting value in mg/dL",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "Saves reading and toasts"
+    },
+    {
+      "id": "WEB-024",
+      "prefix": "WEB",
+      "module": "Glucose",
+      "title": "Log Glucose supports Before Meal and Post-Meal contexts",
+      "testType": "Equivalence",
+      "priority": "P1",
+      "expected": "Context saved"
+    },
+    {
+      "id": "WEB-025",
+      "prefix": "WEB",
+      "module": "Glucose",
+      "title": "Log Glucose rejects empty value with inline error",
+      "testType": "Negative",
+      "priority": "P1",
+      "expected": "Submit prevented"
+    },
+    {
+      "id": "WEB-026",
+      "prefix": "WEB",
+      "module": "Glucose",
+      "title": "Glucose History page renders paginated table of readings",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Rows render cleanly"
+    },
+    {
+      "id": "WEB-027",
+      "prefix": "WEB",
+      "module": "Glucose",
+      "title": "Glucose Trend Chart plots SVG trend line across dates",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Chart curve visible"
+    },
+    {
+      "id": "WEB-028",
+      "prefix": "WEB",
+      "module": "Glucose",
+      "title": "Glucose status badge shows In Target for 70-130 mg/dL",
+      "testType": "Decision Table",
+      "priority": "P1",
+      "expected": "Emerald badge shown"
+    },
+    {
+      "id": "WEB-029",
+      "prefix": "WEB",
+      "module": "Glucose",
+      "title": "Glucose status badge shows Elevated for 131-180 mg/dL",
+      "testType": "Decision Table",
+      "priority": "P1",
+      "expected": "Amber badge shown"
+    },
+    {
+      "id": "WEB-030",
+      "prefix": "WEB",
+      "module": "Glucose",
+      "title": "Glucose status badge shows High for > 180 mg/dL",
+      "testType": "Decision Table",
+      "priority": "P1",
+      "expected": "Rose badge shown"
+    },
+    {
+      "id": "WEB-031",
+      "prefix": "WEB",
+      "module": "Glucose",
+      "title": "Reading Details page displays single reading metadata & notes",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "Detail card renders"
+    },
+    {
+      "id": "WEB-032",
+      "prefix": "WEB",
+      "module": "Diet",
+      "title": "Daily Diet Plan page displays personalized meal recommendations",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Meals list populated"
+    },
+    {
+      "id": "WEB-033",
+      "prefix": "WEB",
+      "module": "Diet",
+      "title": "Health focus selector updates diet recommendations list",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Recommendations refresh"
+    },
+    {
+      "id": "WEB-034",
+      "prefix": "WEB",
+      "module": "Diet",
+      "title": "One-tap Log Recommended Meal posts to diet log",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Meal logged toast"
+    },
+    {
+      "id": "WEB-035",
+      "prefix": "WEB",
+      "module": "Diet",
+      "title": "Snap Food Vision AI uploads compressed photo and shows macros",
+      "testType": "E2E",
+      "priority": "P0",
+      "expected": "Dish & macros displayed"
+    },
+    {
+      "id": "WEB-036",
+      "prefix": "WEB",
+      "module": "Diet",
+      "title": "Snap Food displays Pre-Meal Spike & Walk-Balance card automatically",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "As-Is vs After Walk shown"
+    },
+    {
+      "id": "WEB-037",
+      "prefix": "WEB",
+      "module": "Diet",
+      "title": "Pre-Meal Spike card displays Smart Pairing insight box",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Pairing advice rendered"
+    },
+    {
+      "id": "WEB-038",
+      "prefix": "WEB",
+      "module": "Diet",
+      "title": "Start Walk button in Snap Food auto-logs meal & opens Activity",
+      "testType": "E2E",
+      "priority": "P0",
+      "expected": "Meal logged + timer starts"
+    },
+    {
+      "id": "WEB-039",
+      "prefix": "WEB",
+      "module": "Diet",
+      "title": "Food Log page lists daily meals filterable by date",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Meal entries shown"
+    },
+    {
+      "id": "WEB-040",
+      "prefix": "WEB",
+      "module": "Diet",
+      "title": "Food Log empty state shows Explore Foods & Snap Food buttons",
+      "testType": "State Transition",
+      "priority": "P2",
+      "expected": "EmptyState CTA works"
+    },
+    {
+      "id": "WEB-041",
+      "prefix": "WEB",
+      "module": "Diet",
+      "title": "Explore Food catalog filters dishes by search keyword",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Matching dishes render"
+    },
+    {
+      "id": "WEB-042",
+      "prefix": "WEB",
+      "module": "Diet",
+      "title": "Food Details page displays full carbs, fiber, protein, fat",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "Nutrition breakdown shown"
+    },
+    {
+      "id": "WEB-043",
+      "prefix": "WEB",
+      "module": "Diet",
+      "title": "Nutrition Summary page computes daily calorie and macro totals",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Macro totals accurate"
+    },
+    {
+      "id": "WEB-044",
+      "prefix": "WEB",
+      "module": "Diet",
+      "title": "PreMealSpikeModal warms up vision model when opened",
+      "testType": "Performance",
+      "priority": "P2",
+      "expected": "Warmup call dispatched"
+    },
+    {
+      "id": "WEB-045",
+      "prefix": "WEB",
+      "module": "Diet",
+      "title": "PreMealSpikeModal shows Food Not Found card on HTTP 422",
+      "testType": "Negative",
+      "priority": "P0",
+      "expected": "Warning card + retry button"
+    },
+    {
+      "id": "WEB-046",
+      "prefix": "WEB",
+      "module": "Meds",
+      "title": "Medications page lists Taken, Skipped, and Upcoming regimens",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "Med list renders"
+    },
+    {
+      "id": "WEB-047",
+      "prefix": "WEB",
+      "module": "Meds",
+      "title": "Add Medication page creates a new scheduled dose",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "Med saved to list"
+    },
+    {
+      "id": "WEB-048",
+      "prefix": "WEB",
+      "module": "Meds",
+      "title": "Mark Medication as Taken updates adherence percentage",
+      "testType": "State Transition",
+      "priority": "P1",
+      "expected": "Status badge changes"
+    },
+    {
+      "id": "WEB-049",
+      "prefix": "WEB",
+      "module": "Meds",
+      "title": "Mark Medication as Skipped updates status badge to Skipped",
+      "testType": "State Transition",
+      "priority": "P1",
+      "expected": "Rose badge shown"
+    },
+    {
+      "id": "WEB-050",
+      "prefix": "WEB",
+      "module": "Meds",
+      "title": "Medication Detail page shows dosage, timing, and meal relation",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "Detail card accurate"
+    },
+    {
+      "id": "WEB-051",
+      "prefix": "WEB",
+      "module": "Meds",
+      "title": "Search Medication page filters catalog drugs by name",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Filtered items shown"
+    },
+    {
+      "id": "WEB-052",
+      "prefix": "WEB",
+      "module": "Activity",
+      "title": "Activity page initializes timer and preloads Walking",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "Timer card visible"
+    },
+    {
+      "id": "WEB-053",
+      "prefix": "WEB",
+      "module": "Activity",
+      "title": "URL params ?activity=Walking&duration=25&autostart=1 start timer",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Duration=25 & timer ticking"
+    },
+    {
+      "id": "WEB-054",
+      "prefix": "WEB",
+      "module": "Activity",
+      "title": "Start/Pause button toggles live elapsed seconds counter",
+      "testType": "State Transition",
+      "priority": "P1",
+      "expected": "Counter increments/pauses"
+    },
+    {
+      "id": "WEB-055",
+      "prefix": "WEB",
+      "module": "Activity",
+      "title": "Log Workout form submits duration, distance, calories burned",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "Activity saved"
+    },
+    {
+      "id": "WEB-056",
+      "prefix": "WEB",
+      "module": "Activity",
+      "title": "Activity History page renders past workout sessions",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Workout rows listed"
+    },
+    {
+      "id": "WEB-057",
+      "prefix": "WEB",
+      "module": "Reports",
+      "title": "Weekly Report page renders Monday-Sunday period header",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Mon-Sun date label"
+    },
+    {
+      "id": "WEB-058",
+      "prefix": "WEB",
+      "module": "Reports",
+      "title": "Weekly Report displays glucose, nutrition, meds, activity summaries",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "4 summary sections render"
+    },
+    {
+      "id": "WEB-059",
+      "prefix": "WEB",
+      "module": "Reports",
+      "title": "Export Medical Report opens Patient Clinical Health Report",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "Report renders cleanly"
+    },
+    {
+      "id": "WEB-060",
+      "prefix": "WEB",
+      "module": "Reports",
+      "title": "Range selector switches between 7, 30, and 90 days",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Report data updates"
+    },
+    {
+      "id": "WEB-061",
+      "prefix": "WEB",
+      "module": "Reports",
+      "title": "Download CSV button exports valid diawell-report CSV file",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "CSV blob downloaded"
+    },
+    {
+      "id": "WEB-062",
+      "prefix": "WEB",
+      "module": "Reports",
+      "title": "Print / PDF button invokes window.print with print:hidden nav",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Nav & dock hidden in print"
+    },
+    {
+      "id": "WEB-063",
+      "prefix": "WEB",
+      "module": "Reports",
+      "title": "Patient Vitals card calculates BMI from height_cm & weight_kg",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Accurate BMI kg/m2"
+    },
+    {
+      "id": "WEB-064",
+      "prefix": "WEB",
+      "module": "Reports",
+      "title": "Glucose Log table formats status badges accurately",
+      "testType": "Regression",
+      "priority": "P1",
+      "expected": "Badges match thresholds"
+    },
+    {
+      "id": "WEB-065",
+      "prefix": "WEB",
+      "module": "Reports",
+      "title": "Diet Log table maps Calories to kcal and Carbs to grams",
+      "testType": "Regression",
+      "priority": "P0",
+      "expected": "Columns aligned properly"
+    },
+    {
+      "id": "WEB-066",
+      "prefix": "WEB",
+      "module": "Reports",
+      "title": "Clinical Assessment & ML Insights renders Risk & 7-day forecast",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "RF confidence & eHbA1c shown"
+    },
+    {
+      "id": "WEB-067",
+      "prefix": "WEB",
+      "module": "Reports",
+      "title": "ML Insights renders all 4 feature summary cards with 2 points each",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "4 cards with 2 bullets"
+    },
+    {
+      "id": "WEB-068",
+      "prefix": "WEB",
+      "module": "Reports",
+      "title": "ML Insights fallback renders even when backend omits ml_insights",
+      "testType": "Reliability",
+      "priority": "P1",
+      "expected": "Fallback 4 cards shown"
+    },
+    {
+      "id": "WEB-069",
+      "prefix": "WEB",
+      "module": "AI Chat",
+      "title": "Assistant page renders conversation thread and input box",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "Chat UI ready"
+    },
+    {
+      "id": "WEB-070",
+      "prefix": "WEB",
+      "module": "AI Chat",
+      "title": "Message thread scrolls naturally without 60vh container trap",
+      "testType": "Regression",
+      "priority": "P0",
+      "expected": "Full page scrolls smoothly"
+    },
+    {
+      "id": "WEB-071",
+      "prefix": "WEB",
+      "module": "AI Chat",
+      "title": "Submitting prompt displays streamed DIVA AI response",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Markdown bold formatted"
+    },
+    {
+      "id": "WEB-072",
+      "prefix": "WEB",
+      "module": "AI Chat",
+      "title": "Quick prompt chip populates input and sends query",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "Assistant responds"
+    },
+    {
+      "id": "WEB-073",
+      "prefix": "WEB",
+      "module": "AI Chat",
+      "title": "Reset chat clears conversation history cleanly",
+      "testType": "State Transition",
+      "priority": "P2",
+      "expected": "Initial greeting restored"
+    },
+    {
+      "id": "WEB-074",
+      "prefix": "WEB",
+      "module": "Profile",
+      "title": "Edit Profile updates age, height, weight, and target glucose",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Profile persisted"
+    },
+    {
+      "id": "WEB-075",
+      "prefix": "WEB",
+      "module": "Profile",
+      "title": "Food Preferences saves dietary style and allergy exclusions",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Preferences saved"
+    },
+    {
+      "id": "WEB-076",
+      "prefix": "WEB",
+      "module": "Profile",
+      "title": "Health Preferences setup saves health focus and activity level",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Setup saved"
+    },
+    {
+      "id": "WEB-077",
+      "prefix": "WEB",
+      "module": "Settings",
+      "title": "Notification Prefs toggles weekly report and med alerts",
+      "testType": "Positive",
+      "priority": "P2",
+      "expected": "Toggles persisted"
+    },
+    {
+      "id": "WEB-078",
+      "prefix": "WEB",
+      "module": "Settings",
+      "title": "Change Password validates current and new passwords",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Password updated"
+    },
+    {
+      "id": "WEB-079",
+      "prefix": "WEB",
+      "module": "Settings",
+      "title": "Privacy & Security page loads clinical data policy details",
+      "testType": "Sanity",
+      "priority": "P3",
+      "expected": "Content readable"
+    },
+    {
+      "id": "WEB-080",
+      "prefix": "WEB",
+      "module": "Settings",
+      "title": "Delete Account modal requires confirmation before submission",
+      "testType": "Negative",
+      "priority": "P1",
+      "expected": "Accidental delete blocked"
+    },
+    {
+      "id": "WEB-081",
+      "prefix": "WEB",
+      "module": "Settings",
+      "title": "Notifications page lists unread alerts and marks them read",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "Badge count clears"
+    },
+    {
+      "id": "WEB-082",
+      "prefix": "WEB",
+      "module": "Settings",
+      "title": "Quick Jump Ctrl+K search modal navigates to selected route",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "Route jumps cleanly"
+    },
+    {
+      "id": "AND-001",
+      "prefix": "AND",
+      "module": "Auth",
+      "title": "SplashScreen checks saved session and routes appropriately",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "Navigates to Home or Login"
+    },
+    {
+      "id": "AND-002",
+      "prefix": "AND",
+      "module": "Auth",
+      "title": "LoginScreen authenticates valid patient credentials via Retrofit",
+      "testType": "E2E",
+      "priority": "P0",
+      "expected": "Opens HomeScreen"
+    },
+    {
+      "id": "AND-003",
+      "prefix": "AND",
+      "module": "Auth",
+      "title": "LoginScreen shows error Snackbar on wrong password",
+      "testType": "Negative",
+      "priority": "P0",
+      "expected": "Stays on LoginScreen"
+    },
+    {
+      "id": "AND-004",
+      "prefix": "AND",
+      "module": "Auth",
+      "title": "SignUpScreen registers new synthetic patient and starts onboarding",
+      "testType": "E2E",
+      "priority": "P1",
+      "expected": "Account created"
+    },
+    {
+      "id": "AND-005",
+      "prefix": "AND",
+      "module": "Auth",
+      "title": "ForgotPasswordScreen dispatches reset code for valid email",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Confirmation state shown"
+    },
+    {
+      "id": "AND-006",
+      "prefix": "AND",
+      "module": "Auth",
+      "title": "AppLockScreen verifies biometric/PIN before revealing dashboard",
+      "testType": "State Transition",
+      "priority": "P1",
+      "expected": "Unlocks on valid PIN"
+    },
+    {
+      "id": "AND-007",
+      "prefix": "AND",
+      "module": "UI Theme",
+      "title": "DiaWellAmbientBackground renders smooth light/dark gradient without shimmer flicker",
+      "testType": "Regression",
+      "priority": "P0",
+      "expected": "Zero diagonal brightness sweep"
+    },
+    {
+      "id": "AND-008",
+      "prefix": "AND",
+      "module": "Home",
+      "title": "HomeScreen displays personalized greeting and patient target badge",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "Name & target rendered"
+    },
+    {
+      "id": "AND-009",
+      "prefix": "AND",
+      "module": "Home",
+      "title": "Streak badge opens 7-day Streak Dialog (Day 1 through Day 7)",
+      "testType": "Regression",
+      "priority": "P0",
+      "expected": "7 circles Day 1..Day 7"
+    },
+    {
+      "id": "AND-010",
+      "prefix": "AND",
+      "module": "Home",
+      "title": "Health Metrics grid shows Glucose, Nutrition, Meds, Weekly Report",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "4 cards visible"
+    },
+    {
+      "id": "AND-011",
+      "prefix": "AND",
+      "module": "Home",
+      "title": "Weekly Report metric displays Mon-Sun logged days (X/7 Days)",
+      "testType": "Regression",
+      "priority": "P0",
+      "expected": "Accurate ISO week count"
+    },
+    {
+      "id": "AND-012",
+      "prefix": "AND",
+      "module": "Home",
+      "title": "Today Routine card highlights completed vs pending daily items",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Checkmarks accurate"
+    },
+    {
+      "id": "AND-013",
+      "prefix": "AND",
+      "module": "Home",
+      "title": "Pull-to-refresh reloads HomeViewModel from dashboard.php",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Fresh data populated"
+    },
+    {
+      "id": "AND-014",
+      "prefix": "AND",
+      "module": "Home",
+      "title": "Bottom navigation bar switches Home, Diet, AI, Meds, Reports",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "All 5 tabs navigate"
+    },
+    {
+      "id": "AND-015",
+      "prefix": "AND",
+      "module": "Glucose",
+      "title": "LogGlucoseScreen logs fasting mg/dL reading to backend",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "Reading saved"
+    },
+    {
+      "id": "AND-016",
+      "prefix": "AND",
+      "module": "Glucose",
+      "title": "LogGlucoseScreen logs pre-meal and post-meal glucose readings",
+      "testType": "Equivalence",
+      "priority": "P1",
+      "expected": "Type saved accurately"
+    },
+    {
+      "id": "AND-017",
+      "prefix": "AND",
+      "module": "Glucose",
+      "title": "GlucoseHistoryScreen lists chronological readings with status color",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Sorted newest first"
+    },
+    {
+      "id": "AND-018",
+      "prefix": "AND",
+      "module": "Glucose",
+      "title": "GlucoseHistoryScreen triggers alert tip when reading > 180 mg/dL",
+      "testType": "Decision Table",
+      "priority": "P1",
+      "expected": "High glucose warning shown"
+    },
+    {
+      "id": "AND-019",
+      "prefix": "AND",
+      "module": "Glucose",
+      "title": "GlucoseHistoryScreen triggers hypo guidance when reading < 70 mg/dL",
+      "testType": "Decision Table",
+      "priority": "P0",
+      "expected": "15g fast-carbs prompt shown"
+    },
+    {
+      "id": "AND-020",
+      "prefix": "AND",
+      "module": "Diet",
+      "title": "DailyDietPlanScreen loads AI food recommendations from backend",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Meals rendered"
+    },
+    {
+      "id": "AND-021",
+      "prefix": "AND",
+      "module": "Diet",
+      "title": "Diet filter chips switch between Diabetic Balanced and Low Carb",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "List updates cleanly"
+    },
+    {
+      "id": "AND-022",
+      "prefix": "AND",
+      "module": "Diet",
+      "title": "SnapFoodCameraOverlay captures plate photo and invokes analyzer",
+      "testType": "E2E",
+      "priority": "P0",
+      "expected": "Opens MealNutritionBreakdownSheet"
+    },
+    {
+      "id": "AND-023",
+      "prefix": "AND",
+      "module": "Diet",
+      "title": "Pre-Meal image resizer compresses photo below Ollama token limit",
+      "testType": "Performance",
+      "priority": "P0",
+      "expected": "Zero 4096-token HTTP 400"
+    },
+    {
+      "id": "AND-024",
+      "prefix": "AND",
+      "module": "Diet",
+      "title": "MealNutritionBreakdownSheet renders Pre-Meal Spike card above Calories card",
+      "testType": "Regression",
+      "priority": "P0",
+      "expected": "Prominent top placement"
+    },
+    {
+      "id": "AND-025",
+      "prefix": "AND",
+      "module": "Diet",
+      "title": "Pre-Meal Spike card shows Eat As-Is Peak vs After Walk Peak",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Two peak boxes displayed"
+    },
+    {
+      "id": "AND-026",
+      "prefix": "AND",
+      "module": "Diet",
+      "title": "Pre-Meal Spike card displays Risk Tier badge (Controlled/Moderate/High)",
+      "testType": "Decision Table",
+      "priority": "P1",
+      "expected": "Color badge matches peak"
+    },
+    {
+      "id": "AND-027",
+      "prefix": "AND",
+      "module": "Diet",
+      "title": "Pre-Meal Spike card renders Smart Pairing suggestion box",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Indian pairing advice shown"
+    },
+    {
+      "id": "AND-028",
+      "prefix": "AND",
+      "module": "Diet",
+      "title": "Pre-Meal Spike card shows Start X min Walk button when walk > 0",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Button label matches RF mins"
+    },
+    {
+      "id": "AND-029",
+      "prefix": "AND",
+      "module": "Diet",
+      "title": "Clicking Start X min Walk auto-logs meal & opens ActivityTrackingScreen",
+      "testType": "E2E",
+      "priority": "P0",
+      "expected": "Meal logged + navigated"
+    },
+    {
+      "id": "AND-030",
+      "prefix": "AND",
+      "module": "Diet",
+      "title": "PreMealSpikeDialog warms up model and shows Food Not Found on 422",
+      "testType": "Negative",
+      "priority": "P0",
+      "expected": "Amber warning card displayed"
+    },
+    {
+      "id": "AND-031",
+      "prefix": "AND",
+      "module": "Diet",
+      "title": "Serving stepper recalculates calories, carbs, and spike projection",
+      "testType": "State Transition",
+      "priority": "P1",
+      "expected": "Values scale dynamically"
+    },
+    {
+      "id": "AND-032",
+      "prefix": "AND",
+      "module": "Diet",
+      "title": "FoodLogScreen Add Food dialog adds manual meal entry cleanly",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "Meal added to daily log"
+    },
+    {
+      "id": "AND-033",
+      "prefix": "AND",
+      "module": "Diet",
+      "title": "ExploreFoodScreen searches Indian nutrition items and opens details",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Details screen shows macros"
+    },
+    {
+      "id": "AND-034",
+      "prefix": "AND",
+      "module": "Diet",
+      "title": "FoodDetailsScreen logs selected item to active meal category",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Logged toast shown"
+    },
+    {
+      "id": "AND-035",
+      "prefix": "AND",
+      "module": "Meds",
+      "title": "MedicationsScreen displays scheduled doses grouped by status",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "Medications listed"
+    },
+    {
+      "id": "AND-036",
+      "prefix": "AND",
+      "module": "Meds",
+      "title": "SetMedicationReminderScreen creates medication + AlarmManager schedule",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "Saved & alarm scheduled"
+    },
+    {
+      "id": "AND-037",
+      "prefix": "AND",
+      "module": "Meds",
+      "title": "Tapping Taken updates med status via meds/update_status.php",
+      "testType": "State Transition",
+      "priority": "P0",
+      "expected": "Adherence % updates"
+    },
+    {
+      "id": "AND-038",
+      "prefix": "AND",
+      "module": "Meds",
+      "title": "Tapping Skipped marks dose Skipped in database",
+      "testType": "State Transition",
+      "priority": "P1",
+      "expected": "Status badge changes"
+    },
+    {
+      "id": "AND-039",
+      "prefix": "AND",
+      "module": "Meds",
+      "title": "MedAlarmActivity wakes screen with Snooze and Taken actions",
+      "testType": "System",
+      "priority": "P1",
+      "expected": "Alarm ring & action work"
+    },
+    {
+      "id": "AND-040",
+      "prefix": "AND",
+      "module": "Meds",
+      "title": "Deleting a medication removes it cleanly from the list",
+      "testType": "Positive",
+      "priority": "P2",
+      "expected": "List updates without crash"
+    },
+    {
+      "id": "AND-041",
+      "prefix": "AND",
+      "module": "Activity",
+      "title": "ActivityTrackingScreen initializes Goal from WalkPresetBridge preset",
+      "testType": "Regression",
+      "priority": "P0",
+      "expected": "Shows Goal: 45 mins if 45m"
+    },
+    {
+      "id": "AND-042",
+      "prefix": "AND",
+      "module": "Activity",
+      "title": "ActivityTrackingScreen starts timer automatically from Snap Food",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "isTrackingActive = true"
+    },
+    {
+      "id": "AND-043",
+      "prefix": "AND",
+      "module": "Activity",
+      "title": "ActivityTimerManager continues ticking when user leaves screen",
+      "testType": "State Transition",
+      "priority": "P0",
+      "expected": "Elapsed time preserved"
+    },
+    {
+      "id": "AND-044",
+      "prefix": "AND",
+      "module": "Activity",
+      "title": "ActivityTimerManager survives full app kill via SharedPreferences",
+      "testType": "Reliability",
+      "priority": "P0",
+      "expected": "Resumes exact elapsed secs"
+    },
+    {
+      "id": "AND-045",
+      "prefix": "AND",
+      "module": "Activity",
+      "title": "Live notification displays Walking • Active (never Walking • Running)",
+      "testType": "Regression",
+      "priority": "P0",
+      "expected": "Correct activity title"
+    },
+    {
+      "id": "AND-046",
+      "prefix": "AND",
+      "module": "Activity",
+      "title": "Notification uses Android Chronometer to tick live every second",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Chronometer ticks live"
+    },
+    {
+      "id": "AND-047",
+      "prefix": "AND",
+      "module": "Activity",
+      "title": "Pause button pauses both screen timer and notification chronometer",
+      "testType": "State Transition",
+      "priority": "P1",
+      "expected": "Shows Walking • Paused"
+    },
+    {
+      "id": "AND-048",
+      "prefix": "AND",
+      "module": "Activity",
+      "title": "Stop/Complete logs workout to activity/log.php and clears notification",
+      "testType": "E2E",
+      "priority": "P0",
+      "expected": "Workout saved + notif cleared"
+    },
+    {
+      "id": "AND-049",
+      "prefix": "AND",
+      "module": "Activity",
+      "title": "Step sensor counter increments liveSteps on accelerometer step",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "Steps counter updates"
+    },
+    {
+      "id": "AND-050",
+      "prefix": "AND",
+      "module": "Activity",
+      "title": "CyclingScreen tracks cycling speed/calories independently",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "Cycling metrics saved"
+    },
+    {
+      "id": "AND-051",
+      "prefix": "AND",
+      "module": "Activity",
+      "title": "ActivityHistoryScreen lists logged workouts with MET and kcal",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "History rows match DB"
+    },
+    {
+      "id": "AND-052",
+      "prefix": "AND",
+      "module": "Reports",
+      "title": "WeeklyReportScreen top bar and calendar bar align evenly",
+      "testType": "Smoke",
+      "priority": "P1",
+      "expected": "Zero text clipping"
+    },
+    {
+      "id": "AND-053",
+      "prefix": "AND",
+      "module": "Reports",
+      "title": "WeeklyReportScreen displays Monday-Sunday week label from API",
+      "testType": "Regression",
+      "priority": "P0",
+      "expected": "Mon-Sun date label"
+    },
+    {
+      "id": "AND-054",
+      "prefix": "AND",
+      "module": "Reports",
+      "title": "WeeklyReportScreen PDF icon opens Clinical Export preview",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Navigates to report preview"
+    },
+    {
+      "id": "AND-055",
+      "prefix": "AND",
+      "module": "Reports",
+      "title": "ClinicalReportGenerator generates multi-page A4 PdfDocument",
+      "testType": "E2E",
+      "priority": "P0",
+      "expected": "Valid PDF created"
+    },
+    {
+      "id": "AND-056",
+      "prefix": "AND",
+      "module": "Reports",
+      "title": "Generated PDF renders Patient Identification & BMI accurately",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Vitals block complete"
+    },
+    {
+      "id": "AND-057",
+      "prefix": "AND",
+      "module": "Reports",
+      "title": "Generated PDF renders 4 KPI summary boxes on page 1",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Avg, eHbA1c, Adherence, Diet"
+    },
+    {
+      "id": "AND-058",
+      "prefix": "AND",
+      "module": "Reports",
+      "title": "Generated PDF renders 4 log tables across paginated pages",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Headers & rows do not clip"
+    },
+    {
+      "id": "AND-059",
+      "prefix": "AND",
+      "module": "Reports",
+      "title": "Generated PDF renders Clinical Assessment & ML Insights with 4 domains",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Glucose/Meds/Diet/Activity points"
+    },
+    {
+      "id": "AND-060",
+      "prefix": "AND",
+      "module": "Reports",
+      "title": "Generated PDF excludes Signed by DIVA text line",
+      "testType": "Regression",
+      "priority": "P0",
+      "expected": "Signed by DIVA removed"
+    },
+    {
+      "id": "AND-061",
+      "prefix": "AND",
+      "module": "Reports",
+      "title": "PdfRenderer generates crisp bitmap preview in-app",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Pages scrollable in preview"
+    },
+    {
+      "id": "AND-062",
+      "prefix": "AND",
+      "module": "Reports",
+      "title": "Save PDF writes file to Downloads via MediaStore",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "File saved toast shown"
+    },
+    {
+      "id": "AND-063",
+      "prefix": "AND",
+      "module": "Reports",
+      "title": "Share PDF launches FileProvider system share sheet cleanly",
+      "testType": "System",
+      "priority": "P2",
+      "expected": "Share intent opens"
+    },
+    {
+      "id": "AND-064",
+      "prefix": "AND",
+      "module": "Reports",
+      "title": "Print PDF launches Android PrintManager PrintDocumentAdapter",
+      "testType": "System",
+      "priority": "P2",
+      "expected": "Print spooler opens"
+    },
+    {
+      "id": "AND-065",
+      "prefix": "AND",
+      "module": "AI Chat",
+      "title": "AiChatbotScreen opens streaming SSE connection to DIVA AI",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Tokens stream progressively"
+    },
+    {
+      "id": "AND-066",
+      "prefix": "AND",
+      "module": "AI Chat",
+      "title": "SiriVoiceOverlay recognizes voice command and logs reading hands-free",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Voice note logged"
+    },
+    {
+      "id": "AND-067",
+      "prefix": "AND",
+      "module": "AI Chat",
+      "title": "Suggested quick chips send prefilled diabetes care prompts",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "Relevant answer returned"
+    },
+    {
+      "id": "AND-068",
+      "prefix": "AND",
+      "module": "Profile",
+      "title": "PatientProfileScreen loads vitals, diabetes type, and target range",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "Profile fields populated"
+    },
+    {
+      "id": "AND-069",
+      "prefix": "AND",
+      "module": "Profile",
+      "title": "HealthPreferencesScreen updates allergies and dietary preference",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Preferences persisted"
+    },
+    {
+      "id": "AND-070",
+      "prefix": "AND",
+      "module": "Profile",
+      "title": "Profile picture upload sends multipart image to update_profile_pic.php",
+      "testType": "Positive",
+      "priority": "P2",
+      "expected": "Avatar updates"
+    },
+    {
+      "id": "AND-071",
+      "prefix": "AND",
+      "module": "Settings",
+      "title": "NotificationsScreen lists alerts and marks all read",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "Unread indicators cleared"
+    },
+    {
+      "id": "AND-072",
+      "prefix": "AND",
+      "module": "Settings",
+      "title": "FirebaseMessagingService stores device token via save_fcm_token.php",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Token registered"
+    },
+    {
+      "id": "AND-073",
+      "prefix": "AND",
+      "module": "Settings",
+      "title": "LogoutConfirmationDialog clears token/prefs and returns to Login",
+      "testType": "Regression",
+      "priority": "P0",
+      "expected": "Session wiped cleanly"
+    },
+    {
+      "id": "AND-074",
+      "prefix": "AND",
+      "module": "Onboarding",
+      "title": "FoodOnboardingScreen animates smoothly without background shimmer flicker",
+      "testType": "Regression",
+      "priority": "P1",
+      "expected": "Stable contrast"
+    },
+    {
+      "id": "AND-075",
+      "prefix": "AND",
+      "module": "Onboarding",
+      "title": "MedicationOnboardingScreen persists onboarding flags",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "Progresses cleanly"
+    },
+    {
+      "id": "AND-076",
+      "prefix": "AND",
+      "module": "Onboarding",
+      "title": "ProgressOnboardingScreen completes onboarding to HomeScreen",
+      "testType": "E2E",
+      "priority": "P1",
+      "expected": "Reaches dashboard"
+    },
+    {
+      "id": "AND-077",
+      "prefix": "AND",
+      "module": "Resilience",
+      "title": "Nullable Gson fields prevent crash when ml_insights is null",
+      "testType": "Negative",
+      "priority": "P0",
+      "expected": "Fallback insights render"
+    },
+    {
+      "id": "AND-078",
+      "prefix": "AND",
+      "module": "Resilience",
+      "title": "Network timeout displays friendly retry banner instead of crash",
+      "testType": "Negative",
+      "priority": "P0",
+      "expected": "App stays responsive"
+    },
+    {
+      "id": "AND-079",
+      "prefix": "AND",
+      "module": "Resilience",
+      "title": "Rotating screen keeps ViewModel StateFlow state intact",
+      "testType": "Non-Functional",
+      "priority": "P2",
+      "expected": "No data loss on rotation"
+    },
+    {
+      "id": "AND-080",
+      "prefix": "AND",
+      "module": "Resilience",
+      "title": "Cold start app restore restores active workout timer accurately",
+      "testType": "Reliability",
+      "priority": "P0",
+      "expected": "Timer matches wall clock"
+    },
+    {
+      "id": "AND-081",
+      "prefix": "AND",
+      "module": "Resilience",
+      "title": "Dark/Light theme switch updates AppTheme.colors across all cards",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Zero unreadable contrast"
+    },
+    {
+      "id": "AND-082",
+      "prefix": "AND",
+      "module": "Resilience",
+      "title": "Offline PDF export fallback generates 4-domain insights safely",
+      "testType": "Reliability",
+      "priority": "P1",
+      "expected": "Never blank insights"
+    },
+    {
+      "id": "API-001",
+      "prefix": "API",
+      "module": "Auth",
+      "title": "POST auth/login.php returns 200 and user payload for valid credentials",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-002",
+      "prefix": "API",
+      "module": "Auth",
+      "title": "POST auth/login.php returns 401/false for wrong password",
+      "testType": "Negative",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-003",
+      "prefix": "API",
+      "module": "Auth",
+      "title": "POST auth/login.php returns 400 when email or password is missing",
+      "testType": "Validation",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-004",
+      "prefix": "API",
+      "module": "Auth",
+      "title": "POST auth/signup.php creates synthetic account with unique email",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-005",
+      "prefix": "API",
+      "module": "Auth",
+      "title": "POST auth/signup.php rejects duplicate email registration",
+      "testType": "Negative",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-006",
+      "prefix": "API",
+      "module": "Auth",
+      "title": "POST auth/forgotpassword.php handles registered email gracefully",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-007",
+      "prefix": "API",
+      "module": "Auth",
+      "title": "POST auth/logout.php invalidates active session cleanly",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-008",
+      "prefix": "API",
+      "module": "Auth",
+      "title": "GET auth/myprofile.php returns profile JSON for valid user_id",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-009",
+      "prefix": "API",
+      "module": "Profile",
+      "title": "POST auth/patientdetails.php saves age, height_cm, weight_kg, diabetes_type",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-010",
+      "prefix": "API",
+      "module": "Profile",
+      "title": "POST profile/editprofile.php updates target_glucose_mg_dl",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-011",
+      "prefix": "API",
+      "module": "Profile",
+      "title": "POST profile/healthpreferences.php saves allergies and activity_level",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-012",
+      "prefix": "API",
+      "module": "Profile",
+      "title": "POST profile/foodpreferences.php saves preferred_diet and foods_to_avoid",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-013",
+      "prefix": "API",
+      "module": "Profile",
+      "title": "GET profile/getprofile.php returns 401 when user_id omitted",
+      "testType": "Negative",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-014",
+      "prefix": "API",
+      "module": "Home",
+      "title": "GET home/dashboard.php returns glucose, nutrition, meds, and weekly progress",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-015",
+      "prefix": "API",
+      "module": "Home",
+      "title": "GET home/dashboard.php calculates weekly_progress strictly within Mon-Sun",
+      "testType": "Regression",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-016",
+      "prefix": "API",
+      "module": "Home",
+      "title": "GET home/dashboard.php returns 401 when unauthenticated",
+      "testType": "Negative",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-017",
+      "prefix": "API",
+      "module": "Home",
+      "title": "GET home/dashboard.php generates hypo AI tip when glucose < 70",
+      "testType": "Decision Table",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-018",
+      "prefix": "API",
+      "module": "Home",
+      "title": "GET home/dashboard.php generates elevated AI tip when glucose > 180",
+      "testType": "Decision Table",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-019",
+      "prefix": "API",
+      "module": "Glucose",
+      "title": "POST glucose/log.php inserts valid reading and returns 200/201",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-020",
+      "prefix": "API",
+      "module": "Glucose",
+      "title": "POST glucose/log.php accepts Fasting, Before Meal, Post-Meal, Random",
+      "testType": "Equivalence",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-021",
+      "prefix": "API",
+      "module": "Glucose",
+      "title": "GET glucose/history.php returns chronological readings for user_id",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-022",
+      "prefix": "API",
+      "module": "Glucose",
+      "title": "GET glucose/details.php returns single reading record by reading_id",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-023",
+      "prefix": "API",
+      "module": "Glucose",
+      "title": "POST glucose/log.php returns 405 on unsupported DELETE method",
+      "testType": "Negative",
+      "priority": "P2",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-024",
+      "prefix": "API",
+      "module": "Diet",
+      "title": "POST diet/log.php inserts meal calories, carbs_g, protein_g, fat_g, fiber_g",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-025",
+      "prefix": "API",
+      "module": "Diet",
+      "title": "GET diet/summary.php aggregates daily calories and macro totals",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-026",
+      "prefix": "API",
+      "module": "Diet",
+      "title": "GET diet/explore.php searches Indian food catalog accurately",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-027",
+      "prefix": "API",
+      "module": "Diet",
+      "title": "GET diet/details.php returns macro detail for food_id",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-028",
+      "prefix": "API",
+      "module": "Diet",
+      "title": "DELETE diet/log.php deletes specified log_id owned by user",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-029",
+      "prefix": "API",
+      "module": "Diet AI",
+      "title": "GET/POST ai/food_recommendations.php scores CSV dishes by glucose",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-030",
+      "prefix": "API",
+      "module": "Diet AI",
+      "title": "ai/food_recommendations.php returns hypoAlert when glucose < 70 mg/dL",
+      "testType": "Decision Table",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-031",
+      "prefix": "API",
+      "module": "Diet AI",
+      "title": "ai/food_recommendations.php excludes foods matching user allergies",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-032",
+      "prefix": "API",
+      "module": "Diet AI",
+      "title": "ai/food_recommendations.php returns 401 without user_id",
+      "testType": "Negative",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-033",
+      "prefix": "API",
+      "module": "PreMeal",
+      "title": "POST diet/pre_meal_warmup.php returns 200 JSON status",
+      "testType": "Smoke",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-034",
+      "prefix": "API",
+      "module": "PreMeal",
+      "title": "POST diet/pre_meal_scan.php returns 400 when image upload is missing",
+      "testType": "Negative",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-035",
+      "prefix": "API",
+      "module": "PreMeal",
+      "title": "POST diet/pre_meal_scan.php returns 405 for GET requests",
+      "testType": "Negative",
+      "priority": "P2",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-036",
+      "prefix": "API",
+      "module": "PreMeal",
+      "title": "POST diet/pre_meal_simulate.php merges JSON body and POST fields",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-037",
+      "prefix": "API",
+      "module": "PreMeal",
+      "title": "POST diet/pre_meal_simulate.php returns 422 when is_food is false",
+      "testType": "Decision Table",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-038",
+      "prefix": "API",
+      "module": "PreMeal",
+      "title": "POST diet/pre_meal_simulate.php returns 422 when food_items is Not Found",
+      "testType": "Decision Table",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-039",
+      "prefix": "API",
+      "module": "PreMeal",
+      "title": "POST diet/pre_meal_simulate.php returns 422 when all macros are 0",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-040",
+      "prefix": "API",
+      "module": "PreMeal",
+      "title": "POST diet/pre_meal_simulate.php returns debug_rf_inputs and walk_curve",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-041",
+      "prefix": "API",
+      "module": "PreMeal",
+      "title": "PreMealSpikePredictor returns 0 walk mins for balanced low-carb meal",
+      "testType": "Decision Table",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-042",
+      "prefix": "API",
+      "module": "PreMeal",
+      "title": "PreMealSpikePredictor sets needs_portion_swap_also for >90g carb meal",
+      "testType": "Decision Table",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-043",
+      "prefix": "API",
+      "module": "Meds",
+      "title": "GET meds/list.php returns patient prescribed regimens",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-044",
+      "prefix": "API",
+      "module": "Meds",
+      "title": "POST meds/add.php inserts medication schedule and meal_relation",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-045",
+      "prefix": "API",
+      "module": "Meds",
+      "title": "POST meds/update_status.php toggles status Taken/Skipped/Upcoming",
+      "testType": "State Transition",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-046",
+      "prefix": "API",
+      "module": "Meds",
+      "title": "DELETE meds/delete.php removes prescription cleanly",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-047",
+      "prefix": "API",
+      "module": "Meds",
+      "title": "GET meds/search.php returns matching medication entries",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-048",
+      "prefix": "API",
+      "module": "Activity",
+      "title": "POST activity/log.php saves activity_type, duration_mins, calories_burned",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-049",
+      "prefix": "API",
+      "module": "Activity",
+      "title": "GET activity/history.php returns chronological workout records",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-050",
+      "prefix": "API",
+      "module": "Activity",
+      "title": "GET activity/recommendations.php returns duration & MET recommendations",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-051",
+      "prefix": "API",
+      "module": "Reports",
+      "title": "GET reports/weekly.php enforces Monday-to-Sunday start_date/end_date",
+      "testType": "Regression",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-052",
+      "prefix": "API",
+      "module": "Reports",
+      "title": "GET reports/weekly.php returns ml_insights alongside chart_data",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-053",
+      "prefix": "API",
+      "module": "Reports",
+      "title": "GET reports/weekly.php returns 405 on POST method",
+      "testType": "Negative",
+      "priority": "P2",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-054",
+      "prefix": "API",
+      "module": "Reports",
+      "title": "GET reports/export_patient_report.php returns 7/30/90 day JSON payload",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-055",
+      "prefix": "API",
+      "module": "Reports",
+      "title": "GET reports/export_patient_report.php includes ml_insights.activity_insights (4 domains)",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-056",
+      "prefix": "API",
+      "module": "Reports",
+      "title": "GET reports/export_patient_report.php returns CSV when format=csv",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-057",
+      "prefix": "API",
+      "module": "Reports",
+      "title": "RandomForestPredictor.php executes 100 classifier + 100 regressor trees < 100ms",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-058",
+      "prefix": "API",
+      "module": "Reports",
+      "title": "RandomForestPredictor returns 2 bullet points per activity domain",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-059",
+      "prefix": "API",
+      "module": "Notifications",
+      "title": "GET notifications/list.php returns notifications array for user",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-060",
+      "prefix": "API",
+      "module": "Notifications",
+      "title": "POST notifications/mark_read.php marks notification as read",
+      "testType": "State Transition",
+      "priority": "P2",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-061",
+      "prefix": "API",
+      "module": "Notifications",
+      "title": "POST notifications/clear_all.php clears user notifications",
+      "testType": "Positive",
+      "priority": "P2",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-062",
+      "prefix": "API",
+      "module": "Notifications",
+      "title": "POST notifications/save_fcm_token.php persists Android FCM token",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-063",
+      "prefix": "API",
+      "module": "Settings",
+      "title": "GET/POST settings/notification_preferences.php reads & updates alert flags",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-064",
+      "prefix": "API",
+      "module": "Settings",
+      "title": "POST settings/change_password.php verifies old password before updating",
+      "testType": "Negative",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-065",
+      "prefix": "API",
+      "module": "Settings",
+      "title": "GET settings/export_records.php forwards unified export structure",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-066",
+      "prefix": "API",
+      "module": "Settings",
+      "title": "POST settings/reset_logs.php clears synthetic logs without dropping schema",
+      "testType": "Reliability",
+      "priority": "P2",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-067",
+      "prefix": "API",
+      "module": "Settings",
+      "title": "POST settings/delete_account.php requires valid password confirmation",
+      "testType": "Negative",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-068",
+      "prefix": "API",
+      "module": "CORS",
+      "title": "diet/pre_meal_simulate.php returns HTTP 200 and Access-Control headers on OPTIONS",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-069",
+      "prefix": "API",
+      "module": "CORS",
+      "title": "diet/pre_meal_scan.php returns HTTP 200 on OPTIONS preflight",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-070",
+      "prefix": "API",
+      "module": "CORS",
+      "title": "diet/pre_meal_warmup.php returns HTTP 200 on OPTIONS preflight",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-071",
+      "prefix": "API",
+      "module": "Errors",
+      "title": "All JSON endpoints return Content-Type application/json on 4xx errors",
+      "testType": "Sanity",
+      "priority": "P1",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "API-072",
+      "prefix": "API",
+      "module": "Errors",
+      "title": "No endpoint emits raw PHP fatal HTML stack traces to client JSON",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "Valid JSON & expected HTTP code"
+    },
+    {
+      "id": "DB-001",
+      "prefix": "DB",
+      "module": "Schema",
+      "title": "Isolated diawell_test database exists and does not touch diawell",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-002",
+      "prefix": "DB",
+      "module": "Schema",
+      "title": "All 12 core DiaWell tables exist in diawell_test schema",
+      "testType": "Smoke",
+      "priority": "P0",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-003",
+      "prefix": "DB",
+      "module": "Schema",
+      "title": "users table enforces primary key on id and required email column",
+      "testType": "Functional",
+      "priority": "P0",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-004",
+      "prefix": "DB",
+      "module": "Schema",
+      "title": "glucose_readings table stores glucose_value, reading_type, reading_date",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-005",
+      "prefix": "DB",
+      "module": "Schema",
+      "title": "food_logs table stores calories, carbs_g, protein_g, fat_g, fiber_g",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-006",
+      "prefix": "DB",
+      "module": "Schema",
+      "title": "medications table stores name, dosage, schedule_time, status",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-007",
+      "prefix": "DB",
+      "module": "Schema",
+      "title": "activity_logs table stores activity_type, duration_mins, calories_burned",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-008",
+      "prefix": "DB",
+      "module": "Schema",
+      "title": "health_preferences & food_preferences tables exist with user_id link",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-009",
+      "prefix": "DB",
+      "module": "Schema",
+      "title": "notifications & notification_preferences tables exist cleanly",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-010",
+      "prefix": "DB",
+      "module": "Schema",
+      "title": "user_fcm_tokens table exists for push notification registration",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-011",
+      "prefix": "DB",
+      "module": "CRUD",
+      "title": "Insert and select synthetic user record in diawell_test.users",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-012",
+      "prefix": "DB",
+      "module": "CRUD",
+      "title": "Insert and read synthetic glucose reading in diawell_test.glucose_readings",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-013",
+      "prefix": "DB",
+      "module": "CRUD",
+      "title": "Insert and read synthetic food log in diawell_test.food_logs",
+      "testType": "Positive",
+      "priority": "P0",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-014",
+      "prefix": "DB",
+      "module": "CRUD",
+      "title": "Insert, update Taken->Skipped, and delete in diawell_test.medications",
+      "testType": "State Transition",
+      "priority": "P0",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-015",
+      "prefix": "DB",
+      "module": "CRUD",
+      "title": "Insert and aggregate minutes in diawell_test.activity_logs",
+      "testType": "Positive",
+      "priority": "P1",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-016",
+      "prefix": "DB",
+      "module": "Queries",
+      "title": "SQL UNION weekly progress query counts distinct days Mon-Sun accurately",
+      "testType": "Regression",
+      "priority": "P0",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-017",
+      "prefix": "DB",
+      "module": "Queries",
+      "title": "SQL UNION avoids double-counting day with both glucose & food logs",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-018",
+      "prefix": "DB",
+      "module": "Queries",
+      "title": "Latest 4-hour baseline_glucose query orders DESC by date, time, id",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-019",
+      "prefix": "DB",
+      "module": "Queries",
+      "title": "ADAG eHbA1c SQL/PHP computation matches (avg + 46.7) / 28.7",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-020",
+      "prefix": "DB",
+      "module": "Queries",
+      "title": "BMI computation matches weight_kg / (height_cm / 100)^2",
+      "testType": "Functional",
+      "priority": "P1",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-021",
+      "prefix": "DB",
+      "module": "Integrity",
+      "title": "Seed script clones schema cleanly without copying production PII",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-022",
+      "prefix": "DB",
+      "module": "Integrity",
+      "title": "Cleanup script truncates all 12 tables in diawell_test cleanly",
+      "testType": "Reliability",
+      "priority": "P0",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-023",
+      "prefix": "DB",
+      "module": "Integrity",
+      "title": "Re-seeding diawell_test is idempotent across repeated runs",
+      "testType": "Regression",
+      "priority": "P0",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-024",
+      "prefix": "DB",
+      "module": "Integrity",
+      "title": "UTF-8 / utf8mb4 stores special characters and emoji dish names cleanly",
+      "testType": "Functional",
+      "priority": "P2",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-025",
+      "prefix": "DB",
+      "module": "Integrity",
+      "title": "Date range filter BETWEEN start AND end excludes out-of-window logs",
+      "testType": "Boundary",
+      "priority": "P1",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "DB-026",
+      "prefix": "DB",
+      "module": "Integrity",
+      "title": "Zero orphaned user preferences exist after cleanup script runs",
+      "testType": "Sanity",
+      "priority": "P2",
+      "expected": "DB state verified"
+    },
+    {
+      "id": "INT-001",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Android login profile matches Web profile for same synthetic user",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-002",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Glucose logged via API appears on Web LogGlucose history & Android History",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-003",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Food logged via API appears in Web FoodLogPage and Dashboard Nutrition card",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-004",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Meal logged via Android Snap Food updates Dashboard total calories immediately",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-005",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Med status updated to Taken updates adherence % in Weekly Report across Web & Android",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-006",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Workout logged on Web ActivityPage increments Workouts KPI on Dashboard",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-007",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Weekly Report API Mon-Sun range matches Android WeeklyReportScreen header",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-008",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Export report JSON ml_insights matches Android PDF Clinical Assessment block",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-009",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Export report JSON ml_insights matches Web ExportRecordsPage 4-card grid",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-010",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Pre-Meal Simulator baseline_glucose pulls latest 4h reading logged via glucose/log.php",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-011",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Pre-Meal Simulator med_taken flips to 1 when medication marked Taken",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-012",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Pre-Meal Simulator bmi pulls updated height/weight from profile/editprofile.php",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-013",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Web Snap Food & Spike Check submits exact same payload shape as Android",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-014",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Web Start Walk button URL params synchronize with ActivityPage timer & duration",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-015",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Target glucose change in Profile updates In-Target % across Weekly & Export reports",
+      "testType": "Integration",
+      "priority": "P0",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-016",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Allergy added in Food Preferences filters dish out of ai/food_recommendations.php",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-017",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Low-carb preference boosts low-carb dishes in recommendations for both clients",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-018",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Hypo reading (<70) triggers Hypo Rescue alert in both Dashboard and Diet AI",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-019",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Notification marked read in Web disappears from unread badge count",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-020",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "FCM token saved via API persists in user_fcm_tokens table",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-021",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "7/30/90 day report filter updates record counts consistently across summary & tables",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-022",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "CSV export endpoint row count matches JSON glucose_readings array length",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-023",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Pre-meal simulator walk_curve decreases monotonically from 0 to 60 mins",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-024",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Pre-meal heavy carb meal triggers needs_portion_swap_also + swap peak consistently",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-025",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Dashboard streak query includes both glucose_readings and food_logs sources",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-026",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "RandomForestPredictor produces identical output for identical 9-feature input",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-027",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "PreMealSpikePredictor produces identical output for identical 8-feature input",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-028",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Web ExportRecordsPage client fallback matches PHP RF risk tier classification",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-029",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Android ClinicalReportGenerator fallback matches PHP RF risk tier classification",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "INT-030",
+      "prefix": "INT",
+      "module": "Integration",
+      "title": "Account deletion or reset_logs clears telemetry consistently across all views",
+      "testType": "Integration",
+      "priority": "P1",
+      "expected": "Consistent across Web/Android/PHP/DB"
+    },
+    {
+      "id": "VAL-001",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Glucose minimum boundary 20 mg/dL accepted or bounded safely",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-002",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Glucose low threshold boundary 69 mg/dL classified Low",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-003",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Glucose low-normal boundary 70 mg/dL classified In Target",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-004",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Glucose upper-normal boundary 130 mg/dL classified In Target",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-005",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Glucose elevated lower boundary 131 mg/dL classified Elevated",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-006",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Glucose elevated upper boundary 180 mg/dL classified Elevated",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-007",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Glucose high spike boundary 181 mg/dL classified High",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-008",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Glucose extreme upper input (999 mg/dL) rejected or safely clamped",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-009",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Negative glucose (-10 mg/dL) rejected with validation error",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-010",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Zero glucose (0 mg/dL) rejected cleanly",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-011",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Non-numeric glucose string (\"abc\") rejected with 400 error",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-012",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Pre-meal net_carbs_g = 0 with empty protein/fat rejected with HTTP 422",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-013",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Pre-meal net_carbs_g = 0.1g minimum accepted by Random Forest",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-014",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Pre-meal net_carbs_g = 300g upper carb boundary handled without NaN",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-015",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Pre-meal gi_tier clamped strictly within [1, 3] for out-of-range 0 or 9",
+      "testType": "Boundary",
+      "priority": "P0",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-016",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Pre-meal negative protein_g or fat_g handled without server crash",
+      "testType": "Boundary",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-017",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Image resize boundary: 4000x3000px image scaled cleanly <= 640px",
+      "testType": "Boundary",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-018",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Image resize boundary: tiny 100x100px image preserved without distortion",
+      "testType": "Boundary",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-019",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Workout duration boundary: 1 minute accepted",
+      "testType": "Validation",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-020",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Workout duration boundary: 0 minutes rejected",
+      "testType": "Validation",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-021",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Workout duration negative (-5 mins) rejected",
+      "testType": "Validation",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-022",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "BMI edge case: height_cm = 0 falls back safely to 24.0 without div-by-zero",
+      "testType": "Validation",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-023",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Weight_kg = 0 falls back safely to 65.0 in walk calorie estimator",
+      "testType": "Validation",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-024",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Empty email string on Login returns 400 validation message",
+      "testType": "Validation",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-025",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Malformed email (\"invalid-at-sign\") blocked on SignUp",
+      "testType": "Validation",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-026",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Short password (<6 chars) rejected on SignUp/ChangePassword",
+      "testType": "Validation",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-027",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Maximum length notes field (1000 chars) truncated/stored safely",
+      "testType": "Validation",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-028",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "XSS script payload in food_name escaped safely on Web report",
+      "testType": "Validation",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-029",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Quotes & commas in glucose notes escaped properly in CSV export",
+      "testType": "Validation",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-030",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Invalid date format in weekly.php end_date falls back safely",
+      "testType": "Validation",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-031",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Non-integer user_id (\"abc\") rejected cleanly with 401/400",
+      "testType": "Validation",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "VAL-032",
+      "prefix": "VAL",
+      "module": "Validation",
+      "title": "Empty multipart image file rejected cleanly with 400",
+      "testType": "Validation",
+      "priority": "P1",
+      "expected": "Safe validation / boundary handling"
+    },
+    {
+      "id": "AUTH-001",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Unauthenticated GET home/dashboard.php denied with 401",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-002",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Unauthenticated GET reports/weekly.php denied with 401",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-003",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Unauthenticated GET reports/export_patient_report.php denied with 401",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-004",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Unauthenticated POST glucose/log.php denied with 401",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-005",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Unauthenticated POST diet/log.php denied with 401",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-006",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Unauthenticated POST diet/pre_meal_simulate.php denied with 401",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-007",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Unauthenticated POST meds/add.php denied with 401",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-008",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Unauthenticated POST activity/log.php denied with 401",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-009",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Unauthenticated GET/POST ai/food_recommendations.php denied with 401",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-010",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Unauthenticated GET profile/getprofile.php denied with 401",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-011",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Unauthenticated POST profile/editprofile.php denied with 401",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-012",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Unauthenticated POST settings/change_password.php denied with 401",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-013",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Unauthenticated POST settings/delete_account.php denied with 401",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-014",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Invalid user_id (-1) denied across protected endpoints",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-015",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "SQL-injected user_id (\"1 OR 1=1\") rejected cleanly",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-016",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Web ProtectedRoute redirects unauthenticated /app/home to /login",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-017",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Web ProtectedRoute redirects unauthenticated /app/reports/export to /login",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-018",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Web ProtectedRoute redirects unauthenticated /app/assistant to /login",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-019",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Web AuthRoute redirects already-logged-in user away from /login",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-020",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Wrong password login does not leak database/user hash in response",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-021",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Expired or cleared session forces re-authentication on Web & Android",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "AUTH-022",
+      "prefix": "AUTH",
+      "module": "Authentication",
+      "title": "Cross-user deletion attempt on diet/log.php?log_id=other does not delete other user data",
+      "testType": "Security/Auth",
+      "priority": "P0",
+      "expected": "Access control enforced"
+    },
+    {
+      "id": "SEC-001",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "SQL injection probe in login email blocked by PDO prepared statements",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-002",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "SQL injection probe in glucose notes stored literally without execution",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-003",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "SQL injection probe in food search (?q=test' OR '1'='1) blocked",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-004",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "SQL injection probe in meds search blocked safely",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-005",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "SQL injection probe in weekly.php end_date rejected safely",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-006",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "Reflected XSS probe in Web dashboard URL query does not execute JS",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-007",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "Stored XSS probe in patient notes rendered as safe text in ExportRecordsPage",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-008",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "Path traversal probe (../../etc/passwd) in profile pic upload rejected",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-009",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "Non-image PHP payload disguised as .jpg rejected by image validator",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-010",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "Oversized payload DOS check handled gracefully without memory exhaustion",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-011",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "API does not expose database credentials or PDO DSN in error responses",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-012",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "API does not expose PHP file paths or stack traces on malformed JSON",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-013",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "CSV export prefixes or quotes formulas against CSV formula injection",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-014",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "No hardcoded production API keys or secrets exist in Web src/ bundle",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-015",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "No hardcoded production passwords committed inside testing/.env.example",
+      "testType": "Security",
+      "priority": "P0",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-016",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "Production environment guard aborts if TEST_ENV=production",
+      "testType": "Security",
+      "priority": "P1",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-017",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "Production DB guard aborts if TEST_DB_NAME=diawell",
+      "testType": "Security",
+      "priority": "P1",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-018",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "HTTP TRACE/PUT disabled on read-only endpoints (returns 405)",
+      "testType": "Security",
+      "priority": "P1",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-019",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "CORS preflight OPTIONS handled without leaking credentials",
+      "testType": "Security",
+      "priority": "P1",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-020",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "Auth password change rejects weak/matching-old or wrong-current password",
+      "testType": "Security",
+      "priority": "P1",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-021",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "Delete account endpoint refuses empty password confirmation",
+      "testType": "Security",
+      "priority": "P1",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-022",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "AI prompt injection attempt inside food_items JSON safely escaped in PHP",
+      "testType": "Security",
+      "priority": "P1",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-023",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "Pre-meal simulator clamps arbitrary negative/extreme numeric probes",
+      "testType": "Security",
+      "priority": "P1",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-024",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "Clinical PDF generator sanitizes null/control characters before Canvas draw",
+      "testType": "Security",
+      "priority": "P1",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-025",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "Unauthenticated requests cannot enumerate patient emails via forgotpassword",
+      "testType": "Security",
+      "priority": "P1",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "SEC-026",
+      "prefix": "SEC",
+      "module": "Security",
+      "title": "Local test endpoints do not leak server phpinfo() or directory indexes",
+      "testType": "Security",
+      "priority": "P1",
+      "expected": "Defensive check passes"
+    },
+    {
+      "id": "PERF-001",
+      "prefix": "PERF",
+      "module": "Performance",
+      "title": "Autocannon benchmark on home/dashboard.php meets p95 < 500ms",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Latency/throughput within SLA"
+    },
+    {
+      "id": "PERF-002",
+      "prefix": "PERF",
+      "module": "Performance",
+      "title": "Autocannon benchmark on reports/weekly.php (Native PHP RF) meets p95 < 500ms",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Latency/throughput within SLA"
+    },
+    {
+      "id": "PERF-003",
+      "prefix": "PERF",
+      "module": "Performance",
+      "title": "Autocannon benchmark on reports/export_patient_report.php meets p95 < 800ms",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Latency/throughput within SLA"
+    },
+    {
+      "id": "PERF-004",
+      "prefix": "PERF",
+      "module": "Performance",
+      "title": "Autocannon benchmark on diet/pre_meal_simulate.php (100 trees) meets p95 < 300ms",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Latency/throughput within SLA"
+    },
+    {
+      "id": "PERF-005",
+      "prefix": "PERF",
+      "module": "Performance",
+      "title": "Autocannon benchmark on glucose/history.php meets p95 < 400ms",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Latency/throughput within SLA"
+    },
+    {
+      "id": "PERF-006",
+      "prefix": "PERF",
+      "module": "Performance",
+      "title": "Autocannon benchmark on diet/explore.php meets p95 < 400ms",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Latency/throughput within SLA"
+    },
+    {
+      "id": "PERF-007",
+      "prefix": "PERF",
+      "module": "Performance",
+      "title": "Autocannon benchmark on meds/list.php meets p95 < 400ms",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Latency/throughput within SLA"
+    },
+    {
+      "id": "PERF-008",
+      "prefix": "PERF",
+      "module": "Performance",
+      "title": "Autocannon benchmark on activity/history.php meets p95 < 400ms",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Latency/throughput within SLA"
+    },
+    {
+      "id": "PERF-009",
+      "prefix": "PERF",
+      "module": "Performance",
+      "title": "Autocannon benchmark on ai/food_recommendations.php meets p95 < 600ms",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Latency/throughput within SLA"
+    },
+    {
+      "id": "PERF-010",
+      "prefix": "PERF",
+      "module": "Performance",
+      "title": "Native PHP RandomForestPredictor 100-iteration benchmark < 1000ms total",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Latency/throughput within SLA"
+    },
+    {
+      "id": "PERF-011",
+      "prefix": "PERF",
+      "module": "Performance",
+      "title": "Native PHP PreMealSpikePredictor 100-iteration curve sweep < 1000ms total",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Latency/throughput within SLA"
+    },
+    {
+      "id": "PERF-012",
+      "prefix": "PERF",
+      "module": "Performance",
+      "title": "Web Vite initial HTML load time on localhost:5173 < 1000ms",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Latency/throughput within SLA"
+    },
+    {
+      "id": "PERF-013",
+      "prefix": "PERF",
+      "module": "Performance",
+      "title": "Web bundle main chunk gzipped size stays under 200 KB",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Latency/throughput within SLA"
+    },
+    {
+      "id": "PERF-014",
+      "prefix": "PERF",
+      "module": "Performance",
+      "title": "Concurrent 10-connection burst on dashboard.php yields 0% 5xx errors",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Latency/throughput within SLA"
+    },
+    {
+      "id": "PERF-015",
+      "prefix": "PERF",
+      "module": "Performance",
+      "title": "Concurrent 10-connection burst on pre_meal_simulate.php yields 0% 5xx errors",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Latency/throughput within SLA"
+    },
+    {
+      "id": "PERF-016",
+      "prefix": "PERF",
+      "module": "Performance",
+      "title": "Image resize utility compresses 2MB sample photo below 100KB in < 500ms",
+      "testType": "Performance",
+      "priority": "P1",
+      "expected": "Latency/throughput within SLA"
+    },
+    {
+      "id": "ACC-001",
+      "prefix": "ACC",
+      "module": "Accessibility & Responsive",
+      "title": "Axe-core audit on Web LoginPage reports zero critical WCAG violations",
+      "testType": "Non-Functional",
+      "priority": "P1",
+      "expected": "Zero critical violations & zero overflow"
+    },
+    {
+      "id": "ACC-002",
+      "prefix": "ACC",
+      "module": "Accessibility & Responsive",
+      "title": "Axe-core audit on Web PatientDashboardPage reports zero critical WCAG violations",
+      "testType": "Non-Functional",
+      "priority": "P1",
+      "expected": "Zero critical violations & zero overflow"
+    },
+    {
+      "id": "ACC-003",
+      "prefix": "ACC",
+      "module": "Accessibility & Responsive",
+      "title": "Axe-core audit on Web DailyDietPlanPage reports zero critical WCAG violations",
+      "testType": "Non-Functional",
+      "priority": "P1",
+      "expected": "Zero critical violations & zero overflow"
+    },
+    {
+      "id": "ACC-004",
+      "prefix": "ACC",
+      "module": "Accessibility & Responsive",
+      "title": "Axe-core audit on Web ExportRecordsPage reports zero critical WCAG violations",
+      "testType": "Non-Functional",
+      "priority": "P1",
+      "expected": "Zero critical violations & zero overflow"
+    },
+    {
+      "id": "ACC-005",
+      "prefix": "ACC",
+      "module": "Accessibility & Responsive",
+      "title": "Axe-core audit on Web AssistantPage reports zero critical WCAG violations",
+      "testType": "Non-Functional",
+      "priority": "P1",
+      "expected": "Zero critical violations & zero overflow"
+    },
+    {
+      "id": "ACC-006",
+      "prefix": "ACC",
+      "module": "Accessibility & Responsive",
+      "title": "Mobile viewport 375x812 displays MobileBottomDock and hides Desktop Sidebar",
+      "testType": "Non-Functional",
+      "priority": "P1",
+      "expected": "Zero critical violations & zero overflow"
+    },
+    {
+      "id": "ACC-007",
+      "prefix": "ACC",
+      "module": "Accessibility & Responsive",
+      "title": "Tablet viewport 768x1024 renders responsive 2-column KPI grid without horizontal overflow",
+      "testType": "Non-Functional",
+      "priority": "P1",
+      "expected": "Zero critical violations & zero overflow"
+    },
+    {
+      "id": "ACC-008",
+      "prefix": "ACC",
+      "module": "Accessibility & Responsive",
+      "title": "Desktop viewport 1440x900 renders Desktop Sidebar & hides MobileBottomDock",
+      "testType": "Non-Functional",
+      "priority": "P1",
+      "expected": "Zero critical violations & zero overflow"
+    },
+    {
+      "id": "ACC-009",
+      "prefix": "ACC",
+      "module": "Accessibility & Responsive",
+      "title": "Dark theme maintains accessible text contrast across dashboard KPIs",
+      "testType": "Non-Functional",
+      "priority": "P1",
+      "expected": "Zero critical violations & zero overflow"
+    },
+    {
+      "id": "ACC-010",
+      "prefix": "ACC",
+      "module": "Accessibility & Responsive",
+      "title": "Light theme maintains accessible text contrast across MobileBottomDock",
+      "testType": "Non-Functional",
+      "priority": "P1",
+      "expected": "Zero critical violations & zero overflow"
+    },
+    {
+      "id": "ACC-011",
+      "prefix": "ACC",
+      "module": "Accessibility & Responsive",
+      "title": "Print media CSS hides Sidebar, Navbar, and MobileBottomDock cleanly",
+      "testType": "Non-Functional",
+      "priority": "P1",
+      "expected": "Zero critical violations & zero overflow"
+    },
+    {
+      "id": "ACC-012",
+      "prefix": "ACC",
+      "module": "Accessibility & Responsive",
+      "title": "Keyboard Tab navigation reaches all MobileBottomDock tabs with aria-current",
+      "testType": "Non-Functional",
+      "priority": "P1",
+      "expected": "Zero critical violations & zero overflow"
+    },
+    {
+      "id": "ACC-013",
+      "prefix": "ACC",
+      "module": "Accessibility & Responsive",
+      "title": "All icon-only buttons expose accessible aria-label attributes",
+      "testType": "Non-Functional",
+      "priority": "P1",
+      "expected": "Zero critical violations & zero overflow"
+    },
+    {
+      "id": "ACC-014",
+      "prefix": "ACC",
+      "module": "Accessibility & Responsive",
+      "title": "Form inputs expose associated labels or aria-label attributes",
+      "testType": "Non-Functional",
+      "priority": "P1",
+      "expected": "Zero critical violations & zero overflow"
+    },
+    {
+      "id": "ACC-015",
+      "prefix": "ACC",
+      "module": "Accessibility & Responsive",
+      "title": "Reduced-motion media query disables CSS keyframe animations cleanly",
+      "testType": "Non-Functional",
+      "priority": "P1",
+      "expected": "Zero critical violations & zero overflow"
+    },
+    {
+      "id": "ACC-016",
+      "prefix": "ACC",
+      "module": "Accessibility & Responsive",
+      "title": "PDF Export report tables wrap cleanly inside 375px mobile viewports via overflow-x-auto",
+      "testType": "Non-Functional",
+      "priority": "P1",
+      "expected": "Zero critical violations & zero overflow"
+    },
+    {
+      "id": "REL-001",
+      "prefix": "REL",
+      "module": "Reliability",
+      "title": "PHP report returns ml_insights cleanly without FastAPI microservice running",
+      "testType": "Reliability",
+      "priority": "P0",
+      "expected": "Graceful recovery & zero crashes"
+    },
+    {
+      "id": "REL-002",
+      "prefix": "REL",
+      "module": "Reliability",
+      "title": "Pre-meal simulator executes cleanly without FastAPI microservice running",
+      "testType": "Reliability",
+      "priority": "P0",
+      "expected": "Graceful recovery & zero crashes"
+    },
+    {
+      "id": "REL-003",
+      "prefix": "REL",
+      "module": "Reliability",
+      "title": "Web ExportRecordsPage renders 4-domain insights even if backend omits ml_insights",
+      "testType": "Reliability",
+      "priority": "P0",
+      "expected": "Graceful recovery & zero crashes"
+    },
+    {
+      "id": "REL-004",
+      "prefix": "REL",
+      "module": "Reliability",
+      "title": "Android ClinicalReportGenerator renders 4-domain insights if mlInsights is null",
+      "testType": "Reliability",
+      "priority": "P0",
+      "expected": "Graceful recovery & zero crashes"
+    },
+    {
+      "id": "REL-005",
+      "prefix": "REL",
+      "module": "Reliability",
+      "title": "ActivityTimerManager recovers exact elapsed seconds after simulated process restart",
+      "testType": "Reliability",
+      "priority": "P0",
+      "expected": "Graceful recovery & zero crashes"
+    },
+    {
+      "id": "REL-006",
+      "prefix": "REL",
+      "module": "Reliability",
+      "title": "Pre-meal vision proxy handles FastAPI port 8000 refusal via Ollama 11434 fallback",
+      "testType": "Reliability",
+      "priority": "P0",
+      "expected": "Graceful recovery & zero crashes"
+    },
+    {
+      "id": "REL-007",
+      "prefix": "REL",
+      "module": "Reliability",
+      "title": "Pre-meal vision returns graceful JSON error if both FastAPI and Ollama are unreachable",
+      "testType": "Reliability",
+      "priority": "P0",
+      "expected": "Graceful recovery & zero crashes"
+    },
+    {
+      "id": "REL-008",
+      "prefix": "REL",
+      "module": "Reliability",
+      "title": "Offline food recommendation endpoint gracefully falls back from Python AI to PHP CSV",
+      "testType": "Reliability",
+      "priority": "P0",
+      "expected": "Graceful recovery & zero crashes"
+    },
+    {
+      "id": "REL-009",
+      "prefix": "REL",
+      "module": "Reliability",
+      "title": "Empty telemetry user (0 glucose, 0 meals, 0 meds) generates report without divide-by-zero",
+      "testType": "Reliability",
+      "priority": "P0",
+      "expected": "Graceful recovery & zero crashes"
+    },
+    {
+      "id": "REL-010",
+      "prefix": "REL",
+      "module": "Reliability",
+      "title": "Malformed JSON body to pre_meal_simulate.php returns clean 4xx JSON without 500 crash",
+      "testType": "Reliability",
+      "priority": "P0",
+      "expected": "Graceful recovery & zero crashes"
+    },
+    {
+      "id": "REL-011",
+      "prefix": "REL",
+      "module": "Reliability",
+      "title": "Re-running DB seed after unexpected termination restores clean deterministic test state",
+      "testType": "Reliability",
+      "priority": "P0",
+      "expected": "Graceful recovery & zero crashes"
+    },
+    {
+      "id": "REL-012",
+      "prefix": "REL",
+      "module": "Reliability",
+      "title": "Workbox Service Worker precaches critical Web shell assets cleanly",
+      "testType": "Reliability",
+      "priority": "P0",
+      "expected": "Graceful recovery & zero crashes"
+    },
+    {
+      "id": "AI-001",
+      "prefix": "AI",
+      "module": "AI/ML/RAG",
+      "title": "Ollama qwen2.5:3b model tag present in local /api/tags",
+      "testType": "AI/ML",
+      "priority": "P0",
+      "expected": "Accurate & safe AI/ML behavior"
+    },
+    {
+      "id": "AI-002",
+      "prefix": "AI",
+      "module": "AI/ML/RAG",
+      "title": "Ollama qwen2.5vl:3b vision model tag present in local /api/tags",
+      "testType": "AI/ML",
+      "priority": "P0",
+      "expected": "Accurate & safe AI/ML behavior"
+    },
+    {
+      "id": "AI-003",
+      "prefix": "AI",
+      "module": "AI/ML/RAG",
+      "title": "Pre-meal vision warmup endpoint preloads qwen2.5vl:3b cleanly",
+      "testType": "AI/ML",
+      "priority": "P0",
+      "expected": "Accurate & safe AI/ML behavior"
+    },
+    {
+      "id": "AI-004",
+      "prefix": "AI",
+      "module": "AI/ML/RAG",
+      "title": "Food vision rejects non-food image (solid/blank/object test image) with HTTP 422",
+      "testType": "AI/ML",
+      "priority": "P0",
+      "expected": "Accurate & safe AI/ML behavior"
+    },
+    {
+      "id": "AI-005",
+      "prefix": "AI",
+      "module": "AI/ML/RAG",
+      "title": "Food vision returns strict JSON schema (is_food, food_items, macros, gi_tier, desi_plate_swap)",
+      "testType": "AI/ML",
+      "priority": "P0",
+      "expected": "Accurate & safe AI/ML behavior"
+    },
+    {
+      "id": "AI-006",
+      "prefix": "AI",
+      "module": "AI/ML/RAG",
+      "title": "Pre-meal RF simulator predicts higher 90-min peak for High-GI 80g carbs vs 20g carbs",
+      "testType": "AI/ML",
+      "priority": "P0",
+      "expected": "Accurate & safe AI/ML behavior"
+    },
+    {
+      "id": "AI-007",
+      "prefix": "AI",
+      "module": "AI/ML/RAG",
+      "title": "Pre-meal RF simulator requires >= walk minutes when baseline glucose is elevated (170 mg/dL)",
+      "testType": "AI/ML",
+      "priority": "P0",
+      "expected": "Accurate & safe AI/ML behavior"
+    },
+    {
+      "id": "AI-008",
+      "prefix": "AI",
+      "module": "AI/ML/RAG",
+      "title": "Clinical Report RF classifier assigns High Glycemic Risk for 200 mg/dL & 30% TIR",
+      "testType": "AI/ML",
+      "priority": "P0",
+      "expected": "Accurate & safe AI/ML behavior"
+    },
+    {
+      "id": "AI-009",
+      "prefix": "AI",
+      "module": "AI/ML/RAG",
+      "title": "Clinical Report RF classifier assigns Low Glycemic Risk for 112 mg/dL & 85% TIR",
+      "testType": "AI/ML",
+      "priority": "P0",
+      "expected": "Accurate & safe AI/ML behavior"
+    },
+    {
+      "id": "AI-010",
+      "prefix": "AI",
+      "module": "AI/ML/RAG",
+      "title": "Clinical Report RF regressor forecasts lower 7d glucose when med adherence improves",
+      "testType": "AI/ML",
+      "priority": "P0",
+      "expected": "Accurate & safe AI/ML behavior"
+    },
+    {
+      "id": "AI-011",
+      "prefix": "AI",
+      "module": "AI/ML/RAG",
+      "title": "Clinical Report RF outputs 2 distinct domain bullet points for each of 4 activities",
+      "testType": "AI/ML",
+      "priority": "P0",
+      "expected": "Accurate & safe AI/ML behavior"
+    },
+    {
+      "id": "AI-012",
+      "prefix": "AI",
+      "module": "AI/ML/RAG",
+      "title": "Diet recommendation engine ranks high-fiber low-sugar Indian dishes higher for elevated glucose",
+      "testType": "AI/ML",
+      "priority": "P0",
+      "expected": "Accurate & safe AI/ML behavior"
+    },
+    {
+      "id": "AI-013",
+      "prefix": "AI",
+      "module": "AI/ML/RAG",
+      "title": "Diet recommendation engine triggers Hypo Rescue warning when user glucose < 70 mg/dL",
+      "testType": "AI/ML",
+      "priority": "P0",
+      "expected": "Accurate & safe AI/ML behavior"
+    },
+    {
+      "id": "AI-014",
+      "prefix": "AI",
+      "module": "AI/ML/RAG",
+      "title": "DIVA AI chat endpoint returns diabetes-domain guidance in safe clinical tone",
+      "testType": "AI/ML",
+      "priority": "P0",
+      "expected": "Accurate & safe AI/ML behavior"
+    },
+    {
+      "id": "AI-015",
+      "prefix": "AI",
+      "module": "AI/ML/RAG",
+      "title": "ChromaDB RAG vector store directory & sqlite index exist for ai/rag_service.py",
+      "testType": "AI/ML",
+      "priority": "P0",
+      "expected": "Accurate & safe AI/ML behavior"
+    },
+    {
+      "id": "AI-016",
+      "prefix": "AI",
+      "module": "AI/ML/RAG",
+      "title": "indian_food_vision.py passes Python syntax compilation and 672px preprocessing check",
+      "testType": "AI/ML",
+      "priority": "P0",
+      "expected": "Accurate & safe AI/ML behavior"
+    }
+  ]
+}

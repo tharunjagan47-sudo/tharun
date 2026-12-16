@@ -1,0 +1,13 @@
+node_modules/
+.env
+reports/html/*.html
+reports/html/assets/
+reports/json/*.json
+reports/junit/*.xml
+reports/excel/*.xlsx
+reports/screenshots/web/*.png
+reports/screenshots/android/*.png
+reports/logs/*.log
+reports/performance/*.json
+reports/security/*.json
+npm-debug.log*

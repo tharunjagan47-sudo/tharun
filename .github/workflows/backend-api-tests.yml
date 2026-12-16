@@ -1,0 +1,80 @@
+name: DiaWell Backend API Tests
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-api:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mariadb:10.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: diawell_test
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
+    env:
+      CI: 'true'
+      TEST_ENV: test
+      TEST_DB_HOST: 127.0.0.1
+      TEST_DB_PORT: 3306
+      TEST_DB_NAME: diawell_test
+      TEST_DB_USER: root
+      TEST_DB_PASSWORD: ''
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_NAME: diawell_test
+      DB_USER: root
+      DB_PASS: ''
+      API_BASE_URL: http://127.0.0.1:8080
+      WEB_BASE_URL: http://127.0.0.1:5173
+      HEADLESS: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout DiaWell_backend
+        uses: actions/checkout@v4
+        with:
+          repository: tharunjagan47-sudo/diawell_backend
+          path: external/DiaWell_backend
+          token: ${{ secrets.MULTI_REPO_TOKEN || github.token }}
+      - name: Checkout DiaWell_web
+        uses: actions/checkout@v4
+        with:
+          repository: tharunjagan47-sudo/DiaWell_web
+          path: external/DiaWell_web
+          token: ${{ secrets.MULTI_REPO_TOKEN || github.token }}
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_mysql, gd, curl
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Boot Services & Seed Test DB
+        run: |
+          mkdir -p testing/reports/logs
+          cd testing && npm ci && npm run seed && cd ..
+          php -S 127.0.0.1:8080 -t external/DiaWell_backend > testing/reports/logs/php-api-ci.log 2>&1 &
+          cd external/DiaWell_web && npm ci && VITE_API_BASE_URL=http://127.0.0.1:8080 npm run build && npx vite preview --port 5173 --host 127.0.0.1 > ../../testing/reports/logs/web-api-ci.log 2>&1 &
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:8080/diet/explore.php >/dev/null && curl -sf http://127.0.0.1:5173 >/dev/null && break; sleep 1; done
+      - name: Execute API, Validation & Auth Suites
+        working-directory: testing
+        run: |
+          npm run test:api
+          npm run test:validation
+          npm run test:auth
+      - name: Upload API Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-api-reports
+          path: testing/reports/
+          if-no-files-found: ignore

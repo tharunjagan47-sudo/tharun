@@ -1,0 +1,11 @@
+{
+  "testCase": "API-023",
+  "generatedAt": "2026-12-16T04:11:50.550Z",
+  "samplePayload": {
+    "user_id": 1,
+    "glucose_value": 118,
+    "reading_type": "Fasting",
+    "token": "***REDACTED***",
+    "password": "***REDACTED***"
+  }
+}

@@ -1,0 +1,92 @@
+name: DiaWell Android Build & Appium Tests
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'app/**'
+      - 'build.gradle*'
+      - 'settings.gradle*'
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * 0'
+
+permissions:
+  contents: read
+
+jobs:
+  android-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile Android Debug APK
+        run: ./gradlew assembleDebug
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: diawell-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+  android-appium:
+    needs: android-build
+    if: vars.RUN_ANDROID_EMULATOR == 'true'
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mariadb:10.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: diawell_test
+        ports:
+          - 3306:3306
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout DiaWell_backend
+        uses: actions/checkout@v4
+        with:
+          repository: tharunjagan47-sudo/diawell_backend
+          path: external/DiaWell_backend
+          token: ${{ secrets.MULTI_REPO_TOKEN || github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: diawell-debug-apk
+          path: app/build/outputs/apk/debug
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_mysql, gd, curl
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Setup Appium & Seed DB
+        working-directory: testing
+        run: |
+          npm ci
+          npm run seed
+          npx appium driver install uiautomator2 || true
+      - name: Run Appium UI Suite on KVM Emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          script: |
+            mkdir -p testing/reports/logs
+            php -S 127.0.0.1:8080 -t external/DiaWell_backend > testing/reports/logs/php-android-ci.log 2>&1 &
+            cd testing
+            npx appium --relaxed-security > reports/logs/appium.log 2>&1 &
+            sleep 8
+            CI=true API_BASE_URL=http://10.0.2.2:8080 npm run test:android
+      - name: Upload Android Screenshots & Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-appium-artifacts
+          path: testing/reports/
+          if-no-files-found: ignore

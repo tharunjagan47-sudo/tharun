@@ -1,0 +1,38 @@
+name: DiaWell Consolidated Reporting
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['DiaWell Full Regression Tests']
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  consolidate-reports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Dependencies
+        working-directory: testing
+        run: npm ci
+      - name: Generate Consolidated HTML & Excel Workbooks
+        working-directory: testing
+        run: |
+          if [ -f reports/json/master-results.json ]; then
+            npm run report
+          else
+            echo "No master-results.json present yet."
+          fi
+      - name: Upload Consolidated Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: consolidated-qa-reports
+          path: |
+            testing/MASTER_SOFTWARE_TEST_REPORT.xlsx
+            testing/reports/
+          if-no-files-found: ignore
