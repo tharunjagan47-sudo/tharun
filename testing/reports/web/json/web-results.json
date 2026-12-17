@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T05:09:36.358Z",
+  "generatedAt": "2026-12-17T04:29:55.513Z",
   "total": 98,
   "passed": 98,
   "failed": 0,
@@ -11,7 +11,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-001] Login page renders visible email, password, and submit button",
       "status": "PASSED",
-      "durationMs": 1855,
+      "durationMs": 1905,
       "actual": "Verified cleanly"
     },
     {
@@ -21,7 +21,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-002] Valid synthetic patient logs in via Web Login UI and navigates to /app/home",
       "status": "PASSED",
-      "durationMs": 1506,
+      "durationMs": 1587,
       "actual": "Verified cleanly"
     },
     {
@@ -31,7 +31,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-003] Invalid login shows inline error alert without redirecting to /app/home",
       "status": "PASSED",
-      "durationMs": 1226,
+      "durationMs": 1308,
       "actual": "Verified cleanly"
     },
     {
@@ -41,7 +41,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-004] SignUp page validates mismatched passwords interactively",
       "status": "PASSED",
-      "durationMs": 1399,
+      "durationMs": 1386,
       "actual": "Verified cleanly"
     },
     {
@@ -51,7 +51,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-005] Forgot Password page submits validation & renders email input",
       "status": "PASSED",
-      "durationMs": 668,
+      "durationMs": 656,
       "actual": "Verified cleanly"
     },
     {
@@ -61,7 +61,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-006] Onboarding & Setup Profile routes render clinical inputs cleanly",
       "status": "PASSED",
-      "durationMs": 808,
+      "durationMs": 783,
       "actual": "Verified cleanly"
     },
     {
@@ -71,7 +71,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-007] App Lock screen renders unlock PIN controls & accepts session",
       "status": "PASSED",
-      "durationMs": 394,
+      "durationMs": 400,
       "actual": "Verified cleanly"
     },
     {
@@ -81,7 +81,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-008] Clearing session logs user out and RouteGuard redirects /app/home to /login",
       "status": "PASSED",
-      "durationMs": 455,
+      "durationMs": 585,
       "actual": "Verified cleanly"
     },
     {
@@ -91,7 +91,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-009] Desktop sidebar renders all primary clinical links",
       "status": "PASSED",
-      "durationMs": 185,
+      "durationMs": 168,
       "actual": "Verified cleanly"
     },
     {
@@ -101,7 +101,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-010] Navigating to Snap Food / Diet Plan opens /app/diet cleanly",
       "status": "PASSED",
-      "durationMs": 147,
+      "durationMs": 195,
       "actual": "Verified cleanly"
     },
     {
@@ -111,7 +111,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-011] Clicking Log Glucose action opens /app/glucose/log form",
       "status": "PASSED",
-      "durationMs": 593,
+      "durationMs": 577,
       "actual": "Verified cleanly"
     },
     {
@@ -121,7 +121,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-012] Theme toggle switches data-theme attribute dynamically",
       "status": "PASSED",
-      "durationMs": 174,
+      "durationMs": 161,
       "actual": "Verified cleanly"
     },
     {
@@ -131,7 +131,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-013] MobileBottomDock renders 5 role=\"tab\" controls including center DIVA FAB",
       "status": "PASSED",
-      "durationMs": 733,
+      "durationMs": 808,
       "actual": "Verified cleanly"
     },
     {
@@ -141,7 +141,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-014] MobileBottomDock highlights active route with aria-current=\"page\"",
       "status": "PASSED",
-      "durationMs": 586,
+      "durationMs": 783,
       "actual": "Verified cleanly"
     },
     {
@@ -151,7 +151,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-015] MobileBottomDock implements visualViewport keyboard hide logic",
       "status": "PASSED",
-      "durationMs": 3,
+      "durationMs": 1,
       "actual": "Verified cleanly"
     },
     {
@@ -161,7 +161,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-016] Browser back/forward transitions work between /app/home and /app/diet",
       "status": "PASSED",
-      "durationMs": 394,
+      "durationMs": 566,
       "actual": "Verified cleanly"
     },
     {
@@ -171,7 +171,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-017] Dashboard KPI grid renders Glucose, Nutrition, Medication, Weekly Report",
       "status": "PASSED",
-      "durationMs": 779,
+      "durationMs": 834,
       "actual": "Verified cleanly"
     },
     {
@@ -181,7 +181,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-018] Weekly Progress KPI card links directly to Weekly Report",
       "status": "PASSED",
-      "durationMs": 580,
+      "durationMs": 567,
       "actual": "Verified cleanly"
     },
     {
@@ -191,7 +191,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-019] Clicking Streak badge button opens Streak dialog interactively",
       "status": "PASSED",
-      "durationMs": 859,
+      "durationMs": 750,
       "actual": "Verified cleanly"
     },
     {
@@ -201,7 +201,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-020] Today Routine timeline shows Breakfast, Glucose, Lunch, Dinner, Meds",
       "status": "PASSED",
-      "durationMs": 587,
+      "durationMs": 601,
       "actual": "Verified cleanly"
     },
     {
@@ -211,7 +211,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-021] Dashboard DIVA Tip Of The Day card displays clinical guidance",
       "status": "PASSED",
-      "durationMs": 605,
+      "durationMs": 536,
       "actual": "Verified cleanly"
     },
     {
@@ -221,7 +221,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-022] Dashboard quick Activity strip links to Walking tracker",
       "status": "PASSED",
-      "durationMs": 560,
+      "durationMs": 610,
       "actual": "Verified cleanly"
     },
     {
@@ -231,7 +231,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-023] Log Glucose form submits 124 mg/dL via UI & persists in Glucose History",
       "status": "PASSED",
-      "durationMs": 1090,
+      "durationMs": 1071,
       "actual": "Verified cleanly"
     },
     {
@@ -241,7 +241,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-024] Log Glucose supports Post-Meal context & saves 162 mg/dL via browser UI",
       "status": "PASSED",
-      "durationMs": 935,
+      "durationMs": 934,
       "actual": "Verified cleanly"
     },
     {
@@ -251,7 +251,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-025] Log Glucose empty form submit stays on /log with inline error",
       "status": "PASSED",
-      "durationMs": 974,
+      "durationMs": 1026,
       "actual": "Verified cleanly"
     },
     {
@@ -261,7 +261,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-026] Glucose History displays logged 124 and 162 mg/dL readings",
       "status": "PASSED",
-      "durationMs": 594,
+      "durationMs": 546,
       "actual": "Verified cleanly"
     },
     {
@@ -281,7 +281,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-028] Target status In Target evaluates accurately for 70-130 mg/dL in Export Report",
       "status": "PASSED",
-      "durationMs": 572,
+      "durationMs": 540,
       "actual": "Verified cleanly"
     },
     {
@@ -291,7 +291,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-029] Elevated threshold (162 mg/dL) displays Elevated badge in Export Report",
       "status": "PASSED",
-      "durationMs": 4,
+      "durationMs": 3,
       "actual": "Verified cleanly"
     },
     {
@@ -301,7 +301,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-030] High spike reading (>180 mg/dL) logged via UI renders High badge cleanly",
       "status": "PASSED",
-      "durationMs": 1519,
+      "durationMs": 1509,
       "actual": "Verified cleanly"
     },
     {
@@ -311,7 +311,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-031] Reading Details route renders single reading telemetry & notes cleanly",
       "status": "PASSED",
-      "durationMs": 146,
+      "durationMs": 164,
       "actual": "Verified cleanly"
     },
     {
@@ -321,7 +321,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-032] Daily Diet Plan loads personalized Indian dish recommendations",
       "status": "PASSED",
-      "durationMs": 310,
+      "durationMs": 308,
       "actual": "Verified cleanly"
     },
     {
@@ -331,7 +331,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-033] Health Focus selector changes diet recommendations cleanly",
       "status": "PASSED",
-      "durationMs": 234,
+      "durationMs": 229,
       "actual": "Verified cleanly"
     },
     {
@@ -341,7 +341,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-034] One-tap Log Recommended Meal button posts meal to Food Log",
       "status": "PASSED",
-      "durationMs": 7,
+      "durationMs": 8,
       "actual": "Verified cleanly"
     },
     {
@@ -351,7 +351,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-035] Snap Food Vision AI component exposes 640px JPEG upload workflow",
       "status": "PASSED",
-      "durationMs": 1,
+      "durationMs": 2,
       "actual": "Verified cleanly"
     },
     {
@@ -361,7 +361,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-036] Snap Food integrates Pre-Meal Spike & Walk-Balance RF card",
       "status": "PASSED",
-      "durationMs": 0,
+      "durationMs": 1,
       "actual": "Verified cleanly"
     },
     {
@@ -371,7 +371,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-037] Pre-Meal Spike card includes Desi Plate / Smart Pairing advice box",
       "status": "PASSED",
-      "durationMs": 1,
+      "durationMs": 0,
       "actual": "Verified cleanly"
     },
     {
@@ -381,7 +381,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-038] Start Walk button in Snap Food forwards dish & walk duration URL params",
       "status": "PASSED",
-      "durationMs": 0,
+      "durationMs": 1,
       "actual": "Verified cleanly"
     },
     {
@@ -391,7 +391,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-039] Food Log page renders meals filterable by date",
       "status": "PASSED",
-      "durationMs": 592,
+      "durationMs": 587,
       "actual": "Verified cleanly"
     },
     {
@@ -411,7 +411,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-041] Explore Food catalog filters dishes interactively when searching \"Idli\"",
       "status": "PASSED",
-      "durationMs": 1186,
+      "durationMs": 1172,
       "actual": "Verified cleanly"
     },
     {
@@ -421,7 +421,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-042] Food Details page displays carbs, fiber, protein, and fat metadata",
       "status": "PASSED",
-      "durationMs": 133,
+      "durationMs": 122,
       "actual": "Verified cleanly"
     },
     {
@@ -431,7 +431,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-043] Nutrition Summary page aggregates logged calories & macronutrients",
       "status": "PASSED",
-      "durationMs": 149,
+      "durationMs": 136,
       "actual": "Verified cleanly"
     },
     {
@@ -441,7 +441,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-044] PreMealSpikeModal warms vision model on modal open",
       "status": "PASSED",
-      "durationMs": 0,
+      "durationMs": 1,
       "actual": "Verified cleanly"
     },
     {
@@ -451,7 +451,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-045] PreMealSpikeModal renders dedicated Food Not Found UI state on HTTP 422",
       "status": "PASSED",
-      "durationMs": 0,
+      "durationMs": 1,
       "actual": "Verified cleanly"
     },
     {
@@ -461,7 +461,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-046] Medications page renders scheduled regimens & adherence summary cards",
       "status": "PASSED",
-      "durationMs": 562,
+      "durationMs": 581,
       "actual": "Verified cleanly"
     },
     {
@@ -471,7 +471,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-047] Add Medication form creates new Metformin 500mg schedule via browser UI",
       "status": "PASSED",
-      "durationMs": 842,
+      "durationMs": 844,
       "actual": "Verified cleanly"
     },
     {
@@ -481,7 +481,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-048] Clicking Taken button on Medications page marks dose Taken via UI",
       "status": "PASSED",
-      "durationMs": 566,
+      "durationMs": 555,
       "actual": "Verified cleanly"
     },
     {
@@ -491,7 +491,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-049] Clicking Skip updates medication regimen state cleanly",
       "status": "PASSED",
-      "durationMs": 12,
+      "durationMs": 11,
       "actual": "Verified cleanly"
     },
     {
@@ -501,7 +501,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-050] Medication Detail route renders dosage & timing properties",
       "status": "PASSED",
-      "durationMs": 129,
+      "durationMs": 142,
       "actual": "Verified cleanly"
     },
     {
@@ -511,7 +511,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-051] Search Medication page filters catalog drugs interactively",
       "status": "PASSED",
-      "durationMs": 714,
+      "durationMs": 709,
       "actual": "Verified cleanly"
     },
     {
@@ -521,7 +521,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-052] Activity page initializes timer & defaults Walking activity",
       "status": "PASSED",
-      "durationMs": 582,
+      "durationMs": 569,
       "actual": "Verified cleanly"
     },
     {
@@ -531,7 +531,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-053] URL params ?activity=Walking&duration=25&autostart=1 start live timer at 25 mins",
       "status": "PASSED",
-      "durationMs": 753,
+      "durationMs": 722,
       "actual": "Verified cleanly"
     },
     {
@@ -541,7 +541,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-054] Pause/Start button toggles running elapsed timer counter",
       "status": "PASSED",
-      "durationMs": 452,
+      "durationMs": 459,
       "actual": "Verified cleanly"
     },
     {
@@ -551,7 +551,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-055] Submitting Activity workout form saves session cleanly via browser UI",
       "status": "PASSED",
-      "durationMs": 356,
+      "durationMs": 355,
       "actual": "Verified cleanly"
     },
     {
@@ -561,7 +561,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-056] Activity History page renders newly logged Walking session",
       "status": "PASSED",
-      "durationMs": 532,
+      "durationMs": 575,
       "actual": "Verified cleanly"
     },
     {
@@ -571,7 +571,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-057] Weekly Report page renders Monday-Sunday header",
       "status": "PASSED",
-      "durationMs": 224,
+      "durationMs": 135,
       "actual": "Verified cleanly"
     },
     {
@@ -581,7 +581,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-058] Weekly Report displays Glucose, Nutrition, Medications & Activity summaries",
       "status": "PASSED",
-      "durationMs": 4,
+      "durationMs": 3,
       "actual": "Verified cleanly"
     },
     {
@@ -591,7 +591,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-059] Export Medical Report displays Patient Clinical Health Report",
       "status": "PASSED",
-      "durationMs": 692,
+      "durationMs": 674,
       "actual": "Verified cleanly"
     },
     {
@@ -601,7 +601,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-060] Clicking 7 Days & 90 Days range buttons switches exported period",
       "status": "PASSED",
-      "durationMs": 558,
+      "durationMs": 504,
       "actual": "Verified cleanly"
     },
     {
@@ -621,7 +621,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-062] Print / PDF button integrates window.print with print:hidden chrome",
       "status": "PASSED",
-      "durationMs": 0,
+      "durationMs": 1,
       "actual": "Verified cleanly"
     },
     {
@@ -661,7 +661,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-066] Clinical Assessment & ML Insights renders Risk tier & 7-day forecast",
       "status": "PASSED",
-      "durationMs": 3,
+      "durationMs": 2,
       "actual": "Verified cleanly"
     },
     {
@@ -671,7 +671,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-067] ML Insights renders all 4 activity insight cards (Glucose, Medication, Diet, Activity)",
       "status": "PASSED",
-      "durationMs": 4,
+      "durationMs": 3,
       "actual": "Verified cleanly"
     },
     {
@@ -681,7 +681,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-068] ExportRecordsPage client ML fallback mirrors backend schema cleanly",
       "status": "PASSED",
-      "durationMs": 1,
+      "durationMs": 0,
       "actual": "Verified cleanly"
     },
     {
@@ -691,7 +691,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-069] DIVA Assistant page renders chat input & Send button",
       "status": "PASSED",
-      "durationMs": 620,
+      "durationMs": 566,
       "actual": "Verified cleanly"
     },
     {
@@ -701,7 +701,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-070] Assistant chat scrolls naturally without rigid 60vh container trap",
       "status": "PASSED",
-      "durationMs": 7,
+      "durationMs": 3,
       "actual": "Verified cleanly"
     },
     {
@@ -711,7 +711,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-071] Submitting diabetes question in Assistant displays live AI response",
       "status": "PASSED",
-      "durationMs": 271,
+      "durationMs": 211,
       "actual": "Verified cleanly"
     },
     {
@@ -721,7 +721,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-072] Quick suggestion chip submits prompt on Assistant page",
       "status": "PASSED",
-      "durationMs": 134,
+      "durationMs": 138,
       "actual": "Verified cleanly"
     },
     {
@@ -731,7 +731,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-073] Reset / Clear chat control operates cleanly",
       "status": "PASSED",
-      "durationMs": 7,
+      "durationMs": 8,
       "actual": "Verified cleanly"
     },
     {
@@ -741,7 +741,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-074] Edit Profile page loads user values & exposes Save Changes",
       "status": "PASSED",
-      "durationMs": 594,
+      "durationMs": 590,
       "actual": "Verified cleanly"
     },
     {
@@ -751,7 +751,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-075] Food Preferences page loads dietary style & allergy fields cleanly",
       "status": "PASSED",
-      "durationMs": 150,
+      "durationMs": 135,
       "actual": "Verified cleanly"
     },
     {
@@ -761,7 +761,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-076] Health Preferences page loads blood group & activity level fields",
       "status": "PASSED",
-      "durationMs": 559,
+      "durationMs": 557,
       "actual": "Verified cleanly"
     },
     {
@@ -771,7 +771,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-077] Notification Prefs toggles alert preferences cleanly",
       "status": "PASSED",
-      "durationMs": 209,
+      "durationMs": 141,
       "actual": "Verified cleanly"
     },
     {
@@ -781,7 +781,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-078] Change Password page validates mismatch/current password rules",
       "status": "PASSED",
-      "durationMs": 480,
+      "durationMs": 693,
       "actual": "Verified cleanly"
     },
     {
@@ -791,7 +791,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-079] Privacy & Security page loads clinical data protection notice",
       "status": "PASSED",
-      "durationMs": 223,
+      "durationMs": 149,
       "actual": "Verified cleanly"
     },
     {
@@ -801,7 +801,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-080] Delete Account page requires password confirmation before deletion",
       "status": "PASSED",
-      "durationMs": 276,
+      "durationMs": 133,
       "actual": "Verified cleanly"
     },
     {
@@ -811,7 +811,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-081] Notifications page loads patient alert stream cleanly",
       "status": "PASSED",
-      "durationMs": 294,
+      "durationMs": 150,
       "actual": "Verified cleanly"
     },
     {
@@ -821,7 +821,7 @@
       "platform": "Web Selenium",
       "title": "[WEB-082] Quick Jump Ctrl+K navigation modal opens cleanly in AppShellLayout",
       "status": "PASSED",
-      "durationMs": 855,
+      "durationMs": 646,
       "actual": "Verified cleanly"
     },
     {
@@ -831,7 +831,7 @@
       "platform": "Web Axe-core",
       "title": "[ACC-001] Axe-core audit on Web LoginPage reports zero critical WCAG violations",
       "status": "PASSED",
-      "durationMs": 1723,
+      "durationMs": 1900,
       "actual": "Verified cleanly"
     },
     {
@@ -841,7 +841,7 @@
       "platform": "Web Axe-core",
       "title": "[ACC-002] Axe-core audit on Web PatientDashboardPage reports zero critical WCAG violations",
       "status": "PASSED",
-      "durationMs": 335,
+      "durationMs": 345,
       "actual": "Verified cleanly"
     },
     {
@@ -851,7 +851,7 @@
       "platform": "Web Axe-core",
       "title": "[ACC-003] Axe-core audit on Web DailyDietPlanPage reports zero critical WCAG violations",
       "status": "PASSED",
-      "durationMs": 401,
+      "durationMs": 400,
       "actual": "Verified cleanly"
     },
     {
@@ -861,7 +861,7 @@
       "platform": "Web Axe-core",
       "title": "[ACC-004] Axe-core audit on Web ExportRecordsPage reports zero critical WCAG violations",
       "status": "PASSED",
-      "durationMs": 399,
+      "durationMs": 389,
       "actual": "Verified cleanly"
     },
     {
@@ -871,7 +871,7 @@
       "platform": "Web Axe-core",
       "title": "[ACC-005] Axe-core audit on Web AssistantPage reports zero critical WCAG violations",
       "status": "PASSED",
-      "durationMs": 385,
+      "durationMs": 387,
       "actual": "Verified cleanly"
     },
     {
@@ -881,7 +881,7 @@
       "platform": "Web Axe-core",
       "title": "[ACC-006] Mobile viewports (390x844, 375x812, 360x800) show MobileBottomDock without overflow",
       "status": "PASSED",
-      "durationMs": 2117,
+      "durationMs": 2138,
       "actual": "Verified cleanly"
     },
     {
@@ -891,7 +891,7 @@
       "platform": "Web Axe-core",
       "title": "[ACC-007] Tablet & small-desktop viewports (768x1024, 1024x768) render cleanly without overflow",
       "status": "PASSED",
-      "durationMs": 756,
+      "durationMs": 771,
       "actual": "Verified cleanly"
     },
     {
@@ -901,7 +901,7 @@
       "platform": "Web Axe-core",
       "title": "[ACC-008] Desktop viewports (1366x768, 1440x900, 1920x1080) show Sidebar & hide MobileBottomDock",
       "status": "PASSED",
-      "durationMs": 1041,
+      "durationMs": 1050,
       "actual": "Verified cleanly"
     },
     {
@@ -911,7 +911,7 @@
       "platform": "Web Axe-core",
       "title": "[ACC-009] Dark theme preserves visible readable text tokens across Dashboard KPIs",
       "status": "PASSED",
-      "durationMs": 231,
+      "durationMs": 181,
       "actual": "Verified cleanly"
     },
     {
@@ -921,7 +921,7 @@
       "platform": "Web Axe-core",
       "title": "[ACC-010] Light theme preserves visible readable MobileBottomDock & contrast tokens",
       "status": "PASSED",
-      "durationMs": 379,
+      "durationMs": 380,
       "actual": "Verified cleanly"
     },
     {
@@ -931,7 +931,7 @@
       "platform": "Web Axe-core",
       "title": "[ACC-011] Print media CSS classes hide Sidebar, Navbar & MobileBottomDock cleanly",
       "status": "PASSED",
-      "durationMs": 5,
+      "durationMs": 2,
       "actual": "Verified cleanly"
     },
     {
@@ -941,7 +941,7 @@
       "platform": "Web Axe-core",
       "title": "[ACC-012] Keyboard navigation & aria-current active tab exposed on MobileBottomDock",
       "status": "PASSED",
-      "durationMs": 539,
+      "durationMs": 514,
       "actual": "Verified cleanly"
     },
     {
@@ -951,7 +951,7 @@
       "platform": "Web Axe-core",
       "title": "[ACC-013] Icon-only interactive buttons expose accessible aria-label attributes",
       "status": "PASSED",
-      "durationMs": 237,
+      "durationMs": 250,
       "actual": "Verified cleanly"
     },
     {
@@ -961,7 +961,7 @@
       "platform": "Web Axe-core",
       "title": "[ACC-014] Login & Activity form inputs expose associated labels or aria-label",
       "status": "PASSED",
-      "durationMs": 603,
+      "durationMs": 593,
       "actual": "Verified cleanly"
     },
     {
@@ -971,7 +971,7 @@
       "platform": "Web Axe-core",
       "title": "[ACC-015] Reduced-motion CSS rule is defined and Android Compose uses scalable sp typography",
       "status": "PASSED",
-      "durationMs": 4,
+      "durationMs": 2,
       "actual": "Verified cleanly"
     },
     {
@@ -981,7 +981,7 @@
       "platform": "Web Axe-core",
       "title": "[ACC-016] Export report tables wrap cleanly inside 375px mobile viewport via overflow-x-auto",
       "status": "PASSED",
-      "durationMs": 486,
+      "durationMs": 484,
       "actual": "Verified cleanly"
     }
   ]
