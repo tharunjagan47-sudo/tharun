@@ -823,7 +823,6 @@ fun HomeScreen(
                                         Triple("Walking", Icons.AutoMirrored.Rounded.DirectionsWalk, onWalkingClick),
                                         Triple("Running", Icons.AutoMirrored.Rounded.DirectionsRun, onRunningClick),
                                         Triple("Cycling", Icons.AutoMirrored.Rounded.DirectionsBike, onCyclingClick),
-                                        Triple("Track", Icons.Rounded.LocalFireDepartment, onActivityTrackingClick),
                                     )
                                     activityShortcuts.forEach { (label, icon, onShortcutClick) ->
                                         Column(
