@@ -223,7 +223,7 @@ fun PreMealSpikeDialog(
                         color = AppTheme.colors.textPrimary,
                     )
                     Text(
-                        text = "Scan your plate before eating to see walk-to-balance mins",
+                        text = "Scan your meal before eating to preview glucose spike & walk time",
                         fontSize = 12.sp,
                         color = AppTheme.colors.textSecondary,
                     )
