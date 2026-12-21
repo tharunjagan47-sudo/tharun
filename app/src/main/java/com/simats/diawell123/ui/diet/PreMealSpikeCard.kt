@@ -102,7 +102,7 @@ fun PreMealSpikeCard(
                     .padding(12.dp),
             ) {
                 Text(
-                    text = "Eat As-Is Peak",
+                    text = "Projected Peak (No Walk)",
                     fontSize = 11.sp,
                     color = AppTheme.colors.textSecondary,
                 )
@@ -121,7 +121,7 @@ fun PreMealSpikeCard(
                     .padding(12.dp),
             ) {
                 Text(
-                    text = "After ${simulation.requiredWalkMins ?: 0}m Walk",
+                    text = "Balanced Peak (${simulation.requiredWalkMins ?: 0}m Walk)",
                     fontSize = 11.sp,
                     color = AppTheme.colors.textSecondary,
                 )
@@ -178,7 +178,7 @@ fun PreMealSpikeCard(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Desi Plate Swap: ${vision.desiPlateSwap}",
+                    text = "Smart Plate Tip: ${vision.desiPlateSwap}",
                     fontSize = 12.sp,
                     color = AppTheme.colors.textSecondary,
                 )
