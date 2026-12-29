@@ -286,14 +286,14 @@ fun PreMealSpikeDialog(
                         .padding(14.dp),
                 ) {
                     Text(
-                        text = "Food Not Found / Unspecified",
+                        text = "No Edible Meal Detected",
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFFD97706),
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "No edible food or drink was detected in this photo. Please capture or pick a clear meal photo.",
+                        text = "No meal or beverage was recognized in this image. Capture or choose a well-lit plate photo for glycemic analysis.",
                         fontSize = 12.sp,
                         color = AppTheme.colors.textPrimary,
                     )
@@ -304,7 +304,7 @@ fun PreMealSpikeDialog(
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD97706)),
                     ) {
-                        Text("Try Another Photo", fontWeight = FontWeight.Bold, color = Color.White)
+                        Text("Select Another Meal Photo", fontWeight = FontWeight.Bold, color = Color.White)
                     }
                 }
             }
